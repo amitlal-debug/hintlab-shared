@@ -14,3 +14,7 @@ node_modules/
 .DS_Store
 *.pyc
 *.pyo
+.shared-secrets/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

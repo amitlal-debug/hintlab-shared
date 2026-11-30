@@ -1,0 +1,29 @@
+# Explicit free preview. Free Postgres expires after 30 days; upgrade or export
+# before expiry. The runners retain independent local copies of all predictions.
+services:
+  - type: web
+    name: hintlab-shared
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements-shared.txt
+    startCommand: gunicorn shared_portal:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 --access-logfile -
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hintlab-shared-db
+          property: connectionString
+      - key: HINTLAB_USERS
+        sync: false
+      - key: HINTLAB_SESSION_SECRET
+        generateValue: true
+databases:
+  - name: hintlab-shared-db
+    plan: free
+    region: frankfurt
+    databaseName: hintlab
+    user: hintlab
+    ipAllowList: []
