@@ -92,7 +92,7 @@ class Application:
         if path == '/healthz' and method in ('GET','HEAD'):
             with self.store.database() as db:
                 db.execute('SELECT 1').fetchone()
-            return self.json({'ok':True})
+            return self.json({'ok':True, 'revision':os.environ.get('RENDER_GIT_COMMIT','local')})
         if path == '/login':
             if method == 'GET':
                 return 200, 'text/html; charset=utf-8', self.login_page(), []

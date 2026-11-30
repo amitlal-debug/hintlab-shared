@@ -54,6 +54,9 @@ def validate_chunk(value):
     config = valid_json(exp['config'])
     if not isinstance(config, dict) or not isinstance(config.get('records', []), list):
         raise ValueError('Invalid frozen experiment config')
+    label = value.get('label')
+    if label is not None and (not isinstance(label,str) or len(label)>120 or any(ord(c)<32 for c in label)):
+        raise ValueError('Invalid display name')
     if not isinstance(value.get('runs'), list) or not isinstance(value.get('predictions'), list):
         raise ValueError('Sync rows must be lists')
     if len(value['predictions']) > MAX_ROWS or not 1 <= len(value['runs']) <= 20:
@@ -103,6 +106,7 @@ def snapshot_chunks(path, experiment_id=None):
         if experiment_id and not experiments:
             raise ValueError('Experiment not found in the local database')
         captured = datetime.now(timezone.utc).isoformat(timespec='microseconds')
+        has_labels = bool(db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='experiment_labels'").fetchone())
         for item in experiments:
             exp = dict(item)
             exp['config'] = encode(scrub(json.loads(exp['config']))).decode()
@@ -113,8 +117,11 @@ def snapshot_chunks(path, experiment_id=None):
                 run['details'] = encode(scrub(json.loads(run['details']))).decode()
             rows = db.execute('SELECT p.* FROM predictions p JOIN runs r ON r.id=p.run_id WHERE r.experiment_id=? ORDER BY p.run_id,p.contract_id', (exp['id'],))
             batch = []
+            label = db.execute('SELECT name FROM experiment_labels WHERE experiment_id=?',(exp['id'],)).fetchone() if has_labels else None
             def chunk(records):
                 result = {'version':1, 'captured_at':captured, 'experiment':exp, 'runs':runs, 'predictions':records}
+                if label:
+                    result['label'] = label[0]
                 result['request_id'] = request_id(result)
                 if len(encode(result)) > MAX_BYTES:
                     raise ValueError('Sync chunk exceeds 8 MiB; reduce chunk size or inspect oversized inputs')

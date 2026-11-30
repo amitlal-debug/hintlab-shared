@@ -109,6 +109,11 @@ class Store:
             if db.execute('SELECT request_id FROM sync_receipts WHERE username=? AND request_id=?',
                           (username, payload['request_id'])).fetchone():
                 return {'ok': True, 'duplicate': True, 'predictions': 0}
+            # Import a local display name once, preserving later edits made in
+            # the shared portal rather than overwriting them on each sync.
+            if payload.get('label'):
+                db.execute('INSERT INTO experiment_labels VALUES(?,?,?) ON CONFLICT(experiment_id) DO NOTHING',
+                           (experiment['id'],payload['label'],experiment_runner.utcnow()))
             for run in payload['runs']:
                 current = db.execute('SELECT experiment_id FROM runs WHERE id=?', (run['id'],)).fetchone()
                 if current and current[0] != experiment['id']:

@@ -66,6 +66,12 @@ class SharedTests(unittest.TestCase):
         self.thread.join()
 
     def test_sync_two_people_metrics_exports_and_idempotent_retry(self):
+        # Local metadata is read with the original SQLite connection factory.
+        old = portal.database
+        portal.database = self.original_database
+        exp = portal.experiment_list(self.local)[0]['id']
+        portal.rename_experiment(self.local,exp,'שם מקומי לשיתוף')
+        portal.database = old
         self.assertEqual(self.amit.sync(self.local),720)
         self.assertEqual(self.amit.sync(self.local),0)
         self.assertEqual(self.amit.sync(self.local,force=True),720)
@@ -76,6 +82,7 @@ class SharedTests(unittest.TestCase):
         self.assertEqual(self.ben.sync(second),720)
         experiments = self.amit.call('/api/experiments')['experiments']
         self.assertEqual(len(experiments),2)
+        self.assertEqual(next(e['name'] for e in experiments if e['id']==exp),'שם מקומי לשיתוף')
         self.assertEqual({e['config']['submitted_by'] for e in experiments},{'amit','ben'})
         with self.store.database() as db:
             self.assertEqual(db.execute('SELECT COUNT(*) FROM predictions').fetchone()[0],1440)
