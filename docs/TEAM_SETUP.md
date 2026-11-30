@@ -53,6 +53,7 @@ python portal.py --demo --port 8766 --open
 לכניסה לדפדפן משתמשים בסיסמה. לחיבור המחשב, מתוך תיקיית העותק החדש:
 
 ```sh
+python -m pip install -r requirements-client.txt
 python sync_results.py --configure --url https://YOUR-PORTAL.onrender.com --username ben
 ```
 
@@ -100,6 +101,9 @@ python shared_runner.py --resume exp-YOUR-ID --retry-errors
 
 אין להעתיק מזהה ניסוי של בן ולהריץ resume במחשב של עמית. הפורטל מאפשר
 השוואה בין הניסויים, אך אינו מעביר משימות או את סביבת המודל בין מחשבים.
+
+אם מתקבלת `CERTIFICATE_VERIFY_FAILED`, יש להתקין/לעדכן את חבילת `certifi`
+לפי `requirements-client.txt`. אין לכבות את אימות תעודת ה־HTTPS.
 
 ## ניתוק, גיבוי והתאוששות
 

@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 import re
 import sqlite3
+import ssl
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
@@ -150,11 +151,16 @@ class Client:
                                'Content-Type':'application/json'})
         # urllib follows redirects by default. Refuse them so tokens never leave
         # the configured origin (including redirects from a compromised service).
-        from urllib.request import build_opener, HTTPRedirectHandler
+        from urllib.request import build_opener, HTTPRedirectHandler, HTTPSHandler
         class NoRedirect(HTTPRedirectHandler):
             def redirect_request(self, *args, **kwargs):
                 return None
-        with build_opener(NoRedirect).open(req, timeout=120) as response:
+        try:
+            import certifi
+            context = ssl.create_default_context(cafile=certifi.where())
+        except ImportError:
+            context = ssl.create_default_context()
+        with build_opener(NoRedirect, HTTPSHandler(context=context)).open(req, timeout=120) as response:
             return json.load(response)
 
     def sync(self, path, experiment_id=None, state_path=None, force=False):

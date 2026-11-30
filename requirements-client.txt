@@ -1,0 +1,2 @@
+# Trusted CA bundle for HTTPS on Python installations without system CA roots.
+certifi>=2024.7.4
