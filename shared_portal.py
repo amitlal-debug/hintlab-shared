@@ -85,7 +85,7 @@ class Application:
             return None
 
     def login_page(self, error=''):
-        return (BASE/'shared/login.html').read_text().replace('{{error}}', html.escape(error)).encode()
+        return (BASE/'shared/login.html').read_text(encoding='utf-8').replace('{{error}}', html.escape(error)).encode()
 
     def dispatch(self, env):
         path, method = env.get('PATH_INFO','/'), env['REQUEST_METHOD']

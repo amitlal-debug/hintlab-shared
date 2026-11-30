@@ -157,7 +157,7 @@ class Client:
         with build_opener(NoRedirect).open(req, timeout=120) as response:
             return json.load(response)
 
-    def sync(self, path, experiment_id=None, state_path=None):
+    def sync(self, path, experiment_id=None, state_path=None, force=False):
         info = self.call('/api/me')
         state_path = Path(state_path or Path(path).parent / 'sync-state.json')
         namespace = hashlib.sha256((self.url + '\n' + self.username + '\n' + info['generation']).encode()).hexdigest()
@@ -165,7 +165,7 @@ class Client:
             state = json.loads(state_path.read_text())
         except (OSError, ValueError):
             state = {}
-        sent = set(state.get(namespace, []))
+        sent = set() if force else set(state.get(namespace, []))
         uploaded = 0
         for payload in snapshot_chunks(path, experiment_id):
             if payload['request_id'] in sent:

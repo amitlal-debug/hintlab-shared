@@ -68,6 +68,7 @@ class SharedTests(unittest.TestCase):
     def test_sync_two_people_metrics_exports_and_idempotent_retry(self):
         self.assertEqual(self.amit.sync(self.local),720)
         self.assertEqual(self.amit.sync(self.local),0)
+        self.assertEqual(self.amit.sync(self.local,force=True),720)
         chunks = list(snapshot_chunks(self.local))
         self.assertTrue(self.amit.call('/api/sync',chunks[0])['duplicate'])
         second = self.base/'ben.sqlite3'

@@ -24,6 +24,7 @@ def main():
     parser.add_argument('--db',type=Path,default=DEFAULT_DB)
     parser.add_argument('--experiment')
     parser.add_argument('--watch',action='store_true')
+    parser.add_argument('--force',action='store_true',help='Resend all local chunks, e.g. after restoring an older server backup')
     parser.add_argument('--config',type=Path,default=CONFIG)
     args = parser.parse_args()
     if args.configure:
@@ -42,7 +43,7 @@ def main():
     client = client_from_config(args.config)
     while True:
         try:
-            count = client.sync(args.db,args.experiment)
+            count = client.sync(args.db,args.experiment,force=args.force)
             print(f'Synchronized {count} new/updated prediction records.',flush=True)
         except Exception as exc:
             print(f'Sync failed ({type(exc).__name__}). Local results are preserved; retry when connected.',flush=True)
@@ -50,6 +51,7 @@ def main():
                 raise SystemExit(1)
         if not args.watch:
             break
+        args.force = False
         time.sleep(15)
 
 
