@@ -1,0 +1,5 @@
+# Dependencies for the tested JEV + SmartBERT path. Portal-only needs the Python standard library.
+typesafe-sdk==0.7.6
+torch==2.15.0
+transformers==5.24.1
+pandas==3.1.1

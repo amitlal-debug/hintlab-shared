@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+hf_token.txt
+typesafe_key.txt
+api_key.txt
+.hintlab/
+__pycache__/
+
+.venv/
+node_modules/
+
+.idea/
+.DS_Store
+*.pyc
+*.pyo
