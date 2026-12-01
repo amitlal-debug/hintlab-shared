@@ -1,0 +1,2 @@
+# Frozen datasets retain identical bytes/checksums across Windows and Unix.
+datasets/** -text whitespace=cr-at-eol
