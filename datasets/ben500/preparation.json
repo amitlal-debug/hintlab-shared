@@ -1,0 +1,4066 @@
+{
+  "preparation_version": "inline-csv-comments-v1",
+  "input_path": "smart_llama_dpo_500_balanced_le512.csv",
+  "input_csv_sha256": "86b72b89dcda76268d3fa7ffb01b9592e55c86a98218123ff7cfc64bd2f0f307",
+  "prepared_csv_sha256": "9d74b657d68d23ec486495ca50b5c7ed4bd504785b1ae6920b193529c67fa73e",
+  "comment_policy": "remove",
+  "examples": 500,
+  "vulnerable": 250,
+  "clean": 250,
+  "sources_changed": 317,
+  "unique_prepared_sources": 496,
+  "exact_duplicate_groups": [
+    [
+      [
+        "sc_e377838a71a9b90b.sol",
+        true
+      ],
+      [
+        "sc_f783bad8b0d08234.sol",
+        true
+      ]
+    ],
+    [
+      [
+        "sc_a42aec8d21fb524a.sol",
+        false
+      ],
+      [
+        "sc_cc8dff596622e338.sol",
+        false
+      ]
+    ],
+    [
+      [
+        "sc_1e7985754892bbce.sol",
+        true
+      ],
+      [
+        "sc_7e59b28c7c036029.sol",
+        true
+      ]
+    ],
+    [
+      [
+        "sc_642a2739a0529a0a.sol",
+        false
+      ],
+      [
+        "sc_bd360487601d4b5f.sol",
+        false
+      ]
+    ]
+  ],
+  "conflicting_exact_duplicate_groups": [],
+  "project_grouping": "Unknown: one placeholder group, not source-file/category pseudo-projects. No project-level generalization claims.",
+  "limitations": [
+    "Original labels retained without verification.",
+    "No incomplete source or other example was excluded.",
+    "Identifiers inside code and string literals were retained.",
+    "Exploratory development sample, not a blind test."
+  ],
+  "preparation_code_sha256": "cb8ae65dd8fe0c2a00bd0aca0c756478cf41f2760fad1cf202015fc108ee0b72",
+  "comment_stripper_sha256": "8ee39a4b69fccedb3ccc64bdbb36ec55238cda43159b9cb93e0dea764df5de26",
+  "records": [
+    {
+      "contract_id": "sc_cab94a8550d2f8c6",
+      "contract_name": "50785.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "cab94a8550d2f8c617967756b54ce70ad382a9845ec53ffbd8e98f6ae68e18ff",
+      "prepared_code_sha256": "cab94a8550d2f8c617967756b54ce70ad382a9845ec53ffbd8e98f6ae68e18ff",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_e377838a71a9b90b",
+      "contract_name": "Tokenlock",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "e377838a71a9b90b24da2e63f4e6186b948039a95428c98c3f7a03d96c7cc9bd",
+      "prepared_code_sha256": "41c6f7b4ed862c9e0d5bfb89a4e1338af4ccaf380dd7094cf7ef2d26e325c727",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_72f19bb8bb433a9a",
+      "contract_name": "DividendDistributorv3",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "72f19bb8bb433a9a62b90c03d221a430b832422bab33e6d55458b74572f013cf",
+      "prepared_code_sha256": "e9e9354a20c4be0a82fa39e4b6b00430aa429a2a6a616a77ae4e64f381bc3aa5",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e86d73eb421f104d",
+      "contract_name": "40353.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "e86d73eb421f104db88064e473df5c70817b84a3ddb520e512afd7bbd145c99f",
+      "prepared_code_sha256": "e86d73eb421f104db88064e473df5c70817b84a3ddb520e512afd7bbd145c99f",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_a214ac5499eba1f8",
+      "contract_name": "CrowdsaleWPTByRounds",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "a214ac5499eba1f836a9327bbcde78e777eb708345577a4d2f93633edbde4787",
+      "prepared_code_sha256": "d0359f6a2a2ab15de55ece8cb81dffc5b012f06c28e0844265572dc010fb8dbe",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e147d7259adf89d8",
+      "contract_name": "35951.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "e147d7259adf89d8d1718b8a8a99d736140e890caa4ff816680119f8127a91ec",
+      "prepared_code_sha256": "e147d7259adf89d8d1718b8a8a99d736140e890caa4ff816680119f8127a91ec",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_a8bfb1241bda39f7",
+      "contract_name": "BaseWallet",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "a8bfb1241bda39f77543d7e6ede4f2ab24a71dd7ea7ff2723240f5da9e2c3e4a",
+      "prepared_code_sha256": "bdeb9f14b757c97480d1bdb3ebef5892246ff8504c84f61167e846b8ca381fbd",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_86bf133991284bf2",
+      "contract_name": "BasicToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "86bf133991284bf23b59fef070d59c8ccd3b93a22eeac4fff346cedb2e95a97f",
+      "prepared_code_sha256": "63f9983201411d4b5784e84b03b7ace2cdb52c25bc9e5c408c1e275c15091e28",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ef5f5028cbaa41c1",
+      "contract_name": "ShortingRewards",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "ef5f5028cbaa41c1cc1dee73c0878f8281fd35025e0bf9bad4bb1b0e78d70513",
+      "prepared_code_sha256": "2265b44e16dc3d583f42b3f9c966ffba3e56c552a8716d044c7b477107a6ea78",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_52a79688a9b1eb73",
+      "contract_name": "50052.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "52a79688a9b1eb737f089ec15e3042124b91f721e79c64c8e9aded81cd3b0b38",
+      "prepared_code_sha256": "52a79688a9b1eb737f089ec15e3042124b91f721e79c64c8e9aded81cd3b0b38",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_9fb5215d35a7670f",
+      "contract_name": "Crowdsale",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "9fb5215d35a7670f9a68a09a56dac892fd8e9839d3b7f8d117ba7c14c935db61",
+      "prepared_code_sha256": "abaf793b7887db8da358021e1f06550ff05c4d31dec261a037871c3de2f13448",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a74be2cc4a82c56a",
+      "contract_name": "56.sol",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl;eval_reentrancy.jsonl",
+      "original_code_sha256": "a74be2cc4a82c56a17ea608ad0fda99a98a3c3a8dac24f0fb14cde54d019c946",
+      "prepared_code_sha256": "a74be2cc4a82c56a17ea608ad0fda99a98a3c3a8dac24f0fb14cde54d019c946",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_ec28d6b4289b66a9",
+      "contract_name": "SaleBalanceTracker",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "ec28d6b4289b66a9beefed25ebcf7db6ce8739bf8516b099bf9c87d3ddfc0a8a",
+      "prepared_code_sha256": "45f867ff4ce7a6d4322e78bfb727d06f528e54bbc0ccc26f5e8f0588e0028e12",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_2eac3707fb3c36a2",
+      "contract_name": "23.sol",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl;eval_timestamp.jsonl",
+      "original_code_sha256": "2eac3707fb3c36a2ef4ea048a6143201079f70664149395f6bdf89b2f17d85d8",
+      "prepared_code_sha256": "2eac3707fb3c36a2ef4ea048a6143201079f70664149395f6bdf89b2f17d85d8",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_3c9fd28966c392af",
+      "contract_name": "24649.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "3c9fd28966c392afbcb05d493ed8e1e7f2579c181caa30a157a4d0977f73c523",
+      "prepared_code_sha256": "3c9fd28966c392afbcb05d493ed8e1e7f2579c181caa30a157a4d0977f73c523",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_0284f9670d08fe40",
+      "contract_name": "40299.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "0284f9670d08fe40e24703def2293705bff3c66714174f940b9ef47fe428c537",
+      "prepared_code_sha256": "0284f9670d08fe40e24703def2293705bff3c66714174f940b9ef47fe428c537",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_0c7e9c8a43793045",
+      "contract_name": "SimpleWallet",
+      "source_files": "eval_AV.jsonl;eval_PE.jsonl",
+      "original_code_sha256": "0c7e9c8a43793045c552b04d0a5898270aac59bbbe170d8f79904ece80fe167a",
+      "prepared_code_sha256": "c2942d7ef6c6b26e112e07597c2b1bb6abf52d850a8cb47731b9c8fa2d7eb860",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_8cff3d7da8feba78",
+      "contract_name": "LockedTokenVault",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "8cff3d7da8feba7854e55c52964d92b3a3c3d31e982bd958da03671be17eb464",
+      "prepared_code_sha256": "4bd549f460dab97cca9d75be31e0bfbd09d93842425ec544bbbb076b9e47d723",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_80e012e07f08afcb",
+      "contract_name": "BasicAccessControl",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "80e012e07f08afcb5f9b46fe22ca21faf4a0f777641ac44237674025618c547a",
+      "prepared_code_sha256": "54c4c2a91195fa34e67ee5129a31863df8267163df7134989462edcd43f5d9c4",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_f1ecc1b137cb4f77",
+      "contract_name": "UnitedfansTokenCrowdsale",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "f1ecc1b137cb4f7721edae5e044b938a8c178384e0ff99bd73d6bad10a806d43",
+      "prepared_code_sha256": "8c998783a9f70a61adc864648724d0b221948863d8223bea1bab3d364a9ea346",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c8ff701a980f0732",
+      "contract_name": "Auction",
+      "source_files": "eval_IS.jsonl",
+      "original_code_sha256": "c8ff701a980f0732f12c13cd686b2e361135760a70477c719b4750af6afc8f23",
+      "prepared_code_sha256": "7bf50823cc818181ae8a92be2234a51481c243dbc38b34f728e1c1ef36bf0ad9",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_8c188ac5f2b9197b",
+      "contract_name": "StableTokenManager.sol",
+      "source_files": "eval_PO.jsonl",
+      "original_code_sha256": "8c188ac5f2b9197bd8e590c63ca0153105f5085dbe7c80a7d129eedad23ee344",
+      "prepared_code_sha256": "ce923dcd1c4e49286ae984c59fed59aaabf90e7af0bb7465ccf16594eb24b949",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ce40e2d686081b18",
+      "contract_name": "50445.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "ce40e2d686081b18886de5803aeca639ddbc9a700c0f627eb393141aad42abed",
+      "prepared_code_sha256": "ce40e2d686081b18886de5803aeca639ddbc9a700c0f627eb393141aad42abed",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_2967af5966918673",
+      "contract_name": "50783.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "2967af59669186735e059898b96b355c38a3d2c7f81669e533aa2e7ee59a2f2a",
+      "prepared_code_sha256": "2967af59669186735e059898b96b355c38a3d2c7f81669e533aa2e7ee59a2f2a",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_d7904c32fad63330",
+      "contract_name": "7134.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "d7904c32fad6333032a3f14123f2544e56ecda8c1233caa46b0d1aab0d7ffc94",
+      "prepared_code_sha256": "d7904c32fad6333032a3f14123f2544e56ecda8c1233caa46b0d1aab0d7ffc94",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_3a8ffeef21391cdf",
+      "contract_name": "80.sol",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl",
+      "original_code_sha256": "3a8ffeef21391cdf2907cc460da5d2da463b792a0780cbed332a09f5a45a1e01",
+      "prepared_code_sha256": "3a8ffeef21391cdf2907cc460da5d2da463b792a0780cbed332a09f5a45a1e01",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_9bc505e1a3c7b117",
+      "contract_name": "MultiOracle",
+      "source_files": "eval_IS.jsonl;eval_PO.jsonl",
+      "original_code_sha256": "9bc505e1a3c7b117919af0f31f006a3fc060631e0113f277dc1746a88bbbbc9e",
+      "prepared_code_sha256": "c6d8b55d89c71fa5824a5b930aebed8990c547a70e9cc8279887559eff3a037f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ef93b0a2a2563e61",
+      "contract_name": "EDProxy",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "ef93b0a2a2563e61d001f7c5e261bb783bd50f191eda4b5a0f1bceae5822af87",
+      "prepared_code_sha256": "83cb0ffe4670f74aec8fe68bbf88ea22756f19a314adf002d2ddead26b935856",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_80d98f9eb9b39a19",
+      "contract_name": "AdditionalToken",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "80d98f9eb9b39a198f8fa9625849f8d72f1dedb6ee84610fcd6eb3fc80360285",
+      "prepared_code_sha256": "80d98f9eb9b39a198f8fa9625849f8d72f1dedb6ee84610fcd6eb3fc80360285",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_801b7fad8497519d",
+      "contract_name": "TokenBank",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "801b7fad8497519dfd4832bbb39528d55d54f70c1c8018fd64f54bb4ba6c5549",
+      "prepared_code_sha256": "6278d17ee5976c77d6828d94f76bde9f0c2bedf8b59199d85e71cae2ca613917",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a62b583ae7eb21ae",
+      "contract_name": "SimpleAuction",
+      "source_files": "eval_CI.jsonl",
+      "original_code_sha256": "a62b583ae7eb21ae561a704ff711758799dd144a5d3d3207e8ff940219767048",
+      "prepared_code_sha256": "5439f0e7c8d686b1ed2f3b2667210c07f8cd65bfe38e2135e6ebac36a4a7ca07",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_925adf0e3f183380",
+      "contract_name": "OdinToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "925adf0e3f1833804975a4fae5d6a41c193ff472b0dff5dd78ac66f5c9a116f3",
+      "prepared_code_sha256": "c6354125b3b22c494f7cf3729c8bae0736500d1e88633ca52584115c983366cc",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_2b0cc9aa92dcd015",
+      "contract_name": "MultiSig",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "2b0cc9aa92dcd015996f5479bb8da476e79d80fbfdae0e23abb4a4b12e6d73fa",
+      "prepared_code_sha256": "07d9d0cbe35b0aab2a4ae0b56f81918186eba17d4da481cbb957b45e180b8f27",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_9695b4bd78bfb44e",
+      "contract_name": "TMTGBaseToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "9695b4bd78bfb44e14432365b83116ca6472b626b5487fee2f467053c8a09f3a",
+      "prepared_code_sha256": "94eb347b02796c7fcbd5d9714fad05ad7724a7a3ac613f3cc6a8ca19865fc0d4",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_d6fd9dbd9d38e0f3",
+      "contract_name": "ProgressiveIndividualCappedCrowdsale",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "d6fd9dbd9d38e0f3d1f57d20eba9092bbef40af5c833d3d7fe231493dde82a8e",
+      "prepared_code_sha256": "fabd815b82bb3b0843073a92944a7e7f87d22dc3589b0ec1e2ea4eae7e38b2b5",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_951ee5a7fbb98e35",
+      "contract_name": "TokenTimelockVault",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "951ee5a7fbb98e358c4974b18f31f3f539946ec9c3e85151dc66a3abaa5abf06",
+      "prepared_code_sha256": "ad9b6448dd6752a0bc99543c4759239ea18411e14fde1b15437bfdc90c82d946",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_44e798998f516e47",
+      "contract_name": "4588.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "44e798998f516e47615ba5d1439a7f29da4b75fbf368861ff3dd3e8437834ba9",
+      "prepared_code_sha256": "44e798998f516e47615ba5d1439a7f29da4b75fbf368861ff3dd3e8437834ba9",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_c206df2748be18c2",
+      "contract_name": "11064.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "c206df2748be18c2ad97a9ea506ec0cb63c4b6caa726bd6dd9c63c2a487541b8",
+      "prepared_code_sha256": "c206df2748be18c2ad97a9ea506ec0cb63c4b6caa726bd6dd9c63c2a487541b8",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_96ce0f0a614b65aa",
+      "contract_name": "Controller",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "96ce0f0a614b65aa0b9132021ac448c27fabe4feaefca5be18abe1762d6f1cf2",
+      "prepared_code_sha256": "7d6bde1c0bdb14d291d9aa425c8f986ab2fcd164a1fed7be6bc9c9f1ba44e579",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c0348993e3aa6b6b",
+      "contract_name": "UniswapV2Pair",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "c0348993e3aa6b6bc62aa2626371113de77635091dc90feebc4b80e5ef9e80c9",
+      "prepared_code_sha256": "88cf0c52d05d28cf1a0f98af266b97fd054aca0b739b67fa11591213ce69af54",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_dadad961e3811a9e",
+      "contract_name": "50035.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "dadad961e3811a9eb0aa129ef635249be56458e2ed61ce46135a23899769a4b0",
+      "prepared_code_sha256": "dadad961e3811a9eb0aa129ef635249be56458e2ed61ce46135a23899769a4b0",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_cba08c27f0102a6e",
+      "contract_name": "50063.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "cba08c27f0102a6e736649b01e4b068c58cc1120551604edb68d5f5e7b3462b0",
+      "prepared_code_sha256": "cba08c27f0102a6e736649b01e4b068c58cc1120551604edb68d5f5e7b3462b0",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_e655d5fa9f590c91",
+      "contract_name": "SharedProfitPool.sol",
+      "source_files": "eval_EA.jsonl",
+      "original_code_sha256": "e655d5fa9f590c910361d32cd541ffe11ff9cb135d483dc734cc993b30f379ab",
+      "prepared_code_sha256": "57c2e4f4e73a01fb7ef4559919b590f8bd455ff220750d0bffd739c5d640d42c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ed3899501d03dda2",
+      "contract_name": "SimpleDAO",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "ed3899501d03dda2a49b54bbcc4716ea7403b0e38ed224d4e228a4b897934d6c",
+      "prepared_code_sha256": "11de5fbc89da579625cd5c48bd23be32e48dd342e39434d7bb94d13edbdc2428",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_902f13bf217f92b2",
+      "contract_name": "CrowdsaleBase",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "902f13bf217f92b221bcc53cdc683942d2f5ae507680e26e53a433871b9b8094",
+      "prepared_code_sha256": "ff9ac0f9173d5fc8d5d5b34b59cd720e1557ec030dafaa8d2a8f92edaaa182b3",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_363d124948731711",
+      "contract_name": "VernamCrowdSale",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "363d1249487317117d132fecee5f24b0e34e5d6fc5b04e24cce804b3d28fa631",
+      "prepared_code_sha256": "13d5f40a34c2836f1edb35fe5137c10b6a40b3c8eba40afe6e08c76bb0b5e435",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_9353019da2d808ad",
+      "contract_name": "PartialBasic",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "9353019da2d808ad871850a1a14563cbe60e6a28a94c054387fc87d074b1bb80",
+      "prepared_code_sha256": "67933e1e51bf08bb762aaf15eb98a21c5b112790a47d9dc1d3ac6da6361687e3",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_2f7fcf3869addd1d",
+      "contract_name": "31812.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "2f7fcf3869addd1d2d79af3a3077affe7fb4642a74d227586630af1b17445a62",
+      "prepared_code_sha256": "2f7fcf3869addd1d2d79af3a3077affe7fb4642a74d227586630af1b17445a62",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_e2d645c795d5a2bb",
+      "contract_name": "KingOfTheEtherThrone",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "e2d645c795d5a2bb0d03e90fe48482caf41d1649aa0f3d6b0f96a3e5635cf881",
+      "prepared_code_sha256": "51cfd92673ebbca88bde4ab060d013ee2c856d0bea9e6fc821b17aa6deb4af34",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_41d7c0d3a4e166c5",
+      "contract_name": "TokenVesting",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "41d7c0d3a4e166c50d9753367322b377f9e53f39dd4704e84251740c5557f237",
+      "prepared_code_sha256": "de7637c1d4151cb9a5699bfd6733ce63a5c7600b01d5dd44e82a88541e5c8243",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_2fca9bf8a6e69d78",
+      "contract_name": "KcashVesting",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "2fca9bf8a6e69d780f7743c6b96921eadf478fc34c9acb2670639a4ed6d5d67f",
+      "prepared_code_sha256": "fc61f5a232ebd839f6f184a0cfcbae66ae93aa66f12aa6422d22d4fcf3c5336d",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_bbe01f81468b5e69",
+      "contract_name": "dumbDAO",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "bbe01f81468b5e6958cabf4a16a59752db84342a29b61d6e328d68b7caef408e",
+      "prepared_code_sha256": "8ad8cf660d183c570d174df2f2ff72ef636a771f71ce33d8a765a242b42daf25",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_592e2dcc9e295693",
+      "contract_name": "711.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "592e2dcc9e295693dbdc518b43c5d4a4d68b28289831dadad5f483a74cbf1d73",
+      "prepared_code_sha256": "592e2dcc9e295693dbdc518b43c5d4a4d68b28289831dadad5f483a74cbf1d73",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_2fe1acede7402a15",
+      "contract_name": "JadeCoin",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "2fe1acede7402a15e0174f42a9360ad076f9dcd40aba5e3f01dd57dc94f7a46e",
+      "prepared_code_sha256": "e1d04d1302847aed1147dbe512511eaddeef20101d59d0344e915a172c4c181d",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_b243e71cb33007a9",
+      "contract_name": "Private_Bank",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "b243e71cb33007a972207d8d92d6170017b6e6808c8027a09ee350e7780d87e2",
+      "prepared_code_sha256": "b243e71cb33007a972207d8d92d6170017b6e6808c8027a09ee350e7780d87e2",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_ac6fd1bb9231b7db",
+      "contract_name": "TokenTimelockVault",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "ac6fd1bb9231b7db218c3f5e1d3f68f8898a04e47489339a4576ff9abe7f882b",
+      "prepared_code_sha256": "ac6fd1bb9231b7db218c3f5e1d3f68f8898a04e47489339a4576ff9abe7f882b",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_575a74f599000978",
+      "contract_name": "CardsRaffle",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "575a74f599000978627ed7f4452bae9482aaacdba334f9a3ccbb225fd5c49579",
+      "prepared_code_sha256": "ba462883ef2b57b4927efedbcbc2e7927b7b1fdec321b519140cd6232c7951a3",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_2a8eed4cbabaf407",
+      "contract_name": "CrowdsaleBase",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "2a8eed4cbabaf40791888a162bd7436b75bc5f5dce5238ec35323cb2f66de853",
+      "prepared_code_sha256": "a1d9868ce0bb1e190ab7424a5c2b98e7cbe8962a4102384e51caa931bb520b41",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_52b706b41a1e06aa",
+      "contract_name": "TokenPool",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "52b706b41a1e06aa6604988a59be4a0c8dcca6b216e1b456b317954d710a860b",
+      "prepared_code_sha256": "fb4136141d48fecd0cb81fb0355b83a9c95c622dea9935e30b94c52040916a21",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_228b03a99981705d",
+      "contract_name": "PGOMonthlyInternalVault",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "228b03a99981705d8bc41f0771b88ed7b6cb09aac3726cf20557011a7bdd8856",
+      "prepared_code_sha256": "ffc37aa3b335f613f7ab7b86fef1df86106533b6e81869ba8ac93d48462bf0b2",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_7cf7f103f6a347d9",
+      "contract_name": "AccessManager",
+      "source_files": "eval_PE.jsonl",
+      "original_code_sha256": "7cf7f103f6a347d9b8e0a8fce0801ab85c0be9ebb699f646ccdb416dfe281d4b",
+      "prepared_code_sha256": "c7c4c19652a86a189934cdddfb9f1e5d799bf7839b14028ae56fa12d1cc8bdec",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_cf0465da5e4a3968",
+      "contract_name": "TokenSale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "cf0465da5e4a3968e0d3cf7e7ce63d9c9ae73aed2a1b3f4bbb73e92eb542093c",
+      "prepared_code_sha256": "da7ebebaf97b8f34d31b5b50aae9ffd56ff3f79da6d16c1e5de72ee3be0575b3",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_23a07a5a51c8d752",
+      "contract_name": "H2OC",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "23a07a5a51c8d75299a6f561e129e2842e9b9db4ef40fe06416a3a66df096ea4",
+      "prepared_code_sha256": "4efec5848cca1ebc243c81ca1f41176cd13df43f64fa13caa528f8d8051f0307",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_19dd8fdff2454ff8",
+      "contract_name": "ProductRegistry",
+      "source_files": "eval_IU.jsonl",
+      "original_code_sha256": "19dd8fdff2454ff8bec157c01a196726afce0ea3708604e5a5bfe6c95c790dd8",
+      "prepared_code_sha256": "496daf574dabb02ef7e3d74a94b3169f6f45d247ce6ac82cb0280259fe9a95e8",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1ea9bae0bbcf6a84",
+      "contract_name": "12393.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "1ea9bae0bbcf6a841629c20664a342e0c8df815c938d7b159316bc29bbb54055",
+      "prepared_code_sha256": "1ea9bae0bbcf6a841629c20664a342e0c8df815c938d7b159316bc29bbb54055",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_eedafa393f9d63b0",
+      "contract_name": "CrowdsaleBase",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "eedafa393f9d63b06fdb9f337c386ca216c2192985ae59f3df0b8e1d6bf7497d",
+      "prepared_code_sha256": "6e3e1d865aec844c078b8e78ce00e9e774a5371b89821a5801fc6118109df846",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_b4924b6b91684460",
+      "contract_name": "OdinToken",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "b4924b6b9168446024506c19cf4153cbfa9fd0586106fa683f7f55d890310aa6",
+      "prepared_code_sha256": "98732ea302867728f3908c8bc4037951c8a21c1a63beed6d5969aff51cd3aa25",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a5bdca57a666f5eb",
+      "contract_name": "Brothel",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "a5bdca57a666f5eb51aaba504944020d4da24d06ccc5b9997e21aa828771d59e",
+      "prepared_code_sha256": "a5bdca57a666f5eb51aaba504944020d4da24d06ccc5b9997e21aa828771d59e",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_45b240f3b5b3a162",
+      "contract_name": "DividendPool.sol",
+      "source_files": "eval_EA.jsonl",
+      "original_code_sha256": "45b240f3b5b3a162324b493e259287ae2b6d3eb77530bbd006481a5e4af66c1c",
+      "prepared_code_sha256": "4321bf61cb8bc1dbfcf73ea8cfdc481788b4c54083ebc44098fccf2e90e60c7a",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_dc0c8fa819ea6e64",
+      "contract_name": "PreICOProxyBuyer",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "dc0c8fa819ea6e64ed4c1874cb39b63437d500f14ee7c810e77a583e7d6309b2",
+      "prepared_code_sha256": "dc0c8fa819ea6e64ed4c1874cb39b63437d500f14ee7c810e77a583e7d6309b2",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_0a9889f129feae4f",
+      "contract_name": "BasicToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "0a9889f129feae4f3abc1b490e5c39f61cdf61b3e116e6818deeae89811d3dbb",
+      "prepared_code_sha256": "f423bbc109e61d407cd9116bcabeed1d13ec6ee5432490e4070f7e8bcd98b45d",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_8cafc11b2159e291",
+      "contract_name": "StandardToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "8cafc11b2159e29157f38d71329f217370dfd9eca124351970cc647806263b14",
+      "prepared_code_sha256": "8cafc11b2159e29157f38d71329f217370dfd9eca124351970cc647806263b14",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_dfecaf486d5afb12",
+      "contract_name": "SponsoredItemGooRaffle",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "dfecaf486d5afb1284af4719c14d16636f6d2d683c1d0fedd5c4b4a8b4c9da07",
+      "prepared_code_sha256": "1a6fbaff6a986455408c29c3563d21e224946bad302ef388ec8e88669a6b809e",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_25ef7158a2aac86d",
+      "contract_name": "PwnFoMo3D",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "25ef7158a2aac86dc8114cbd24b689c000f7255df4d256e817084ddde89fd275",
+      "prepared_code_sha256": "6c9089fabbfa490bdeb3567e56cfda6b8eb779f8a273364c9d93e223e986c00d",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_b9718b1c53dd33d7",
+      "contract_name": "ManagedAccount",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "b9718b1c53dd33d7d5b9be6872633a47211b7bed95bf091ca87410b2c9c7216e",
+      "prepared_code_sha256": "72798ae0a448b3e5e2ab4cf44e59f21bbd7ea5eac7749e98fb92d05b86a485cd",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_71e6a2a32ab3b49d",
+      "contract_name": "DiceRoll",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "71e6a2a32ab3b49d044e776567107c37783bdf61e7d067a75e2e0318eff32871",
+      "prepared_code_sha256": "c9d90e304a8d69b2efd2439398086f4fbc8035e361fa946e710e7bffd0da4e16",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_60317d51c0b0f2e1",
+      "contract_name": "Kleros",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "60317d51c0b0f2e15b4cb632a2d846d13008f4d46698636b83e70b240d10fea3",
+      "prepared_code_sha256": "87399b1acc4a89e15dc0f715ef163d07e4b4c4f3449bcee53c15f3967ac1c8ff",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_4398c75de99968d5",
+      "contract_name": "40753.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "4398c75de99968d52e36f1767f0f811aa275069b7fbe621d6633b4eeaaa85a58",
+      "prepared_code_sha256": "4398c75de99968d52e36f1767f0f811aa275069b7fbe621d6633b4eeaaa85a58",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_3bfb5265c05b1345",
+      "contract_name": "50032.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "3bfb5265c05b1345dea6e10b64928b00f7b809df79b91e6f1363b6e5e04c389d",
+      "prepared_code_sha256": "3bfb5265c05b1345dea6e10b64928b00f7b809df79b91e6f1363b6e5e04c389d",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_1aa63e1026b28da9",
+      "contract_name": "75.sol",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl",
+      "original_code_sha256": "1aa63e1026b28da952d1e1e6553df632d90d14071b62656df5a774cdc1062d8d",
+      "prepared_code_sha256": "1aa63e1026b28da952d1e1e6553df632d90d14071b62656df5a774cdc1062d8d",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_62b0c9307d7638c2",
+      "contract_name": "Bittwatt",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "62b0c9307d7638c2a3cefae4100049120dfcf7c6a7516795def76aa1c253e1e2",
+      "prepared_code_sha256": "acbdd943a47a4659ede27aeb24e5f1ee2711e96bbaeae5dcfa5d86e3c6c7faaf",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_dc7babb664a31add",
+      "contract_name": "12466.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "dc7babb664a31add94042ccb1bfcd79b39dc9bd6b84f7ecbc2cff8e3cbdcf4ea",
+      "prepared_code_sha256": "dc7babb664a31add94042ccb1bfcd79b39dc9bd6b84f7ecbc2cff8e3cbdcf4ea",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_5a5a99518c5f70e2",
+      "contract_name": "SimpleWallet.sol",
+      "source_files": "eval_AV.jsonl",
+      "original_code_sha256": "5a5a99518c5f70e21683f6fb69c4d7e1cc0acebfbd1478ab46023daa57e4d56a",
+      "prepared_code_sha256": "4a59ce5668fc7f779991745eafa15754a52b08e3557b21d08926ae76074ccc22",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_849602f0611d0a5f",
+      "contract_name": "GameCell",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "849602f0611d0a5f1b79b7728804f5cd488859333d2b8b8dd745936736fac016",
+      "prepared_code_sha256": "849602f0611d0a5f1b79b7728804f5cd488859333d2b8b8dd745936736fac016",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_68c8e5e8373a0ef7",
+      "contract_name": "GameCell",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "68c8e5e8373a0ef7299ac360ca7a93649deb39a110c8596a890b6396b0369844",
+      "prepared_code_sha256": "68c8e5e8373a0ef7299ac360ca7a93649deb39a110c8596a890b6396b0369844",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_3b7743ba9a1f0268",
+      "contract_name": "13293.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "3b7743ba9a1f0268513a077cda66a50ce32e554347fe795def1150863507d09f",
+      "prepared_code_sha256": "3b7743ba9a1f0268513a077cda66a50ce32e554347fe795def1150863507d09f",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_3bce7591ff17faf3",
+      "contract_name": "DaoAccount",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "3bce7591ff17faf3295ad0906c946f685f7ab409573cb59439071a9339e0287c",
+      "prepared_code_sha256": "418f10904dba072b822e04079501ae17abb57872404c54de49518798465b928c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_aa91c8e2fd052973",
+      "contract_name": "CardboardUnicornAssembler",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "aa91c8e2fd05297344caca70e6ccc82b7234a999239c9608c016946574827b62",
+      "prepared_code_sha256": "aa91c8e2fd05297344caca70e6ccc82b7234a999239c9608c016946574827b62",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_141cf9bf543fb981",
+      "contract_name": "Blockjack",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "141cf9bf543fb981d431309c03ff80bceb4e1d33d134eca88d990d3bd911d06c",
+      "prepared_code_sha256": "1aac1f1ebdff88ba24707bb998d2b4d4ebfb15d22d119c78839188b1a6166dcd",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_50af73ed02129bd8",
+      "contract_name": "SnooKarma",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "50af73ed02129bd8b6c293e99dfde73a1ec5301843c2df1229f4b9d96e578e97",
+      "prepared_code_sha256": "d32a5aba577a3531d5639cfe917c791dbca0b9313672ef569e1651ee191923e3",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_b9fbb8e89d1abff9",
+      "contract_name": "AddressProxy",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "b9fbb8e89d1abff98bef9487a08f92dae573282a54af93785b4dae5d693b2d9c",
+      "prepared_code_sha256": "e64986dba1029e68d0c6035ba7b64ae5db6582e3e08de9daf13b2c1ccf6e3af2",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ff2c481c8677f890",
+      "contract_name": "TUINETWORK",
+      "source_files": "eval_delegatecall.jsonl;eval_timestamp.jsonl",
+      "original_code_sha256": "ff2c481c8677f890d87c01e2b8e89ff8edda3350ed7ee1304b3537fa38b2808a",
+      "prepared_code_sha256": "676388165514e710db0a969cfbff1e8cba0cf4c0864919c8d51b63f68da6b738",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_612d088a3227f999",
+      "contract_name": "Tradesman",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "612d088a3227f99914a6c24fffc2f2053b87f847eb5a8c5bdea86e3f7d892de9",
+      "prepared_code_sha256": "65f5c8017f5b01b21e51de034573b8ff8dd6e58018c6e6497ef89847238ef1ad",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c5085d84fa5fe008",
+      "contract_name": "PwnFoMo3D",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "c5085d84fa5fe008032c8a34a99f62fb4efb51270dac7db8d3f2721c04d30245",
+      "prepared_code_sha256": "7c73667874561030b5f4c420d88f6eb9ac9b445e89782a6972465cfffe4d6cc5",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e69ec9d752d024a2",
+      "contract_name": "20888.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "e69ec9d752d024a25cf3a24af266188191e1d881b0ca0eff5ea8adbf60cf80e9",
+      "prepared_code_sha256": "e69ec9d752d024a25cf3a24af266188191e1d881b0ca0eff5ea8adbf60cf80e9",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_e6c21cacd5775145",
+      "contract_name": "InkPublicPresale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "e6c21cacd5775145a71c173710b25afc2510bf6b2797b3fa6d161cb32c61b14f",
+      "prepared_code_sha256": "1725d7609f67192038494ac6def1561203ddf5bac06fc3e333a5721666b59bdb",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ec58ef3325bb1e9f",
+      "contract_name": "PGOMonthlyInternalVault",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "ec58ef3325bb1e9faa7ffbf2d3dfbdc1e989239359621cee51dd7be448dadfd0",
+      "prepared_code_sha256": "2608af2594edfd0b0ae93381dca7593a5e15f5e711160671602833468abde210",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_f87a734525458c0e",
+      "contract_name": "Paypite",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "f87a734525458c0e88c88dc8e661ae6fb98828226d6392940a152525074e965e",
+      "prepared_code_sha256": "5e8591251db649f40ffde848deca0c3fa722023c18fd02c06591d2d156fdadb3",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e1f7edc55ffba485",
+      "contract_name": "PullPaymentCapable",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "e1f7edc55ffba4858878378f5d0f2ebed3569a585101a217ddc865c1c0e8aed2",
+      "prepared_code_sha256": "e1f7edc55ffba4858878378f5d0f2ebed3569a585101a217ddc865c1c0e8aed2",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_2a98af99866dd926",
+      "contract_name": "FreyrTokenLocker",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "2a98af99866dd9261d9475e39501c839da1a0481d81c343789ebd41dd29a3fc6",
+      "prepared_code_sha256": "e90946f5d25c9c1b29620db7ab37c7d53bf0c73799896a84ce60723175f40891",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_6c0e016197974290",
+      "contract_name": "CI.16.LibBalances",
+      "source_files": "eval_CI.jsonl",
+      "original_code_sha256": "6c0e01619797429048d460a2ae6accb2c573f669b4720cf89e0a35e41c4392ad",
+      "prepared_code_sha256": "dd1b531b19eaff8f3d514fe4e8baf3f877abb9f274cda8afaac3f0e9eca6275e",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1eae72bebb8be899",
+      "contract_name": "ProofOfExistence",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "1eae72bebb8be899d767654206f813e28515b2746b165ea3ec4847b6b7f360a5",
+      "prepared_code_sha256": "e86d521b3415559a9a24d7cca233233ac96698d97aa899002a32a1bb7a1af779",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ffdca85d0a8b679b",
+      "contract_name": "5164.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "ffdca85d0a8b679b8ab0e6143bf835fe0de8704c617f93629321112d0e8da65d",
+      "prepared_code_sha256": "ffdca85d0a8b679b8ab0e6143bf835fe0de8704c617f93629321112d0e8da65d",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_2f8581b3a2ff4d8f",
+      "contract_name": "BasicToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "2f8581b3a2ff4d8fdeec7ff036e5065f3ca80e5393ff8fba5d90bc7cbbc8157a",
+      "prepared_code_sha256": "166b0c0e5a8d7e1690bacd55d7469ca7b64d62c441dd329e3225fc10c3967d82",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_4384b766a579b4e8",
+      "contract_name": "SnooKarma",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "4384b766a579b4e82d46f7af864a149adb4f5ad3ac1816f5805df3800937b12b",
+      "prepared_code_sha256": "160e50030916eb08dcd18d566f1dea8f13ba8acb7ec8f73e0c4f126354d6d677",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1a812778a0cf77c4",
+      "contract_name": "19714.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "1a812778a0cf77c41409571c725792c1b393298016e0e9f235cd598cbbaa446c",
+      "prepared_code_sha256": "1a812778a0cf77c41409571c725792c1b393298016e0e9f235cd598cbbaa446c",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_02d234affb798798",
+      "contract_name": "dumbDAO",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "02d234affb7987983dd5e8322993dcf656b27daa867c95894cba3334e55869fe",
+      "prepared_code_sha256": "5785b0b160820b09937a4a0c9d62ee4f97c0f639022bb55efc4d78c249015a1b",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_d41f84598fd9cd26",
+      "contract_name": "GasPriceOracle",
+      "source_files": "eval_PO.jsonl",
+      "original_code_sha256": "d41f84598fd9cd26c07de4dccba66fdcc8f29f07fbdcf5139fc3a59afc86eb8d",
+      "prepared_code_sha256": "c048a093e6bb14b8a2da16d5f6d8fb1e957260e899a477c99dae18bb3c9e1ee2",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_5e784ca2507f5be1",
+      "contract_name": "Crowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "5e784ca2507f5be1725ca7d5d83141ce81a91b27f51a819c68805a4c35788cc1",
+      "prepared_code_sha256": "81a1c42d006e003fb51f82a24ef1a50c364f541346df3cb2912c3f9c44c5d726",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_49cbb14692261c70",
+      "contract_name": "Overflow_mul",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "49cbb14692261c70c5ade058710ac4eaab132b66c7694deaf295a49cdab88255",
+      "prepared_code_sha256": "227cf0f4944e9a99c953aa89015310d8d703ab93e49917a5dbdb978a879a9e79",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_2ede211adde6e235",
+      "contract_name": "FloraFicTokenCrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "2ede211adde6e2351566ab907576f67c56ddfe057f73c6cede9096c6be253f34",
+      "prepared_code_sha256": "adfc90e1131e1bff49bf827a75f2b449676cb1974ef69ad31a5d334709834a4f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_21b11e20c35ad6de",
+      "contract_name": "Cillionaire",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "21b11e20c35ad6de70d29e0a887b4697cdf5b276d43562fd525df594e2c7358b",
+      "prepared_code_sha256": "21b11e20c35ad6de70d29e0a887b4697cdf5b276d43562fd525df594e2c7358b",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_8e56b024f008ccf9",
+      "contract_name": "Ownable1",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "8e56b024f008ccf9abce406317bf45f77bede7d5d3a0bd9e6db147be5678f66f",
+      "prepared_code_sha256": "6f965442a41a662697d195bfeca6bcd11c458c02efb3ed54558359269a4f6357",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_9ecf81ff826e51d2",
+      "contract_name": "27.sol",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl;eval_timestamp.jsonl",
+      "original_code_sha256": "9ecf81ff826e51d288e17159c5cea654e08708a730adfb184a119eae0c242598",
+      "prepared_code_sha256": "9ecf81ff826e51d288e17159c5cea654e08708a730adfb184a119eae0c242598",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_8b933546ed6adde5",
+      "contract_name": "53.sol",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl",
+      "original_code_sha256": "8b933546ed6adde534b39419aacee6ea74c5c729e36f65ce811e3abbac5fd540",
+      "prepared_code_sha256": "8b933546ed6adde534b39419aacee6ea74c5c729e36f65ce811e3abbac5fd540",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_bf84e52d999e5825",
+      "contract_name": "EtheremonEnergy",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "bf84e52d999e58256bcad5c72b8793a02d0a1d2f2c6abfd986b4391925ac0a3c",
+      "prepared_code_sha256": "bf84e52d999e58256bcad5c72b8793a02d0a1d2f2c6abfd986b4391925ac0a3c",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_8f05770e6a4c6b87",
+      "contract_name": "PaymentProcessor",
+      "source_files": "eval_AV.jsonl",
+      "original_code_sha256": "8f05770e6a4c6b875bbbbeac893fe08313836e7ee58624ec3671f922d2324411",
+      "prepared_code_sha256": "1df4fe249c0b94e07636736ea021b6186df21bb19c4efdb2384a428684e15a54",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_f3f665704f01bf79",
+      "contract_name": "EA.17.Exposure",
+      "source_files": "eval_EA.jsonl",
+      "original_code_sha256": "f3f665704f01bf79b1d5ee261b22cf1191e30a94ebfadc8cc634c4755b39f1af",
+      "prepared_code_sha256": "345b4ac32a3290c1d527e08119976d545dd84e8458a8fe58611174aba908d41e",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e6e517c2808e5e86",
+      "contract_name": "SimpleDAO",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "e6e517c2808e5e865717434ac6534e6f38920d4985911c4d05d3c9325cd56084",
+      "prepared_code_sha256": "53e196c18c535cd8865cb6836f6f26657da509d495c6cec28876bf7a6f2545e6",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_fd02ec37357b88a3",
+      "contract_name": "CrowdsaleExt",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "fd02ec37357b88a3c582d2d8e39646cf3889cbce83acb184ee5e2a5ec6824b24",
+      "prepared_code_sha256": "1527418e60c1bf7b93e98e27d6d1457b4959fff6b832afa71a4e03df365794d1",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1f17e53b92689cd2",
+      "contract_name": "50010.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "1f17e53b92689cd2163cc2f38c310f4288d928cc812bc427c12e5493046d5133",
+      "prepared_code_sha256": "1f17e53b92689cd2163cc2f38c310f4288d928cc812bc427c12e5493046d5133",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_1835bc16177a5741",
+      "contract_name": "Zmbc",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "1835bc16177a5741303b741c524f7203265c482a47b01431319f405c4c1e9acb",
+      "prepared_code_sha256": "7f256da320a55148c6e81b3dd007aa1ff42172b286add557f70589719c5ab98f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c118b6b5ef2c9c7f",
+      "contract_name": "PreICOProxyBuyer",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "c118b6b5ef2c9c7fc6b4dbabee9eeb78eb253691ed72a1a5d8af724ee6b59b73",
+      "prepared_code_sha256": "5fe476dfc75da8624c87ed2e2c8e99f14fe32f3c52fa56bbeb9f75c603e7ef99",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_877cd83a29706ed0",
+      "contract_name": "5142.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "877cd83a29706ed08df0a8127aed5ff5ccf8b14035a46afbefdeb6760c46ae49",
+      "prepared_code_sha256": "877cd83a29706ed08df0a8127aed5ff5ccf8b14035a46afbefdeb6760c46ae49",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_478abe06087e0dd7",
+      "contract_name": "YieldFarmingCalculator.sol",
+      "source_files": "eval_PO.jsonl",
+      "original_code_sha256": "478abe06087e0dd7bc688e62dc24237bf10c237619aaa926f5459f22f2d02cd2",
+      "prepared_code_sha256": "4e96635a4d7739c7d9cccdc060cbc2f6e7e605777d43c40bd06b600832fb4694",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_00a21e273440ebbe",
+      "contract_name": "RewardDistribution",
+      "source_files": "eval_IS.jsonl",
+      "original_code_sha256": "00a21e273440ebbe4d72a0735e8fc2ccc2e2e127782f0ef176e65f7e652c58b6",
+      "prepared_code_sha256": "5f6cbefc01f115091dcef69138f105d546c578efe888ccf42a8955f3f685719e",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_61c135d84961eba0",
+      "contract_name": "30925.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "61c135d84961eba0ebd8c4b6dd3af58c07b42cec68a8a4c52fcafb3bfd83245a",
+      "prepared_code_sha256": "61c135d84961eba0ebd8c4b6dd3af58c07b42cec68a8a4c52fcafb3bfd83245a",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_d46aa840886e05b5",
+      "contract_name": "40777.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "d46aa840886e05b5e5112926e16f9d980934379a565e1c83bd152340985a9b2d",
+      "prepared_code_sha256": "d46aa840886e05b5e5112926e16f9d980934379a565e1c83bd152340985a9b2d",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_4659f617608b5831",
+      "contract_name": "12292.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "4659f617608b5831bfc68217b995cecf71e6f991ff5800075909ac037b1f7363",
+      "prepared_code_sha256": "4659f617608b5831bfc68217b995cecf71e6f991ff5800075909ac037b1f7363",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_a42aec8d21fb524a",
+      "contract_name": "keepMyEther",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "a42aec8d21fb524a906ea3db83155ce7af7b487b1470095a06337b574fbf7862",
+      "prepared_code_sha256": "8e675194a50529bf33af6dc8bfe7f4914fb3a0d8392bb6e78bb9e144fb364aab",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_0a13c27b6cac9859",
+      "contract_name": "BasicToken",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "0a13c27b6cac98590865ecc52278ee9a47eac862f66578df9df70294ac53c874",
+      "prepared_code_sha256": "e170d3469f05f806127c1f1283ef9dbc7d48b52facb216e8f983ad43c245abbb",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_d54d111a9ebdd178",
+      "contract_name": "Distribution",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "d54d111a9ebdd1787cb8ce5bf09c2cc1bfcb7c8fca0d148be1e2622bc2985158",
+      "prepared_code_sha256": "4f237b74f37e7070d3ce6bb70397753496b2f761bf277f5198d847bd41288910",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_638afebee6573243",
+      "contract_name": "81.sol",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl;eval_reentrancy.jsonl",
+      "original_code_sha256": "638afebee6573243ae867b6ecc9e446f3d61412200f663608bc0abe06555a4cb",
+      "prepared_code_sha256": "638afebee6573243ae867b6ecc9e446f3d61412200f663608bc0abe06555a4cb",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_c6a27411f93a901f",
+      "contract_name": "MergeCoin",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "c6a27411f93a901fd9ecf9469fd1a0f2669f4719b3cf1d1092bbae946419ec73",
+      "prepared_code_sha256": "4a976fef4ea892016e0595a897954bd742970d1769c0173e4c199349503732f0",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_32c07ff8dc820686",
+      "contract_name": "Tokenlock",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "32c07ff8dc820686e89ef7db3bdead5a1e828297b48288a74e5606fb5b967e8e",
+      "prepared_code_sha256": "3a3018d3b73457e5943aef6b66b992cceadb3d262cc0e89edea880e48644f782",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_2524f35cf543d0f5",
+      "contract_name": "OutCloud",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "2524f35cf543d0f5de17a775c90af1bb0f52e21ace4a7a17c7539b3bd613a9af",
+      "prepared_code_sha256": "6738e0af1b6fcd32957f2931d0c5447c6dfbec88fd4159c5d8f82778557a8919",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_09f47059f3053006",
+      "contract_name": "EtherStore",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "09f47059f30530067a111e84285c282eb8da2a21bc11eae7de36b43eeb5e423e",
+      "prepared_code_sha256": "b63eaa3a452fdc2503ddd75ce13c8383e2478eb5b860f4c5c573ad30b6886959",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_025d38ed87ce7f4d",
+      "contract_name": "LCBrixTokenCrowdsale",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "025d38ed87ce7f4dcd07855c9cf7c363f4cb027e795d0fe143d329a108c98bb4",
+      "prepared_code_sha256": "052d383b2d74c6541557ec5e5fecd6a249c88be4688abe887aad978df60cf88f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_125f55337196f2a4",
+      "contract_name": "17401.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "125f55337196f2a4843556608dc369f0172e405ed4f40d3914c34d7762fdc79e",
+      "prepared_code_sha256": "125f55337196f2a4843556608dc369f0172e405ed4f40d3914c34d7762fdc79e",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_8c103c4e342713e7",
+      "contract_name": "IncreasingTokenPriceCrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "8c103c4e342713e7b0cae14fdedf2a61116d498253a590c09eb64ffec8663d57",
+      "prepared_code_sha256": "13ed7d854e8d7f669ccf76fd21af37ed32e5441623f523d9a973f3a375865b68",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_505e26231d113bc8",
+      "contract_name": "ProVisionRaffle",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "505e26231d113bc89c1bcde4a99dd68b01c624427bf83a997ebbd6a004081a8e",
+      "prepared_code_sha256": "6e109bdb4b35ec314465d003c4515242bee259bbb481bc3742ce24863361396d",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_130f1079683e004f",
+      "contract_name": "317.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "130f1079683e004f204bdd91d4ed32b3494cea6a7bad1bb8b6fd916b671e38c3",
+      "prepared_code_sha256": "130f1079683e004f204bdd91d4ed32b3494cea6a7bad1bb8b6fd916b671e38c3",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_6cdcc6b3caf2f538",
+      "contract_name": "CharityFund",
+      "source_files": "eval_AV.jsonl",
+      "original_code_sha256": "6cdcc6b3caf2f538d17291a1b3a6cb34eb102ca4c3dbbfe6b5f21d983e0acefc",
+      "prepared_code_sha256": "888f428b291400ef0c362b872757b0e6f26b26be2068286214d4dd48e838b421",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_22c1120d8aa8c8f6",
+      "contract_name": "BlocklancerToken",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "22c1120d8aa8c8f692127768a0c9a1431c3650b4746c7c4679a5cb2d3d5153b8",
+      "prepared_code_sha256": "1d4a4e7abce2fa535ae773962650dd69f72fc6e6af60258b1f34420365b22104",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_75219fa12e74db0b",
+      "contract_name": "LuckyETH",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "75219fa12e74db0b52292a8fc43c3211cc5fa214c01c02a54a9cb4872fed6ebb",
+      "prepared_code_sha256": "0b22e1d62c0c9584212307813ee08c22662285de35732fb0007af73495b6bca5",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_48318080f900dcc0",
+      "contract_name": "TokenLock",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "48318080f900dcc096b749661db2e45e2ba4bbfa0faac12dd4a346cd1b5e12a2",
+      "prepared_code_sha256": "f4770eddf3ad982c20d56c095262af8f85458f1cd35eda8c1d037325cb913ce7",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_8b7f317cb9870e18",
+      "contract_name": "CryptualProjectToken",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "8b7f317cb9870e188ddd8cd5ae574ee737f9da1fd59078f690a5aca30359cd79",
+      "prepared_code_sha256": "78f0f1f3c4c93167b8b12ce41f04c01dd16d8e6dc2f904327a4196f996a1463b",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_dcf0c5b3747128b6",
+      "contract_name": "9230.sol",
+      "source_files": "eval_integeroverflow.jsonl;eval_timestamp.jsonl",
+      "original_code_sha256": "dcf0c5b3747128b6c513c56e4451a937082ced5816daa46dbffc675799646f57",
+      "prepared_code_sha256": "dcf0c5b3747128b6c513c56e4451a937082ced5816daa46dbffc675799646f57",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_a675dc59a4b91ecb",
+      "contract_name": "50793.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "a675dc59a4b91ecb41ee7f7d3df182ec0d9d3ed496f84f0f8af1f47b41a30005",
+      "prepared_code_sha256": "a675dc59a4b91ecb41ee7f7d3df182ec0d9d3ed496f84f0f8af1f47b41a30005",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_c8cb050e465a115f",
+      "contract_name": "SaleBalanceTracker",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "c8cb050e465a115fdc2e34ff320185c1e0371d2e7ba07fb9efcf9296b6d14dc7",
+      "prepared_code_sha256": "6a94192bc337274884839dca9202460aeb30e1a04967e2cc05ef743fdb91a4ab",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_19d3938fe5fc271e",
+      "contract_name": "10736.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "19d3938fe5fc271e858375ea8c98d8b1630ce4040a602850cc06d525794dc604",
+      "prepared_code_sha256": "19d3938fe5fc271e858375ea8c98d8b1630ce4040a602850cc06d525794dc604",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_23cba199973d1cbc",
+      "contract_name": "1319.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "23cba199973d1cbc7520f05a11249c12e061f898bd0dacda4361fad3096c085a",
+      "prepared_code_sha256": "23cba199973d1cbc7520f05a11249c12e061f898bd0dacda4361fad3096c085a",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_dc0a0f77941a8dac",
+      "contract_name": "11457.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "dc0a0f77941a8dac12d292ae7d442d55e9fa600c4858c170f5d19cf02d740a4b",
+      "prepared_code_sha256": "dc0a0f77941a8dac12d292ae7d442d55e9fa600c4858c170f5d19cf02d740a4b",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_5b03ffb5529c36fc",
+      "contract_name": "ShareXTokenVault",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "5b03ffb5529c36fc7bab39616723157d43564ffb247ec8d77786b42945e1855d",
+      "prepared_code_sha256": "62d1845dced952a955315916862da6397b6c023361639eb476f68aa7bc948c8f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_3caf8a328cd6cf38",
+      "contract_name": "57.sol",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl",
+      "original_code_sha256": "3caf8a328cd6cf389a21d3ff99cbeab2a42c84f8a1caa5e0aa3690e0027ce1ba",
+      "prepared_code_sha256": "3caf8a328cd6cf389a21d3ff99cbeab2a42c84f8a1caa5e0aa3690e0027ce1ba",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_4826f191bb92b271",
+      "contract_name": "Escrow",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "4826f191bb92b27143c12eaef31fbf19b30555050c1e3ebf99ebb265c371f352",
+      "prepared_code_sha256": "dfb500913c3048c6115f5980a97522966a998e69ef9ae52bd61599dbcc7e20b8",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1b376f4711f4fdd9",
+      "contract_name": "12894.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "1b376f4711f4fdd97f43fdb812ac6a87950ca202f0b191a43f2669db7fcd3ba6",
+      "prepared_code_sha256": "1b376f4711f4fdd97f43fdb812ac6a87950ca202f0b191a43f2669db7fcd3ba6",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_baf65bb092ee80c1",
+      "contract_name": "10674.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "baf65bb092ee80c1e9ffeffbe88ce3571e0cb8bee4600c12d4ca1a5c6ed7c8ef",
+      "prepared_code_sha256": "baf65bb092ee80c1e9ffeffbe88ce3571e0cb8bee4600c12d4ca1a5c6ed7c8ef",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_b2574c514fc1f164",
+      "contract_name": "Omnipurse",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "b2574c514fc1f164ba1623cf3734108ac99951f372d16978ea67c06d43e94a23",
+      "prepared_code_sha256": "b2574c514fc1f164ba1623cf3734108ac99951f372d16978ea67c06d43e94a23",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_88c2ef3c5c9a9119",
+      "contract_name": "CryptoJingles",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "88c2ef3c5c9a911938b818de6bbac344ccfe1fb2f1a16011923450a7bc28579b",
+      "prepared_code_sha256": "c71f0a17f3ec779af5237730b44acb1c48c7d73ad47ca6d7ae70359d76aba02c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_fddf797d90206584",
+      "contract_name": "ShortingRewards",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "fddf797d902065845c97364845a7e667db40e286838d3116d621f284172ec501",
+      "prepared_code_sha256": "a953808294b009abf185b0ec1fcb2e05731dbb887c7501ba2d65636e979ba899",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_d441b2464de7b35a",
+      "contract_name": "tokenHodl",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "d441b2464de7b35a1423a3f3ed647cb0f72222aed4717e0eadc36f6c2db61e7f",
+      "prepared_code_sha256": "29c43493b0a9502cc29f19855dcd3f92fd44180709175cd02d06487124ba8bba",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_b89753c68a10cf0a",
+      "contract_name": "NeuroChainClausius",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "b89753c68a10cf0a27671d764040880fcca43c44b0ff91177777c4e9050359db",
+      "prepared_code_sha256": "5f3506ce289650836d7a02308b468e35b3190ea5a5d3afa3d46a54b8f5c4e2bc",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a3a4b55ca0561aa8",
+      "contract_name": "CardsRaffle",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "a3a4b55ca0561aa83a7a473da16e1c3ac96c3f4b5bf17fb11f2c8bc468337ee5",
+      "prepared_code_sha256": "a3a4b55ca0561aa83a7a473da16e1c3ac96c3f4b5bf17fb11f2c8bc468337ee5",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_f17ee990a65e880a",
+      "contract_name": "TimeBank",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "f17ee990a65e880a9137a94bb834d326a6efd48856875c83a75d966f34047c25",
+      "prepared_code_sha256": "ed6b5c379ac5fd20803770249fe2f42f873a73fd270a14acb037132a5fc78b9a",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_0c865577e149c776",
+      "contract_name": "TimedCrowdsale",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl;eval_timestamp.jsonl",
+      "original_code_sha256": "0c865577e149c7760a98223b83f5baf24cc60fa8cb48373bf19aa1b89c8f225e",
+      "prepared_code_sha256": "acb4e4a1adea2ec7ed34d9c9183af4130ed90b2333f32ea6d5c5d969fe2aa1de",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_cc0f5566328e4e6d",
+      "contract_name": "OutCloud",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "cc0f5566328e4e6d7e17ac0fc68bb00eafd93f384193c9c39f23eca13a83d7ae",
+      "prepared_code_sha256": "e5b15e084b45194e2be11cbb00c1405090081eb50c34d66f1d17b81bef61cf83",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_49a3552a5ede3e1a",
+      "contract_name": "SponsoredItemGooRaffle",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "49a3552a5ede3e1aba3cb9c25d9437c3218644ee9e3e4ff11bb197b8cf331da7",
+      "prepared_code_sha256": "361e23885ae92c77df7b379ac68644ad5323f2713827a67d3a5edcbae6a1ed9a",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_bd8c830e4b247834",
+      "contract_name": "50012.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "bd8c830e4b2478348868e0d0c190350ee7860d8b17dbec293693bafdf98454a2",
+      "prepared_code_sha256": "bd8c830e4b2478348868e0d0c190350ee7860d8b17dbec293693bafdf98454a2",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_25710f753751e57b",
+      "contract_name": "TMTGBaseToken",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "25710f753751e57b9d6fd86addbcba02983d91bb68fa492ed223cb2055a7e9b3",
+      "prepared_code_sha256": "6d72516e6c54d15ecf9242e618ae74a4a49ff1e3a29423d3cdcfdfa8dc53bb96",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a34b7e919130d691",
+      "contract_name": "9850.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "a34b7e919130d6915d9e2d7c81e3ae11c463cfeabafe11685e38032a16dd4bdd",
+      "prepared_code_sha256": "a34b7e919130d6915d9e2d7c81e3ae11c463cfeabafe11685e38032a16dd4bdd",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_cf09a77dc19cd02d",
+      "contract_name": "10369.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "cf09a77dc19cd02da1cda7bf3eb8f375a82388bb51b856fee4162134135c3607",
+      "prepared_code_sha256": "cf09a77dc19cd02da1cda7bf3eb8f375a82388bb51b856fee4162134135c3607",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_eb08a688530448c9",
+      "contract_name": "SimpleBank",
+      "source_files": "eval_IS.jsonl",
+      "original_code_sha256": "eb08a688530448c9fe181bfce4926ee933d0f7eb4e5c4d5d2d1556821c6ebd65",
+      "prepared_code_sha256": "bfac66058217fa7ab56f3ca0141eb9f9cac7b48ffdbf078558ef7ad3fb1b9573",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_fb86afa9706fd79f",
+      "contract_name": "Halo3D",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "fb86afa9706fd79fe014c0e31a101c2d6deef0f94938dbb1c43e1bfc01d7fd5c",
+      "prepared_code_sha256": "fb86afa9706fd79fe014c0e31a101c2d6deef0f94938dbb1c43e1bfc01d7fd5c",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_28881705724e0e5a",
+      "contract_name": "Infocash",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "28881705724e0e5a0c39c18bd628e7e509f2e53f002550f86b5ab8be93b0b06f",
+      "prepared_code_sha256": "1e255a4b3b413ecb054cafcb11034825ec12568fb5114c698949b661a69f52a1",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_b5bf091e21e9388f",
+      "contract_name": "A2ACrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "b5bf091e21e9388f1aaeb43a02b6c3a1a939a9a99c10a3ac5419526bac74c66b",
+      "prepared_code_sha256": "a24c26835fe47fc6de66ab3863f90c3fd5916cc7805fdb8d44767a6cff0afb83",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_2fc109cc683e98c1",
+      "contract_name": "ParcelXToken",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "2fc109cc683e98c1574663fa5bc8e92a08cf0e5485326afd913e49c1615f4841",
+      "prepared_code_sha256": "8966993e2acc8b3edb1b73db27ca59576af3efb04f4fedd58a7fae6e38d310e6",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_769d9d0445f067da",
+      "contract_name": "ProgressiveIndividualCappedCrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "769d9d0445f067da6126b1c29176d2d0d3252181d900f54b556d734370f5fc3f",
+      "prepared_code_sha256": "fa191145d40f900099aea45110000a97a3ba7f7ed27654ecea2e4958e7ebfc41",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a9ff6fd812ed3ba8",
+      "contract_name": "OutCloud",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "a9ff6fd812ed3ba842233565d0dd4d6e8a9992aaeab13eaf47a46be72cab8435",
+      "prepared_code_sha256": "1112c3ad1c659c990855ac63b04edff03f3b1060803953bb480dca9a6f8d46d0",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_68812f65ae8ebc98",
+      "contract_name": "HODLWallet",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "68812f65ae8ebc982e89c8b5a1ede9a9b77df2a448ce72793c7b4023df00e76d",
+      "prepared_code_sha256": "68812f65ae8ebc982e89c8b5a1ede9a9b77df2a448ce72793c7b4023df00e76d",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_03e0ebebd372ec9c",
+      "contract_name": "EtherDelta",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "03e0ebebd372ec9c4c54abd719d36875ccb818a617dc57849985288c8e5d0e6c",
+      "prepared_code_sha256": "cf665817100ee25f2ee1074d57475c15a555b80070f551e9d94c0e52d8554eac",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_899f1a76ca12e6fc",
+      "contract_name": "Reentrance",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "899f1a76ca12e6fc4456b7703466ed4dadcd3208d3b537a5bd40c45841c26ebf",
+      "prepared_code_sha256": "87886dc4dab9d0dfcce2b29eb894752d84a960a430ba357589b57f39ae16f0a6",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_3e8d0fb527c4ce2e",
+      "contract_name": "KuaiMintableToken",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "3e8d0fb527c4ce2e4791f30f06b0f4a24c8d4b3250bb932a36af368b7772e8f4",
+      "prepared_code_sha256": "3e8d0fb527c4ce2e4791f30f06b0f4a24c8d4b3250bb932a36af368b7772e8f4",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_1185d6dd96d3112b",
+      "contract_name": "Tokenlock",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "1185d6dd96d3112b3a0dc8dffa206703e33718d78719f834a2e97f82bd72e4c8",
+      "prepared_code_sha256": "1e6e6eb9b680ef91fd8e7b63f7d5975d3e9bd892dbb1bebc1d4eaa150f102559",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_412ae04a3fbd20f6",
+      "contract_name": "ProtocolSettings",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "412ae04a3fbd20f69f4de3f1f437cb87524df5d9f2c1a39ed544d813ef32b9db",
+      "prepared_code_sha256": "412ae04a3fbd20f69f4de3f1f437cb87524df5d9f2c1a39ed544d813ef32b9db",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_d57b429f4cf99d14",
+      "contract_name": "TokenCreation",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "d57b429f4cf99d14dfd1cd85be395819c9125372fa201e62731cb07a22f76978",
+      "prepared_code_sha256": "a246669cea5320760b86830e0bbc3027b4ff49e380d44e33acfb32a8880f8a60",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_09ebe0ee0632da6f",
+      "contract_name": "29983.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "09ebe0ee0632da6fedfb36924c36f87c550d3fc9ac1c74bd84e6e3e78bcb2069",
+      "prepared_code_sha256": "09ebe0ee0632da6fedfb36924c36f87c550d3fc9ac1c74bd84e6e3e78bcb2069",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_5e1cd9b5c57907ed",
+      "contract_name": "FrozenGuard",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "5e1cd9b5c57907ed810f770bc99101c9fb0268d33a7b654f8c54b9af23055cd6",
+      "prepared_code_sha256": "88bff66d310b07278ee37c0d28a91be46355fb49f444fd9f0a0c9935fecbdf8e",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_64ebb6daff6d279e",
+      "contract_name": "Proxy",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "64ebb6daff6d279eb96479b0713fdede02ee9f330985c3f875c8bccba6f30b4e",
+      "prepared_code_sha256": "ee340b99e6391d36e2560218ecd55c67c9d36a8dd179f43b345c0a35e205dc51",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ff9418eeb0a7a80c",
+      "contract_name": "HODLWallet",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "ff9418eeb0a7a80c92b763cf2240010331bbd71a4610c77ea878901028dced05",
+      "prepared_code_sha256": "bd35339b92a6cf80d9c5fe5c8cffb8bb705c9018b257ba37cbfb92bf2274d31c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_7f8ee750b1cc3456",
+      "contract_name": "TokenDistributor.sol",
+      "source_files": "eval_PE.jsonl",
+      "original_code_sha256": "7f8ee750b1cc345611ec4d4cf7c5eda73fc6c89682012fe07a5ea3ef963f64fc",
+      "prepared_code_sha256": "102309812aad904b6d223b9b0ad6f48f786ad4a844e8498ec316297a7958b838",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_97411ae250909670",
+      "contract_name": "FunFairSale",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "97411ae250909670c55ac22ba718fcdc418fac13807fa91d8685e8fcc438cd95",
+      "prepared_code_sha256": "0e043a684316c1ea498e721a79209940cc2642a77cf5b9dcce22fcbcbd245301",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_bcaa8e2140ef35bf",
+      "contract_name": "ERC223Token",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "bcaa8e2140ef35bf6b7459791ae8131355757f1f5b55d6b00d25031b5b5aea89",
+      "prepared_code_sha256": "f9bb91a303f43a68574531c9087fb01204ac1214c5d64bbecec3a617ba1f8da6",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ad74ddf10a03bdbd",
+      "contract_name": "MEWCrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "ad74ddf10a03bdbd055be2391a5409a3fa99a7f09b1e77e571d0f616ef1450ca",
+      "prepared_code_sha256": "7a97f1532d32185b8690ec6e01ad861c1874c4cbe7edb964cc21d97dd8795c1c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_7bbd7431bfdb5245",
+      "contract_name": "Test",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "7bbd7431bfdb5245eaac073af0b92ee182464f8ae258a7b06f4633f50e98fb23",
+      "prepared_code_sha256": "bd1135d7b5e4013487be2f3536e5d8f940609e47bce3c171916cd9686f59fd4a",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_832dd9e217c67816",
+      "contract_name": "YieldDistributor",
+      "source_files": "eval_CI.jsonl",
+      "original_code_sha256": "832dd9e217c67816df4c22d8465a1ad88a25d9eccf6cb729f5ecd8c16922cf5b",
+      "prepared_code_sha256": "88a6a291fedc7ceaaca33b262cdbb1213575d6d6c5ede2e96c5c1fe651c4b456",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_965570dc720cdded",
+      "contract_name": "DaoAccount",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "965570dc720cdded5a21fc623d9cec6dbb3979236eea321b732d07cc2ba3cbe8",
+      "prepared_code_sha256": "965570dc720cdded5a21fc623d9cec6dbb3979236eea321b732d07cc2ba3cbe8",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_49aac9b4d0b8ed0e",
+      "contract_name": "UniswapV2Pair",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "49aac9b4d0b8ed0ee23c62b7de072f9b42f9fe950220ac6ae7a9b075a804588c",
+      "prepared_code_sha256": "49aac9b4d0b8ed0ee23c62b7de072f9b42f9fe950220ac6ae7a9b075a804588c",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_91168d0505ef13a0",
+      "contract_name": "Token",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "91168d0505ef13a0d50808754f3973c623fe0c1f060bedb8f12683f320b9a966",
+      "prepared_code_sha256": "02e3fc18743b02dd12593def66fd55eb2642ecb54fa7c97f1e3ebf72468a65b8",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c7c4f7ea5013ff7b",
+      "contract_name": "30254.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "c7c4f7ea5013ff7b08d61f2073f7616a35ef37286566fd3057b6706f1e04e397",
+      "prepared_code_sha256": "c7c4f7ea5013ff7b08d61f2073f7616a35ef37286566fd3057b6706f1e04e397",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_4b93ddc70db7add2",
+      "contract_name": "50001.sol",
+      "source_files": "eval_integeroverflow.jsonl;eval_reentrancy.jsonl",
+      "original_code_sha256": "4b93ddc70db7add2ba8888814470caec14b83e1a0cad2f8a36e864e8a34b6714",
+      "prepared_code_sha256": "4b93ddc70db7add2ba8888814470caec14b83e1a0cad2f8a36e864e8a34b6714",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_7ec4e0cd37324da0",
+      "contract_name": "F3d",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "7ec4e0cd37324da05f10715aa190a611179b8c2f06e142b9a7b2ecc57b258665",
+      "prepared_code_sha256": "02d5a9d6d979f2a4155143eb860539c54059878b9a5ad42ccd3245e417b1109b",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_00dbb2cd170fa088",
+      "contract_name": "LendingPool",
+      "source_files": "eval_AV.jsonl",
+      "original_code_sha256": "00dbb2cd170fa0881a9bf0426b652b1f6f501afa8c120447762a9bc238aacc86",
+      "prepared_code_sha256": "eb4298e9d24d98fc3b539c026d5854205e0e5926c10863a7fd05d4892802f55b",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_76c7414a2ce28100",
+      "contract_name": "MuskTokenVault",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "76c7414a2ce2810083f9f5a5c351bc759922646e3087bd8a91fe21846a6c4e81",
+      "prepared_code_sha256": "8f80bc8846c676aef6f1ca1f2a34bfc0c70871ebda6cdb790774628636f7a42e",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_7ddaf67afbeac4fa",
+      "contract_name": "1115.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "7ddaf67afbeac4fa5493ac9a00f44799a2bbc823f00a8d4b9e73173fcb4848ff",
+      "prepared_code_sha256": "7ddaf67afbeac4fa5493ac9a00f44799a2bbc823f00a8d4b9e73173fcb4848ff",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_d1680f6a14250135",
+      "contract_name": "dumbDAO",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "d1680f6a14250135e017ee7586053e47c30530df918897428de2be96182f6fba",
+      "prepared_code_sha256": "d1680f6a14250135e017ee7586053e47c30530df918897428de2be96182f6fba",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_d91fbc5250a083d9",
+      "contract_name": "BorrowLimitController",
+      "source_files": "eval_IS.jsonl",
+      "original_code_sha256": "d91fbc5250a083d93b69064be10e3ac0cc7a3c11e725044390e7298d11cd9925",
+      "prepared_code_sha256": "804fd31cde5a8e175affa7dc314fb62df5dc68fee16f3751eaa52b728485488a",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_cebbf8e0de48f02d",
+      "contract_name": "8099.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "cebbf8e0de48f02d5d6a4ab27510fc681e27e81fc67f6e78007273d5b31e725c",
+      "prepared_code_sha256": "cebbf8e0de48f02d5d6a4ab27510fc681e27e81fc67f6e78007273d5b31e725c",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_80b188080cc02773",
+      "contract_name": "SecureFund.sol",
+      "source_files": "eval_AV.jsonl",
+      "original_code_sha256": "80b188080cc027736bb88584bc7d9344c1546ad63190a70282b8fbde1e00b128",
+      "prepared_code_sha256": "f41d7bd4c83c028823da1f474ffe1b9cb3b0147036135280d9720f3246e25c70",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_cc8dff596622e338",
+      "contract_name": "keepMyEther",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "cc8dff596622e3383afb6b80f03618defeb09eb481b0978aa63e8b47e2b91fe5",
+      "prepared_code_sha256": "8e675194a50529bf33af6dc8bfe7f4914fb3a0d8392bb6e78bb9e144fb364aab",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_6bf9573508cd56c9",
+      "contract_name": "50662.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "6bf9573508cd56c92bf14b13692015dbb64ad59f5d16d24a2e076c1359c84ebc",
+      "prepared_code_sha256": "6bf9573508cd56c92bf14b13692015dbb64ad59f5d16d24a2e076c1359c84ebc",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_02033dfd9a3d599a",
+      "contract_name": "WorkIt",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "02033dfd9a3d599a66a673a9651b3e66636ac18b1f6b0d84f83042dad0b9d357",
+      "prepared_code_sha256": "0261a582386f472f11b7794b4ab65808485bc3c9058de87db7f8bc82595feee6",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_3588586106014cee",
+      "contract_name": "Forwarder",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "3588586106014ceecb281d5f62fa154c3a208e00355a07c37c4495375bd5f6ad",
+      "prepared_code_sha256": "9d42f626eabbfdf656c5f1ad0d0429728b6f367f746561aacafd532ecdcc54da",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_69aa40a44df68157",
+      "contract_name": "tokenHodl",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "69aa40a44df681578e71f6f0e25c423d99cc395a8b713ed0809f864aa16e1bf9",
+      "prepared_code_sha256": "61e7562660eeddcae2e83b7d81fc8eedbf31a9d307bab3c63ce4d2382e0506e7",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_f65a5f65abeb23f5",
+      "contract_name": "TelcoinSaleCapEscrow",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "f65a5f65abeb23f509677ee3e0f1f1540533c4ec224047a6577051204325a387",
+      "prepared_code_sha256": "c4d116d02718b537e4c8b67f483c4da9810d6ac7dc5ec1e58c786ad508425362",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c2ae32ba4e0d0d36",
+      "contract_name": "PreICOProxyBuyer",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "c2ae32ba4e0d0d36f8522ae1c8a747793334945c66610d5ec6d1018e7e9a0858",
+      "prepared_code_sha256": "41bda6fae47a3b66783d9172a5fae14008cc277c8422b1b7302bd9e90c97e78f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_7e99c0f83687a022",
+      "contract_name": "10970.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "7e99c0f83687a0226f2e45d957b6975536398e6e770e8c2d597ec5d0a30f6930",
+      "prepared_code_sha256": "7e99c0f83687a0226f2e45d957b6975536398e6e770e8c2d597ec5d0a30f6930",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_472395b422688d40",
+      "contract_name": "ProfitSplitter",
+      "source_files": "eval_IS.jsonl",
+      "original_code_sha256": "472395b422688d4085ff29e987041596edb1389b0861222632a74f48f7dd972c",
+      "prepared_code_sha256": "4636dbba0c646e9b4712fcd9e41016eddef176259b5260cd5b044f5c1cc79bbc",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_8cd5645274ba0945",
+      "contract_name": "FsTKerWallet",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "8cd5645274ba09457906efeb0ac69a2251a80bdae98396cd9473d87b6c9222ed",
+      "prepared_code_sha256": "58010c51b0297d2f527b49abf861847a67e7942a96c084bb9b3a3808238bb475",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_9533a9c08e4ea10b",
+      "contract_name": "LendingPlatform.sol",
+      "source_files": "eval_PO.jsonl",
+      "original_code_sha256": "9533a9c08e4ea10b65cd8f23d948e3fd02ae81f5f3d844066aa6f40383a97853",
+      "prepared_code_sha256": "fd965944cb5922a68cde48a85f600efe76a590e21f52f50173b4e92b558eb460",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_19a91c8bb22d52eb",
+      "contract_name": "34526.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "19a91c8bb22d52eb0b6268ea02ac6f0abc09febb170b80087f75221fee401801",
+      "prepared_code_sha256": "19a91c8bb22d52eb0b6268ea02ac6f0abc09febb170b80087f75221fee401801",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_4a11c0e577f07780",
+      "contract_name": "50787.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "4a11c0e577f077801c90bd67afc12204c8cc92e8fee2918613a84258ba4f7c75",
+      "prepared_code_sha256": "4a11c0e577f077801c90bd67afc12204c8cc92e8fee2918613a84258ba4f7c75",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_7e5ed5f9765dfd5e",
+      "contract_name": "GameCell",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "7e5ed5f9765dfd5e8f4c8619bd03a962c13a8ef38a747c573c83439656697ecd",
+      "prepared_code_sha256": "7e5ed5f9765dfd5e8f4c8619bd03a962c13a8ef38a747c573c83439656697ecd",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_ce9b9b29b341d2cc",
+      "contract_name": "39269.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "ce9b9b29b341d2cc410c91aefdf7d91b3b64ca02b124ecaf9682c9f7dd55b83f",
+      "prepared_code_sha256": "ce9b9b29b341d2cc410c91aefdf7d91b3b64ca02b124ecaf9682c9f7dd55b83f",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_e4ec5f73e6df7a24",
+      "contract_name": "TokenLab",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "e4ec5f73e6df7a24f54031cbfccf19fd340fb42ddeee09eae7f69523439622bb",
+      "prepared_code_sha256": "74d70d33f4f301f1663adafef7b811903e0b5507f649c9dd7358566eb4bfea8b",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_59cc5b68fbcf6332",
+      "contract_name": "29154.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "59cc5b68fbcf6332952a22c7b297a4cf03cb0eac58987b884f5e4a97646eabd1",
+      "prepared_code_sha256": "59cc5b68fbcf6332952a22c7b297a4cf03cb0eac58987b884f5e4a97646eabd1",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_b7d568bbb04c2887",
+      "contract_name": "RewardManager",
+      "source_files": "eval_PE.jsonl",
+      "original_code_sha256": "b7d568bbb04c2887999d3e1eebb9d2bf89fc77495badebb2e598f77015b986ce",
+      "prepared_code_sha256": "870cb1d047796c3a1eeaca45b2320aa788306e994a5c2bc8ecf9ecfb23a8f235",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a809a93d6f0212f4",
+      "contract_name": "Delegation",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "a809a93d6f0212f4a866b8769fc2fca77b372177e4b2b6cd29eb399f197b84b3",
+      "prepared_code_sha256": "a809a93d6f0212f4a866b8769fc2fca77b372177e4b2b6cd29eb399f197b84b3",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_df5de8d506a48058",
+      "contract_name": "A2ACrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "df5de8d506a4805862d69da965faf2892bfac0b931dc7b67ad1aef6ff7dd0949",
+      "prepared_code_sha256": "11007957e2efe0fdf681327b33efd009238930cd2d9bc0b480a65a3423e4fd00",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a0e715fab7065d79",
+      "contract_name": "MineralMarket",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "a0e715fab7065d791a2f6e90edd3ef2b6843717da898863e77677a0a651b8e25",
+      "prepared_code_sha256": "a0e715fab7065d791a2f6e90edd3ef2b6843717da898863e77677a0a651b8e25",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_3396c4690cca3e93",
+      "contract_name": "Saturn",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "3396c4690cca3e93e9c9f21bfd428075d172b23ebe28f20998d27ba3c62f2acf",
+      "prepared_code_sha256": "3396c4690cca3e93e9c9f21bfd428075d172b23ebe28f20998d27ba3c62f2acf",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_44df2f022935adfe",
+      "contract_name": "13371.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "44df2f022935adfe83df51bd9020451fb76bd928d36e4ad42596fa5c809c9c0e",
+      "prepared_code_sha256": "44df2f022935adfe83df51bd9020451fb76bd928d36e4ad42596fa5c809c9c0e",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_a32d301a40fdd6e8",
+      "contract_name": "TokenLocker",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "a32d301a40fdd6e86d4913673fa54a5adf5433012dfff53c9b750c9ec0b15e01",
+      "prepared_code_sha256": "155a290fc02343c66514002c0a251d9d9ac52cd271d80fb8372966ff9f71c252",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_fa22b4edc7b56b6d",
+      "contract_name": "EscapeMmmEvents",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "fa22b4edc7b56b6d1313b8292f1f20afb573546f3f9db135772d91a6039a6b90",
+      "prepared_code_sha256": "04cf600e21ebbadf50406d029ee1d95fe8681ec5b7c5c8df279ecfe5886d3d47",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_53621f1dfc988bd6",
+      "contract_name": "MyEtherBank",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "53621f1dfc988bd6df87aeb722449ee01cdcc74028178af0ebe01ec4ac8e96c2",
+      "prepared_code_sha256": "0b3a16015341d03b04dd0255982106a91c2def344ff2a280f1e611b0e6589c59",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_0b9a00d7bf33d5df",
+      "contract_name": "AccessAdmin",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "0b9a00d7bf33d5dfb4f551e04be3f61bf77424f4cdcfb1216c81500a424043c1",
+      "prepared_code_sha256": "bc130d3cbffa36c5558a177cb26f349b3e6dcf79a00a0b00fb56932f00f020ea",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_82e2cb35a3f88f29",
+      "contract_name": "ESSENTIA_PE",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "82e2cb35a3f88f295e2bc8128b4f6ec43942171889b2f58fef39c523e2ea23e7",
+      "prepared_code_sha256": "c57b4788ec2157894ccc1fecb7606f3db27b1f10079aaa874c1e2257493b7240",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1f98293eddc4d3b6",
+      "contract_name": "A2ACrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "1f98293eddc4d3b6beaf46fe8e9ad8b8ee2739d484b4879dbe1242930c9599e2",
+      "prepared_code_sha256": "1f98293eddc4d3b6beaf46fe8e9ad8b8ee2739d484b4879dbe1242930c9599e2",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_3cc52979b4b9b458",
+      "contract_name": "KcashVesting",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "3cc52979b4b9b458ca304ace92db8a80831a26fad79e118ba0d552e6d48c5bbd",
+      "prepared_code_sha256": "cb8aa85b02c9e0ed9a3cf16e13a55ced832f952f4314bee3daf4cbf3ae41e901",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_6f06dd6105f59eeb",
+      "contract_name": "UniDAGCrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "6f06dd6105f59eeb78af08c735a0b7b5ce8fe3ef8426a22201f728596c5c860c",
+      "prepared_code_sha256": "572c01800280e644af2e1ab018ff59436374a57ec55f2a5910bb01226e1b832b",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a78aff4683dac1e0",
+      "contract_name": "2308.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "a78aff4683dac1e054a60ea82782540ca886a9c6ede640548c881d96d0db806c",
+      "prepared_code_sha256": "a78aff4683dac1e054a60ea82782540ca886a9c6ede640548c881d96d0db806c",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_16c45e32d7f684c7",
+      "contract_name": "40732.sol",
+      "source_files": "eval_integeroverflow.jsonl;eval_reentrancy.jsonl",
+      "original_code_sha256": "16c45e32d7f684c7ecc8f2bd08e69272292afed3dfb5729e218f3eb5f4c425d7",
+      "prepared_code_sha256": "16c45e32d7f684c7ecc8f2bd08e69272292afed3dfb5729e218f3eb5f4c425d7",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_16807a207b44d41d",
+      "contract_name": "ESSENTIA_PE",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "16807a207b44d41d9d3b27b6fb68cb37920aba074a0b00e86de57f9d59bcea91",
+      "prepared_code_sha256": "958679e3272071f11b9975b48f396f8057a0fd0baa1f6d2b62107675bc96faff",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ec8d0faef2fba81d",
+      "contract_name": "47.sol",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl;eval_timestamp.jsonl",
+      "original_code_sha256": "ec8d0faef2fba81d9979b58d64f7ddf7743883bd824e138ce01e94f009b7e6cf",
+      "prepared_code_sha256": "ec8d0faef2fba81d9979b58d64f7ddf7743883bd824e138ce01e94f009b7e6cf",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_1292900e6cef4c07",
+      "contract_name": "ICOBuyer",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "1292900e6cef4c0736122f2095f9f60cc931524eacf7a64df97be65d728dc3ef",
+      "prepared_code_sha256": "2a5591e05ae8839021e36c661a11c88b1f240e7558856c2d2fe5b36ba113be65",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_8ced106ac1f9efc5",
+      "contract_name": "BaseICOTokenWithBonus",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "8ced106ac1f9efc5bd64181ff5a463864f05cc1d293ca2dd63b15c814b396db4",
+      "prepared_code_sha256": "8ced106ac1f9efc5bd64181ff5a463864f05cc1d293ca2dd63b15c814b396db4",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_a2e2436ad91f432f",
+      "contract_name": "1404.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "a2e2436ad91f432fc6854983f818c131210782e6a237ca4d82803e3695b92cdd",
+      "prepared_code_sha256": "a2e2436ad91f432fc6854983f818c131210782e6a237ca4d82803e3695b92cdd",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_fcb6d77732aea91b",
+      "contract_name": "ProVisionRaffle",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "fcb6d77732aea91bf3e3fd0ab98c405ea349c0a87db089a61fe080cc06a9ba97",
+      "prepared_code_sha256": "c87e74149e56a8a30d9c9b7864b8f974c66739e149baca0c5146e8fdda3c0484",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_f6bcd7a1817cf049",
+      "contract_name": "SimpleEthBank",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "f6bcd7a1817cf0497778fb0e433d4b909f16ffab9f26eaa552eb5512236f9e13",
+      "prepared_code_sha256": "29de61c5175e91d0ac9ad20964bed4552edb83ee3fce33f3f618f395ebddad69",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_4dd786c497fd72ab",
+      "contract_name": "Halo3D",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "4dd786c497fd72ab270411beae2974b9946a0de5c42294e10e2ede47761c74af",
+      "prepared_code_sha256": "4dd786c497fd72ab270411beae2974b9946a0de5c42294e10e2ede47761c74af",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_2bf7136fd61726da",
+      "contract_name": "7.sol",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl;eval_reentrancy.jsonl",
+      "original_code_sha256": "2bf7136fd61726da20d4c6cece9e43bc6389a4e0a519b7f4b717d7c9aeebb630",
+      "prepared_code_sha256": "2bf7136fd61726da20d4c6cece9e43bc6389a4e0a519b7f4b717d7c9aeebb630",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_d0c0467d1131155c",
+      "contract_name": "DVPlock",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "d0c0467d1131155c44a8ffbce16cf1f6916eb8af3960c1ba7c66ee15bf60baac",
+      "prepared_code_sha256": "718f807880bfc598d8962a02fa853c932219385a975f78edece043395f115df0",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_5542c0a9175c356b",
+      "contract_name": "RewardPool",
+      "source_files": "eval_CI.jsonl",
+      "original_code_sha256": "5542c0a9175c356b9330404c3d734622b0bbce768b33bd4a8cbc303d3b9c5caa",
+      "prepared_code_sha256": "ac6554e818136815d1d023301ffe2e059ecf1cc1f969495400094304fc4e1d72",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a6863e3b0fe159c4",
+      "contract_name": "Halo3D",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "a6863e3b0fe159c45b4982ba72051c3d98ce26d24a429d471b9484270f324858",
+      "prepared_code_sha256": "a6863e3b0fe159c45b4982ba72051c3d98ce26d24a429d471b9484270f324858",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_12eebea930fc4d7a",
+      "contract_name": "ERC200",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "12eebea930fc4d7a0e7a36e6330993e6ec9d20e5846e198bf8dd5c1f8af583fc",
+      "prepared_code_sha256": "12eebea930fc4d7a0e7a36e6330993e6ec9d20e5846e198bf8dd5c1f8af583fc",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_258bf0d0d7d86357",
+      "contract_name": "JobsBounty",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "258bf0d0d7d863573f7b63250e71ff2054a1778d4af40adc93c7992e9cb59393",
+      "prepared_code_sha256": "4ef33bc22f0e632763b225e3725fd444a912b4526219b44dfa77226a2b45ae3a",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_b313690cabae1bf4",
+      "contract_name": "Private_Bank",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "b313690cabae1bf435de99f22daad82cbcf2cfebae59ee8e7c8c4cfcb1cd69aa",
+      "prepared_code_sha256": "b313690cabae1bf435de99f22daad82cbcf2cfebae59ee8e7c8c4cfcb1cd69aa",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_9feb84b4e5e16fed",
+      "contract_name": "40090.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "9feb84b4e5e16fed4a0f4daf8aae3989b8b1881bbcd8ef018b7d413b8216a31d",
+      "prepared_code_sha256": "9feb84b4e5e16fed4a0f4daf8aae3989b8b1881bbcd8ef018b7d413b8216a31d",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_05636a701bcc95ef",
+      "contract_name": "211.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "05636a701bcc95ef169c40d01a45a0e25fee58e266ab45e51a0dcb97d5ca3408",
+      "prepared_code_sha256": "05636a701bcc95ef169c40d01a45a0e25fee58e266ab45e51a0dcb97d5ca3408",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_5a390cec6de799f3",
+      "contract_name": "50040.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "5a390cec6de799f3b82567e46d3b61570412a19ce6f3cbd511f2f9b0ccaf291d",
+      "prepared_code_sha256": "5a390cec6de799f3b82567e46d3b61570412a19ce6f3cbd511f2f9b0ccaf291d",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_0feaa069c1836bb7",
+      "contract_name": "Escrow",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "0feaa069c1836bb78f6f759c7accc2aae58e1baccd997afa486605abcf8b8dba",
+      "prepared_code_sha256": "8743e15f4ba9e68b9d5604d495d25c88305919828c5a802d23bf2006e1a52664",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_07ded1b358469cfa",
+      "contract_name": "ERC223TokenCompatible",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "07ded1b358469cfa5b8722f3bc718d92fc69ec3e78ebfe90552de8b1ee684c5b",
+      "prepared_code_sha256": "46de2fe31a7df413b23d5313c304aa791bf2cbc7478841ad617ec69d7d9ee609",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_37dc530d091b9d19",
+      "contract_name": "37836.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "37dc530d091b9d1909dfbdb1739790f60e27133ed7b8ef79ecd7ea86c904e677",
+      "prepared_code_sha256": "37dc530d091b9d1909dfbdb1739790f60e27133ed7b8ef79ecd7ea86c904e677",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_f783bad8b0d08234",
+      "contract_name": "Tokenlock",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "f783bad8b0d082342b0a0c63a32e92925a02c9f26b98d59a3871b4cc6caf17f3",
+      "prepared_code_sha256": "41c6f7b4ed862c9e0d5bfb89a4e1338af4ccaf380dd7094cf7ef2d26e325c727",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_5feab225c8b9454b",
+      "contract_name": "TokenVesting",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "5feab225c8b9454b7fdaf9864823c7f1a9313e44efb31ec53ef810a218dce557",
+      "prepared_code_sha256": "c750edddc88159f35597a6798886aec28962194ce3551b71650c489336dada83",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c25016f4447ec4c3",
+      "contract_name": "UniqueBidRegistry",
+      "source_files": "eval_IU.jsonl",
+      "original_code_sha256": "c25016f4447ec4c3808f5572f538f01d1204209b08d1eb5b296d146b85145da5",
+      "prepared_code_sha256": "d499b81ae1acd6cac6ef4232a22d7f2e29c6f675e82396e4607bcb7aaf43d971",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_d1cd33cf13f40015",
+      "contract_name": "EllipseMarket",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "d1cd33cf13f400150d0fab497b6be38b7187b98393ae15e9ecf42a555adeba5a",
+      "prepared_code_sha256": "d1cd33cf13f400150d0fab497b6be38b7187b98393ae15e9ecf42a555adeba5a",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_18b41ae57600f99e",
+      "contract_name": "400.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "18b41ae57600f99ebf6ed560d6ea5cfbf02e0a77d96bf004661801a7f095784b",
+      "prepared_code_sha256": "18b41ae57600f99ebf6ed560d6ea5cfbf02e0a77d96bf004661801a7f095784b",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_93ff7a8f6b02ed88",
+      "contract_name": "JobsBounty",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "93ff7a8f6b02ed886c23762659dc352088aaaf23f8a083ff1d3d86939dde8b43",
+      "prepared_code_sha256": "93ff7a8f6b02ed886c23762659dc352088aaaf23f8a083ff1d3d86939dde8b43",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_efea76e979e7d1a3",
+      "contract_name": "Tokenlock",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "efea76e979e7d1a341df19b51d547ce14ab3ab37bfdf2bbe34d16e66a70658c1",
+      "prepared_code_sha256": "ecc9ce6c4ed3e84dcc9fc6dc2c3153e679bedd9d28de195616ea31cf6727eb57",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_bffd1dfde35c3467",
+      "contract_name": "50038.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "bffd1dfde35c34670ab80cbf3e79dcf2e6a6173605e22711ee0503a5e22f0c3d",
+      "prepared_code_sha256": "bffd1dfde35c34670ab80cbf3e79dcf2e6a6173605e22711ee0503a5e22f0c3d",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_590005ed12e74d30",
+      "contract_name": "22416.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "590005ed12e74d30ac380b4a427a13d15c75bbd8031e0888f1f36c53e7f894d7",
+      "prepared_code_sha256": "590005ed12e74d30ac380b4a427a13d15c75bbd8031e0888f1f36c53e7f894d7",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_a21014dd0893caaa",
+      "contract_name": "SavingsAccount",
+      "source_files": "eval_AV.jsonl",
+      "original_code_sha256": "a21014dd0893caaa06b2cceab9d27eb941216a888429f208c67571db8d09090a",
+      "prepared_code_sha256": "6549f5b71ed3a300adc7e2036826929647a5da74d6b94c78703fb4ef819f8a83",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_434406f305cab640",
+      "contract_name": "TelcoinSaleCapEscrow",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "434406f305cab6409aeb4bab7cd57ff0f8e01a4238593ca85796092066053d3a",
+      "prepared_code_sha256": "cd6ce989180c65a77aeae25b1b1e27763dc8d3598394c5810fbadef6b2f412c1",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c147d9812a333cad",
+      "contract_name": "EtherDelta",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "c147d9812a333cadd1e8fcc172047c7d16ec0fb755b37c2eceddd054da8bb565",
+      "prepared_code_sha256": "3de701e14e5dae47aeb335bb7566035651fa8a5d967c4f4a1e452841534a0f4f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_15616606f6f7d6bc",
+      "contract_name": "TeamToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "15616606f6f7d6bc571c75e465a3b034dc68d024d4d7c8f3ef8fa6cfc5a85d96",
+      "prepared_code_sha256": "da4b4c13622c9f848b35913b15477228ff55469ccdfa89e81c219866fccff418",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_076b40d1c57d5657",
+      "contract_name": "35208.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "076b40d1c57d56571b92fcfbe221fc7d6690e792e3dda4a41290b46ef3d932e3",
+      "prepared_code_sha256": "076b40d1c57d56571b92fcfbe221fc7d6690e792e3dda4a41290b46ef3d932e3",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_38b859904ac8da15",
+      "contract_name": "Blockjack",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "38b859904ac8da15c348a2919513bc9e1bd5fcb0eb3b6d8522969312a6ffd636",
+      "prepared_code_sha256": "38b859904ac8da15c348a2919513bc9e1bd5fcb0eb3b6d8522969312a6ffd636",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_5876edc5bd45cbd7",
+      "contract_name": "Crowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "5876edc5bd45cbd73770bdcc46f9c00c348dfb99606e219aac0122f9db99fc41",
+      "prepared_code_sha256": "8b019ad87e97325c80e68a8fcc937fe4d13507de92ad9936948e32fab26ffb5f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c177d1dee50a7cc2",
+      "contract_name": "SimpleEthBank",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "c177d1dee50a7cc2d5dc01fb8541ce4b0f1ff3ae78fbdfc5c5a5265aa47effeb",
+      "prepared_code_sha256": "a9a4bca292efb4d7af7dbe27c98201acb2a76a7da484e9631dc81284556fe97f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_4fa2e11a9e79964d",
+      "contract_name": "TokenTimelockVault",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "4fa2e11a9e79964ddcd4b4d8238711a324e16dc2763b5efd61cfa2eb06e03ba1",
+      "prepared_code_sha256": "4fa2e11a9e79964ddcd4b4d8238711a324e16dc2763b5efd61cfa2eb06e03ba1",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_b531e1d1a0234ddc",
+      "contract_name": "IS.13.RCTreasury",
+      "source_files": "eval_IS.jsonl",
+      "original_code_sha256": "b531e1d1a0234ddc38395820ba5fc29f6673684a37eb999f7a7a8eae965f869b",
+      "prepared_code_sha256": "8ea26b87f2e12d597b7e91b53f36692aee29a4d6a8595c19c24340e717b0bc7c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_fcfbf1f6e20ece7f",
+      "contract_name": "3554.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "fcfbf1f6e20ece7f6543ca53293318e2151c6c615fdf4bc96f0e5373410f7b99",
+      "prepared_code_sha256": "fcfbf1f6e20ece7f6543ca53293318e2151c6c615fdf4bc96f0e5373410f7b99",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_47a78b3e8fe1b806",
+      "contract_name": "AppProxyBase",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "47a78b3e8fe1b806f4a4e086af5c82554d9daa3b31e435ab5387eec0b0ce2504",
+      "prepared_code_sha256": "6844aac9fff0d38e4206f911760d407c6172b007168131f6110a2156f53ccbba",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1e7985754892bbce",
+      "contract_name": "TokenLab",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "1e7985754892bbce699ccc196eea1f84359f670765afeb449fd3023a74f89aac",
+      "prepared_code_sha256": "4b87a0cf35732876ad788f0f4ed58c5d665298382abcc901d9efde28faec1f63",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_820df9729197ad99",
+      "contract_name": "KuaiMintableToken",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "820df9729197ad996a14925285d7c7a22f95763b0d893398d8e35b6b68ae7f88",
+      "prepared_code_sha256": "b4baa5cb39b78d6f2ca8dc4bdf530f64035db9b3fb812e0cee8bf7fea74a2371",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_7a6a87665b90ee96",
+      "contract_name": "TokenSale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "7a6a87665b90ee96d8c768befff4ddc65f959ddcc5d54b8b233a2bb4cf93d25f",
+      "prepared_code_sha256": "9d9c0aef68f75f0c662e45525f0bf7e46028e4766b456bb2ca592b2f7522d901",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_87256052f6ff1e0e",
+      "contract_name": "FunFairSale",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "87256052f6ff1e0e47da40e71170b89dbf345d6d157d0a14d349ee2a2bfb9757",
+      "prepared_code_sha256": "ab7a019d34f78659b13953022b7a00fc8293c8fe868e8ba422ab47ab550e3120",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_5117e8b7d3defe3e",
+      "contract_name": "Attack",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "5117e8b7d3defe3e6736fb63bc4b40a3a6e82d4f5cd8661164ac856909e7c34c",
+      "prepared_code_sha256": "a6e2dc6e41d4de6cea2cffe645da56e194b4f3830c05eb091e19843dc5eeba08",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_642a2739a0529a0a",
+      "contract_name": "Overflow_fixed_assert",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "642a2739a0529a0a14dff2cab1062d19355404a29ef211ce177c4f29eb0307d1",
+      "prepared_code_sha256": "6d9861151a4d02cf70ec1ea3597a5d80eb683bebb0cb0c3267dd18cdce9d468b",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e7300d0dda4a5e60",
+      "contract_name": "PIGGY_BANK",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "e7300d0dda4a5e60558daa9256b3df4ac3e16e620d5db66b2a2bcd804d480965",
+      "prepared_code_sha256": "7d7435120f14c2c6db6edd35e6a30c342d29a04aab7a8f8805af77e415f5c227",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_9c92367d8c5bbf39",
+      "contract_name": "TokenTimelockVault",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "9c92367d8c5bbf397ba89cf0510e75d0d8d84ac32ac9acc9dc627b24c2ae82e6",
+      "prepared_code_sha256": "04cd3193dff2d098ee6b84bc0cf6281ec96ffba39b0b57bcf773a11fac6b6d3d",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e9f2278457548074",
+      "contract_name": "38057.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "e9f22784575480744e81efdc7f5f767ee427f50173b020a0a83066f3845473fb",
+      "prepared_code_sha256": "e9f22784575480744e81efdc7f5f767ee427f50173b020a0a83066f3845473fb",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_e6754c70589e6c21",
+      "contract_name": "ValueTrader",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "e6754c70589e6c21ff6aa7cb50ab51ed01b73823bb7267d407855d1006c9db82",
+      "prepared_code_sha256": "9d5fb1486cd64e23d5e7c1130400e57175f0cf4445473a61476ecd6802be76bb",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e3242a54ea3e86d5",
+      "contract_name": "RandomApi",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "e3242a54ea3e86d5f9011745689e24380cc040f8c84dae75f08c451379fe9188",
+      "prepared_code_sha256": "8c90ba7587283e96fb7d09d57f2872464583a59d5a58d4d91717b9d5f8adb662",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_89351a32f051a01a",
+      "contract_name": "GameCell",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "89351a32f051a01a4f12d3074f0d56b9972e7878016fe361bf6ee98bdfd895c3",
+      "prepared_code_sha256": "89351a32f051a01a4f12d3074f0d56b9972e7878016fe361bf6ee98bdfd895c3",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_d8f94dc732b63230",
+      "contract_name": "StarmidFreezeTokens",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "d8f94dc732b6323030856c5e542a2ce82e1208205339a4fdf4b9b1f3d2ccf768",
+      "prepared_code_sha256": "09e85dddf3803e48328224537416fee8cbf65b9ce702ed84a7c2ad8fc75a09f5",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_33c0dda1daebb2ce",
+      "contract_name": "38709.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "33c0dda1daebb2ce911ed8a2da07fb298fe2c29f90ec2b685e9bcf09cb2c6b75",
+      "prepared_code_sha256": "33c0dda1daebb2ce911ed8a2da07fb298fe2c29f90ec2b685e9bcf09cb2c6b75",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_68914085e8f13132",
+      "contract_name": "ProfitSharing.sol",
+      "source_files": "eval_EA.jsonl",
+      "original_code_sha256": "68914085e8f1313287b62e6351b27af59e53cd76bc615af968733766988c487e",
+      "prepared_code_sha256": "783fb506428527673a0235a013b22e0cf00023f5ab4a9cf1b806f6f23cfc330c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_cd06c0993aa2bfc6",
+      "contract_name": "ArtworkOwnership",
+      "source_files": "eval_IU.jsonl",
+      "original_code_sha256": "cd06c0993aa2bfc648b45742270a134d0a538aae9ffa12d277fec9ee94f6ad54",
+      "prepared_code_sha256": "07da934e18ba660e2072ef7748977c03b00cf0ae40ea5166d801456770dd5892",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_715e18a5f64698a6",
+      "contract_name": "ESSENTIA_PE",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "715e18a5f64698a6eb980d912ab2302645c8a685f128477c70ca11e8bb6ab184",
+      "prepared_code_sha256": "715e18a5f64698a6eb980d912ab2302645c8a685f128477c70ca11e8bb6ab184",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_413fb87fe35c569a",
+      "contract_name": "LiquidityManager.sol",
+      "source_files": "eval_PO.jsonl",
+      "original_code_sha256": "413fb87fe35c569ac60e6e0ee216ec4f174e2fd65dd8313ca817a7dcd83f24a5",
+      "prepared_code_sha256": "03e49af73cae249747ec1965b1e9675da1f6d07a559e00f7b21591152332b718",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_d614945b11d8c913",
+      "contract_name": "ProgressiveIndividualCappedCrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "d614945b11d8c913f6cbcbccf6c18b7874a0c745129cdddb6dc2f57f3442c8cd",
+      "prepared_code_sha256": "d614945b11d8c913f6cbcbccf6c18b7874a0c745129cdddb6dc2f57f3442c8cd",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_9e21dec44ad9f3b7",
+      "contract_name": "UniDAGCrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "9e21dec44ad9f3b7cf0709ea460244f9ee3901a4316f2182729c55b5e3e91b4c",
+      "prepared_code_sha256": "869e82b5c299ebc18ce200a3702dbed6dcc0616b71de9a330d31d8b7ba53abd2",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_95f92dee93685a08",
+      "contract_name": "OutCloud",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "95f92dee93685a0859f25bb207d9d63185d76be2bb0e042a8813aaded4f44630",
+      "prepared_code_sha256": "3400581cdbfe67a6be2403210ba480654c057f229fe0a3eb6f43188c8194b032",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c840e9eba155b583",
+      "contract_name": "Wallet",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "c840e9eba155b583f70cb07717073c34981ba156d1c4db7fdca166fba590df71",
+      "prepared_code_sha256": "26d14076f0145ab00f242228fa2fa53c0cceafc731cc941d548b49fe095675b5",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1e366ad65d825edb",
+      "contract_name": "ESSENTIA_PE",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "1e366ad65d825edb003e2e83b609651bff02835363087322ebab9f67ac41e6dd",
+      "prepared_code_sha256": "f33c3ff5db085801fc164ea9ea76bd7d924cf9dfb66309798bff115ef2bcc776",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_9083ef9b68654aba",
+      "contract_name": "OpenOracle",
+      "source_files": "eval_PO.jsonl",
+      "original_code_sha256": "9083ef9b68654aba9e3cdd98e7f32c940ef25262bcc62cf6b2550f34360f0abb",
+      "prepared_code_sha256": "cddacedd3bdec8347060b86e18030032611e3a1f2d92cf0d89faba8505ce6b54",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_8b33ef731dabb05a",
+      "contract_name": "50002.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "8b33ef731dabb05aefb1573147d57e9e63bfc7ab28542fc127ed85b19deccdc5",
+      "prepared_code_sha256": "8b33ef731dabb05aefb1573147d57e9e63bfc7ab28542fc127ed85b19deccdc5",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_ca5fbed4f6745920",
+      "contract_name": "29409.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "ca5fbed4f6745920a7274dac3ac8d7b244165598129cd0951edde67aed7709e1",
+      "prepared_code_sha256": "ca5fbed4f6745920a7274dac3ac8d7b244165598129cd0951edde67aed7709e1",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_21f66a17697161e7",
+      "contract_name": "test",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "21f66a17697161e70a73d98bf96d3f9338819291b7494197ae3a67c889a17a5b",
+      "prepared_code_sha256": "c670203aaa1f88abd31406fa9734b70cf65ce0288b589f1e006b3e2c60263eae",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_4e4f7ff0dcc64e81",
+      "contract_name": "FeeCollector",
+      "source_files": "eval_IS.jsonl",
+      "original_code_sha256": "4e4f7ff0dcc64e818c6a46d6de6cc3eab160065d5852c4f3c988ed58718a0cb7",
+      "prepared_code_sha256": "8db68dc22279fc8fab01d3fed881263a05855320590ddf9da2772d8d883c3271",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_38d47c96e6b60b0b",
+      "contract_name": "VernamWhiteListDeposit",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "38d47c96e6b60b0b6b9f330751cca77f9288f3d3165d59cc6a60bcc6c6d22b89",
+      "prepared_code_sha256": "38d47c96e6b60b0b6b9f330751cca77f9288f3d3165d59cc6a60bcc6c6d22b89",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_8985e64bdfe66cb5",
+      "contract_name": "39749.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "8985e64bdfe66cb5f58df0b8ffa4d8a0d698258146cf2b1efd6efa10a62b510e",
+      "prepared_code_sha256": "8985e64bdfe66cb5f58df0b8ffa4d8a0d698258146cf2b1efd6efa10a62b510e",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_2b608d2c5bc22e6d",
+      "contract_name": "BancorBuyer",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "2b608d2c5bc22e6d311524fbdc07c6e688e7657fce081589feef67a59b2b1737",
+      "prepared_code_sha256": "739a8bbac3acd60aa63eace017b7198a066e5f7e769324d1d26236c4118aeef5",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_db84b4f942611caf",
+      "contract_name": "50557.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "db84b4f942611cafb70dbeac23dfc652d048a46c300bb082f6ee628c6e462846",
+      "prepared_code_sha256": "db84b4f942611cafb70dbeac23dfc652d048a46c300bb082f6ee628c6e462846",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_8f63b527b0eea52d",
+      "contract_name": "JackPot",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "8f63b527b0eea52db25da0b401ba3e4074697b76bb5372ca2b8216635412baf3",
+      "prepared_code_sha256": "8f63b527b0eea52db25da0b401ba3e4074697b76bb5372ca2b8216635412baf3",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_e6112600947fd064",
+      "contract_name": "EtherFarm",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "e6112600947fd064835c0d8792345b079c21a4001da1f10354372fc9d178fb17",
+      "prepared_code_sha256": "e6112600947fd064835c0d8792345b079c21a4001da1f10354372fc9d178fb17",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_ed284f65d6882791",
+      "contract_name": "BountyHunt",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "ed284f65d6882791f0917e89d7d9c46694700254994732d3cf51dead76a37599",
+      "prepared_code_sha256": "1ee7bb835243220b127463227ffbd062b5794055f8bdfe36951a1ce2cda7aeb3",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_6a92a0920b4d002a",
+      "contract_name": "TransactionOrdering",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "6a92a0920b4d002a4c81ee943d82c6ff5351d4d5cb53770537cc08ede0a07432",
+      "prepared_code_sha256": "6a92a0920b4d002a4c81ee943d82c6ff5351d4d5cb53770537cc08ede0a07432",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_59e279233b23ae94",
+      "contract_name": "Zmbc",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "59e279233b23ae9475a40902b9ac42cbc85b2fa75634aa33193fcc92518f9f68",
+      "prepared_code_sha256": "01b6b7d2b2d34fe161cfd6703915e42efc96e3f67beef61813953ce36080d6e3",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_76f042f7cd98066c",
+      "contract_name": "Machine",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "76f042f7cd98066c8e4073152edc788bf1527c4e72c6963d255f3f9596928394",
+      "prepared_code_sha256": "33e1a975d9697af02de7dce04e3c50b146bd65adfc7f349af7bb0af1ac7926a5",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_20aa9342de001e97",
+      "contract_name": "CardsRaffle",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "20aa9342de001e9768fa985b6b1b053da2b053d0672294191ab28172b1cfd243",
+      "prepared_code_sha256": "20aa9342de001e9768fa985b6b1b053da2b053d0672294191ab28172b1cfd243",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_335f28fdc4207abf",
+      "contract_name": "58.sol",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl",
+      "original_code_sha256": "335f28fdc4207abfbde407ee6085c7641d5f36e89efea65cd7e65bf69fa286b2",
+      "prepared_code_sha256": "335f28fdc4207abfbde407ee6085c7641d5f36e89efea65cd7e65bf69fa286b2",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_1487652a10f3450f",
+      "contract_name": "ArenaPool",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "1487652a10f3450f4f81eeb880336bb99cd790062f562f2f1c2e6fa69e45bfe3",
+      "prepared_code_sha256": "2662f70c721391b31e84524d8e4f9c022c240e86eff692f9acd7c6576b817054",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_224747575866df8d",
+      "contract_name": "50791.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "224747575866df8de64bf9349ce592d1ce17b9864fc8ca143a2706bf14ae0336",
+      "prepared_code_sha256": "224747575866df8de64bf9349ce592d1ce17b9864fc8ca143a2706bf14ae0336",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_7746094a8920791a",
+      "contract_name": "44.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "7746094a8920791a959d1eb00bfd5d5752e4d4a1564ae918dc215e479833170e",
+      "prepared_code_sha256": "7746094a8920791a959d1eb00bfd5d5752e4d4a1564ae918dc215e479833170e",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_60a090158c27287c",
+      "contract_name": "VotingSystem",
+      "source_files": "eval_PE.jsonl",
+      "original_code_sha256": "60a090158c27287c71f59499f47e7dfbef22cd80887c9262988becf39f9af439",
+      "prepared_code_sha256": "98dc414d79d06a250e992f4f76940283f3a73121aa12d2b593d8bdc96a3fdc84",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_387a04d8bd08105e",
+      "contract_name": "BountyHunt",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "387a04d8bd08105eadc634227589a9df9f56abe2d57bf5225b26a03f46b0d756",
+      "prepared_code_sha256": "cc4cb7c3c551a21a54a91af4f1f11c0c518cbbeeb6f999f379a0de639f187499",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_6f74e1f9133c88b3",
+      "contract_name": "39817.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "6f74e1f9133c88b3502230d958821f5c27ae266e1ab766514d1fac05fc9ac7da",
+      "prepared_code_sha256": "6f74e1f9133c88b3502230d958821f5c27ae266e1ab766514d1fac05fc9ac7da",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_d3eb89c319b33322",
+      "contract_name": "HiroyukiCoinDark",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "d3eb89c319b333229dc579837ed7ebbd2110814fbe0238a6893bbb05a50b5b1c",
+      "prepared_code_sha256": "33de52333053e7eca689453c0bcbaccd4db992d7522624794c3bef74e0883fc1",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_4aad3a9b55e32cac",
+      "contract_name": "Fomo",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "4aad3a9b55e32caccba0c5cd96095b8325cd9269915471b79e00815d34ede153",
+      "prepared_code_sha256": "d057f304fff1fb4f73a898125429bb0e3372376246e3edb86c4118aedc58f7f2",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1198944ab299b12d",
+      "contract_name": "PPBC_API",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "1198944ab299b12d624acd0520581c37d8263aee2bce918f1757ce83099ecdb7",
+      "prepared_code_sha256": "a1f26583ede51d4137d913f8ce874ee09819a549902a10fd7218d955594c4f4c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_15564b52349ec1a5",
+      "contract_name": "50217.sol",
+      "source_files": "eval_integeroverflow.jsonl;eval_timestamp.jsonl",
+      "original_code_sha256": "15564b52349ec1a592b69a37a165834344ad7fb4ab8892a59b2a3956c306bde8",
+      "prepared_code_sha256": "15564b52349ec1a592b69a37a165834344ad7fb4ab8892a59b2a3956c306bde8",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_33dfb564abc61ae2",
+      "contract_name": "TokenPool",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "33dfb564abc61ae258e42bed1adba6e2785b64c704b08e6fa572718ba0e598c7",
+      "prepared_code_sha256": "7c46e471359ad6551ff7946b49f50f59b05ec47fda78d8606f12b83c0f2cb7f6",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e4c1267029f5a847",
+      "contract_name": "GameCell",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "e4c1267029f5a847999d567a3d648e35a5758a16b07fe58c584bd2dd30a4c24e",
+      "prepared_code_sha256": "e4c1267029f5a847999d567a3d648e35a5758a16b07fe58c584bd2dd30a4c24e",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_fd61156cc02b5a0b",
+      "contract_name": "24648.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "fd61156cc02b5a0b380f6c0c3833a22d6cef73098f0f847a22a27d6bfe63c033",
+      "prepared_code_sha256": "fd61156cc02b5a0b380f6c0c3833a22d6cef73098f0f847a22a27d6bfe63c033",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_61fe2bbd5632b807",
+      "contract_name": "Ownable",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "61fe2bbd5632b8076d0b8fd1a3e36589443e23a5c04c35c325a648fd471e5f7a",
+      "prepared_code_sha256": "476bca1e2174fe2a13f41746e418867d694f167696244cac1e3a052026031751",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_95c6e76506fe2bed",
+      "contract_name": "4832.sol",
+      "source_files": "eval_integeroverflow.jsonl;eval_reentrancy.jsonl",
+      "original_code_sha256": "95c6e76506fe2bedcd77b9f68cdcdf18d27fd406f0aa83c23c0170672a2a506e",
+      "prepared_code_sha256": "95c6e76506fe2bedcd77b9f68cdcdf18d27fd406f0aa83c23c0170672a2a506e",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_7cb9fec692e51266",
+      "contract_name": "40751.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "7cb9fec692e51266bbe1bed86de3644cd47dbf28315e99b99cab63aafa6b86a4",
+      "prepared_code_sha256": "7cb9fec692e51266bbe1bed86de3644cd47dbf28315e99b99cab63aafa6b86a4",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_99e8a43b5e3e4191",
+      "contract_name": "SMARTRealty",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "99e8a43b5e3e4191db343f7941c96564910d2a9be7d112399243371850dbe43b",
+      "prepared_code_sha256": "99e8a43b5e3e4191db343f7941c96564910d2a9be7d112399243371850dbe43b",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_c53063a25882e0c2",
+      "contract_name": "IU.13.RCMarket",
+      "source_files": "eval_IU.jsonl",
+      "original_code_sha256": "c53063a25882e0c22b203d82ec652119361adab0b1523d266e27fe76bbc82311",
+      "prepared_code_sha256": "a033666f17384967b36c96996a672d866ca57d7959f1ec18686bd8843c09aa4a",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ac54b9304bdac3b0",
+      "contract_name": "PropertyRegistry",
+      "source_files": "eval_IU.jsonl",
+      "original_code_sha256": "ac54b9304bdac3b0f2860d8c8cdd40e418a2879301a8510f2779fc208cbd00db",
+      "prepared_code_sha256": "bfb9f43aac59c3259d05ffe237133ab0c6547559b97cfd68094f2c7ac0929471",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_edaf2127bbb4b623",
+      "contract_name": "3270.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "edaf2127bbb4b62330ef1951b7f4884a136ed4af3c8c7b66eda7a08f128472ae",
+      "prepared_code_sha256": "edaf2127bbb4b62330ef1951b7f4884a136ed4af3c8c7b66eda7a08f128472ae",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_7e59b28c7c036029",
+      "contract_name": "TokenLab",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "7e59b28c7c036029ef13336271112b0a1070a2a0a4696a342d45750a450bef36",
+      "prepared_code_sha256": "4b87a0cf35732876ad788f0f4ed58c5d665298382abcc901d9efde28faec1f63",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_770c95820059875a",
+      "contract_name": "Variation",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "770c95820059875aa1f98d3bde9510c20b324924c217615f1aef09d74be0c8bf",
+      "prepared_code_sha256": "ddbdad44b6988a1f01dea04cb85dd8d9072a578e59ba7b528ef97e173780c724",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_d626353919851d7b",
+      "contract_name": "EA.13.RCOrderbook",
+      "source_files": "eval_EA.jsonl;eval_IS.jsonl",
+      "original_code_sha256": "d626353919851d7bfe0de30e9fb3542c08055087af4cb23d9b1bf25a4a276725",
+      "prepared_code_sha256": "31228222d97e9fb6e936610b5178287528a70dc5ae4079854b7931cef577d193",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1925c6d14d371eb4",
+      "contract_name": "tokenHodl",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "1925c6d14d371eb455d4febcc8c5c836dee2c2f15cc4e6935bc76ee90fe71f15",
+      "prepared_code_sha256": "379410e461fa24ec368e7aa37ffac6c16f885a498e2dcfaee6a674940853ef05",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_86d7e9e6dab8ee99",
+      "contract_name": "50021.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "86d7e9e6dab8ee99b6490b00c68836a3cfe9d55f3ae1113167088438e20b946a",
+      "prepared_code_sha256": "86d7e9e6dab8ee99b6490b00c68836a3cfe9d55f3ae1113167088438e20b946a",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_caa5ad15b3285e37",
+      "contract_name": "NinjaToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "caa5ad15b3285e3789cb81cc55e665b7263adbceff0f3fd026283b046ccf9ec3",
+      "prepared_code_sha256": "f1583d7f9f104688b272f0c9420430be68792c161032501d6c4565850155e7aa",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1b74286f458ace2a",
+      "contract_name": "EtherDelta",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "1b74286f458ace2a3c3cc08fb5fd60e78921020be95834afee9f5ffa438c56e0",
+      "prepared_code_sha256": "a314faef002d03ae91c917bbb86d894bbff03d174ef899354ceb8741e35b5e3c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_0c69b4875c82b16c",
+      "contract_name": "LockYourLove",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "0c69b4875c82b16c459b3443e67a02280cbc417bc96321e967bdde8eb6e1bce9",
+      "prepared_code_sha256": "0c69b4875c82b16c459b3443e67a02280cbc417bc96321e967bdde8eb6e1bce9",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_6d18f778ed5e7a4b",
+      "contract_name": "EtheremonEnergy",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "6d18f778ed5e7a4bbcad39232950e119d884fe1001c4a7c3cfd0744091c77f9c",
+      "prepared_code_sha256": "d9e26584a957c522452da32e9ca46d463e05e0bde9d0205fdaee776cefe3d582",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_bb78f32382365835",
+      "contract_name": "InsightsNetwork1",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "bb78f323823658357cd1f3743c2a398be0ae5e59287589e7a841365c318c4a70",
+      "prepared_code_sha256": "b6a20582a89fb16da91c668e4e19e5a1a598416b550622f5e291697cf27038dd",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_04a48fc8db73d96e",
+      "contract_name": "Proxy",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "04a48fc8db73d96eca79191daf743e3be1eaf5d296d46a82eeec2218d6412ac5",
+      "prepared_code_sha256": "04a48fc8db73d96eca79191daf743e3be1eaf5d296d46a82eeec2218d6412ac5",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_4725986c9c9e70f9",
+      "contract_name": "212.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "4725986c9c9e70f954c39eaf93c5f7eaf2bdac1fd9a3f19150452972102bb9c6",
+      "prepared_code_sha256": "4725986c9c9e70f954c39eaf93c5f7eaf2bdac1fd9a3f19150452972102bb9c6",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_a00d2920363e82b8",
+      "contract_name": "IS.13.RCMarket",
+      "source_files": "eval_IS.jsonl",
+      "original_code_sha256": "a00d2920363e82b8e0c2cb04891c1edbce8a9dd2e61ba2a4d1cfb8b344e64557",
+      "prepared_code_sha256": "41492a05557401dabea243f41588d9c218bf1fbace00e84864fd250f836c9fb0",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_789e1a47ebca9d69",
+      "contract_name": "39425.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "789e1a47ebca9d69c3b47374eb84ffda34857df121334d429651bfe0930b1986",
+      "prepared_code_sha256": "789e1a47ebca9d69c3b47374eb84ffda34857df121334d429651bfe0930b1986",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_53398b4490cad045",
+      "contract_name": "MineableM5Token",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "53398b4490cad0459000d8f0ee4fe48ca76ac5f9bdae1f17e6f906d02f8a9ccf",
+      "prepared_code_sha256": "6c63322a72e3d6d55bdb003d84464b6fe0fc58572a07ac9772b5c1e6f820b07a",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_df7324d152ed3a28",
+      "contract_name": "BancorBuyer",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "df7324d152ed3a2856199d2744943c99678d5b5f45579c42d68fd27c899591f3",
+      "prepared_code_sha256": "f3f2ae163429829827da3753fc2e57bc9bec12dc18be94727d6f98fc92c26418",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_0625624c094c0162",
+      "contract_name": "ShortingRewards",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "0625624c094c0162ffc0c3a0b2b913d14c0ccb33237dca8b427378efeda2f5cd",
+      "prepared_code_sha256": "467feb3b23d26e1dc5b559e53e6f9be0d1cc09674ae2914086fcbf565cfccbfc",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_bd6628b269ab2b2e",
+      "contract_name": "Escrow",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "bd6628b269ab2b2e932b5ed2e847e5309d43947cb37ead023e938e22f026a7e4",
+      "prepared_code_sha256": "c57537289ee59915e4c9b711b05dd056d6737d4121fbe621c9145f4dcdef0d8b",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_cee3548ecb1db411",
+      "contract_name": "UpgradeabilityProxy",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "cee3548ecb1db41127fe1aff551ec75d3072b1c7ae0d60260e8028d37c07d703",
+      "prepared_code_sha256": "9c61d492f0a6b2a1b5c025ea28f5fa801681fe188400b999458d393c34144147",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_bd9c6c3579875356",
+      "contract_name": "TokenSale",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "bd9c6c3579875356436dd239c0db20dbe07d0ad5969f96aed17016a886e4e12c",
+      "prepared_code_sha256": "3997e41b0b94d0e8328801bf49a92329e9598d709f55f32920fb8316417fd208",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_3446c9fb40d4d21a",
+      "contract_name": "CoinLock",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "3446c9fb40d4d21ad1a464a66359b7de1433d0c8d5c44ed78e337fd7e31c40e6",
+      "prepared_code_sha256": "b4469ce1244b7a3f0568edecd0a0194c4657372b6b1923da15436a29e66a6ae4",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_4d0555fd48570743",
+      "contract_name": "BurnupGameBase",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "4d0555fd485707430fc6943dc792d83fe391d636d909156405f1c447419e1bf6",
+      "prepared_code_sha256": "dcfe406134e34f00ab05e8510b7767cbf010ac55bd7e1d6ad6a207a86804eed6",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_795037f37712498e",
+      "contract_name": "TransactionOrdering",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "795037f37712498e473f573b2cef78132af240d7b63925210ff62fc533c1ec31",
+      "prepared_code_sha256": "795037f37712498e473f573b2cef78132af240d7b63925210ff62fc533c1ec31",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_fa2d039bbdf03460",
+      "contract_name": "BranchWallet",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "fa2d039bbdf034604a63966b0e66f442a6096035ec7d124d45072ba638b44667",
+      "prepared_code_sha256": "ae164bf52464062e40edd762a2e96def75d015ee457745b2a1b8b77826681a08",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_422685d5dfbb63df",
+      "contract_name": "Escrow",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "422685d5dfbb63df39e134415e6198bf8b44ab32b1ff6b9bab458ef9d27c8b8c",
+      "prepared_code_sha256": "69870964c803d1d3d1cbd042575207c69d222b74eb55cf005285d01f152e5145",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_00a614db7c617322",
+      "contract_name": "Crowdsale",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "00a614db7c617322e00032c568e3d99922a417748dae636a82a1929c92e926f5",
+      "prepared_code_sha256": "be9badb924c08127b27818c0800aaf1749f3d1540d974b8d452861987d8250e5",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_b4766a1368cbc916",
+      "contract_name": "Cryptoverse",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "b4766a1368cbc916403cb90533610f74968e300e673bd392b5274204fb04fcf0",
+      "prepared_code_sha256": "98eb2b982e7932e8386a2fe0f98f1148fe68a89778aaafaa8cdd0ea59886d97d",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_78a92080197f2572",
+      "contract_name": "SmartVows",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "78a92080197f2572f15c5139792fa6245e8b6801f8f1baeaba39b13392b5b3a2",
+      "prepared_code_sha256": "6c42eb8b9aff73e3e911d8fd57747d91f75daa31e0e8ee65ae26e851f3681bcc",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_3c99b700e675073c",
+      "contract_name": "TokenCollateralManager.sol",
+      "source_files": "eval_PO.jsonl",
+      "original_code_sha256": "3c99b700e675073cc1357259cfc791eff37fa807bb8053db49171ddfb237a083",
+      "prepared_code_sha256": "5ba6c53fc2f27a865a3d25f1c6e3fba1c6439a1543fd4cfeeb095edf2bb9ef38",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_2ed89b1581a74008",
+      "contract_name": "ERC200",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "2ed89b1581a7400842852a7925902766dae1f790fcedcbeafde814062086dc3f",
+      "prepared_code_sha256": "57f07f07d2ac6b8af349aa848ab444ee0ed0d86a31e77942b90626521c4313ed",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_dec119343562ce7e",
+      "contract_name": "AccessAdmin",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "dec119343562ce7e5134a85ff04f63285f6f2f6ad4294988450f69caabd0241f",
+      "prepared_code_sha256": "303c3c9b03b3d6ab9d063687deebed468a790a643447a44e6f2e66cacf752bb3",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e729cf6d510fbe56",
+      "contract_name": "OysterPearl",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "e729cf6d510fbe56f0e6e5621418ddb2214785a9a3f86edc940f759662f35333",
+      "prepared_code_sha256": "badc2e5e32603385c3d368dfb17fc69e5b0d0585ed4a79a4e7d36ad24d0d7f04",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_19773eabbc57ea78",
+      "contract_name": "Crowdsale",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "19773eabbc57ea7896aaf77a200a095f9905f9f4ac70e4546d25ee0b1c1055a6",
+      "prepared_code_sha256": "9c35ef6aeaf49502f662b97bdbc029dbd7ebd7ef2544350383a32c237e6bd56c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1e8a4a496ca1fa54",
+      "contract_name": "Overflow_add",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "1e8a4a496ca1fa5423faeb7e2a0764fb11fbc8e4104d49d48df179cf0dd1b069",
+      "prepared_code_sha256": "80e9a3b85a8539511469a52f8fce9a6c898f8cfd10da5cfa79bcd4cd4f0695ab",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_073a852f5001df9c",
+      "contract_name": "10369.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "073a852f5001df9c0d69fbf823e1b51d200890c9d04763ee5a89a1aa82af5dae",
+      "prepared_code_sha256": "073a852f5001df9c0d69fbf823e1b51d200890c9d04763ee5a89a1aa82af5dae",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_eb2f14c948d15090",
+      "contract_name": "40780.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "eb2f14c948d15090839d91505b028a54363d5c6d6df1e2ff60b541b7321c4959",
+      "prepared_code_sha256": "eb2f14c948d15090839d91505b028a54363d5c6d6df1e2ff60b541b7321c4959",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_d61f14f281f9812e",
+      "contract_name": "TokenStore",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "d61f14f281f9812e4347b865d83ab15ae70beff34a389407e6fab21cc48dc40b",
+      "prepared_code_sha256": "2c17ab369fa481eed284175540eda1e014b8d66843fa1b772ba1975657a3427c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_8bd14a76cbed9688",
+      "contract_name": "SavingsAccount.sol",
+      "source_files": "eval_CI.jsonl",
+      "original_code_sha256": "8bd14a76cbed96888dbc2f8223294b16f1783af1f5d6d5c8e0fea16e0df610d3",
+      "prepared_code_sha256": "df9756d59d71cd0df2dc43bf8580696fafcae0cbfb0446f23689caf3ffec6bc9",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_5e950a1e98b53896",
+      "contract_name": "PGOMonthlyInternalVault",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "5e950a1e98b53896a4eb64475449f62929a82c92efb365d5e290d5be33e90faf",
+      "prepared_code_sha256": "a84407bf4ea7f35a00691feb4ad01f21bdef601c69c7f08eb40fb08df55c3857",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_736d72f23030520c",
+      "contract_name": "MMOToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "736d72f23030520c35a51bf792d76614f1868ed4a90b571d72a427fc8e7d05dc",
+      "prepared_code_sha256": "736d72f23030520c35a51bf792d76614f1868ed4a90b571d72a427fc8e7d05dc",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_2a49f7a600950da3",
+      "contract_name": "WhitelistCrowdsale",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl",
+      "original_code_sha256": "2a49f7a600950da319bc3ab343a237454e5126fc21c34361843ce9ed01578352",
+      "prepared_code_sha256": "2a49f7a600950da319bc3ab343a237454e5126fc21c34361843ce9ed01578352",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_a77bac1edf129b71",
+      "contract_name": "9377.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "a77bac1edf129b71af56fa10b346d9cac553103090a2ea50ffd06a673bd7682f",
+      "prepared_code_sha256": "a77bac1edf129b71af56fa10b346d9cac553103090a2ea50ffd06a673bd7682f",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_508f2cf01d5d89d3",
+      "contract_name": "SPRING_BOARD_1_ETH",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "508f2cf01d5d89d3ac78c399a0c68c420da73a6fad8499430de30d00bfba4a31",
+      "prepared_code_sha256": "bcac3d633b1ad303a9d38fe8b622767c3290bce75323ce2b55aae4967037dd4d",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_581c8fa81783f373",
+      "contract_name": "StakingV1",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "581c8fa81783f373750e72720508bca852383caf052eb54b47285c9fac7a3818",
+      "prepared_code_sha256": "079f22addfd1d7fe2dc1c572c047eb931241df5bb5c1bbdd1425bbc9bd31d6a9",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_b2c7d913c83b7048",
+      "contract_name": "BitSongCrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "b2c7d913c83b7048fc57090d0038fbc55d07eac0bb9937bf9a2cf68777880b79",
+      "prepared_code_sha256": "b2c7d913c83b7048fc57090d0038fbc55d07eac0bb9937bf9a2cf68777880b79",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_4d591246413099f5",
+      "contract_name": "TimedCrowdsale",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "4d591246413099f5d21de395a47335ee4274b21641358faa075acdb1aaf5e2d4",
+      "prepared_code_sha256": "976215bda3b53af87c1af11618cbcbf6abf77f881c83525b542a7ecd41da5c48",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_9db41c31e2f9e057",
+      "contract_name": "BancorBuyer",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "9db41c31e2f9e0579060db0c9434b99d6594c7d7b6c66c868e96550759d02900",
+      "prepared_code_sha256": "f9781505723f7a7df2537ac79516c8175654f805b8099bf20701bebfb99a6beb",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_0c901e4f84d5cc7d",
+      "contract_name": "8872.sol",
+      "source_files": "eval_integeroverflow.jsonl;eval_reentrancy.jsonl",
+      "original_code_sha256": "0c901e4f84d5cc7d2e9eb5d041838325417d8f9f0b0930afed52d5efcc754aa2",
+      "prepared_code_sha256": "0c901e4f84d5cc7d2e9eb5d041838325417d8f9f0b0930afed52d5efcc754aa2",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_ac8399cb674c6fca",
+      "contract_name": "30507.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "ac8399cb674c6fcabdcbc9c153ab5e7b18eedae29eb3affecdba4a55c0624f4f",
+      "prepared_code_sha256": "ac8399cb674c6fcabdcbc9c153ab5e7b18eedae29eb3affecdba4a55c0624f4f",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_5cbe783b9735c9f3",
+      "contract_name": "FibonacciBalance",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "5cbe783b9735c9f315b41b33d709c0afd65f7ed2ba15f3223d8a9d6658a06c7d",
+      "prepared_code_sha256": "6a47ed562645cd97b77a417c6fd3834e36334cc3c13cec3e72323b2ff6f9dde4",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_9e96e15b9a930ac4",
+      "contract_name": "50337.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "9e96e15b9a930ac46641ea92878a0399443a3bbb31814200b225c1b858fa9c33",
+      "prepared_code_sha256": "9e96e15b9a930ac46641ea92878a0399443a3bbb31814200b225c1b858fa9c33",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_e7a786a575742264",
+      "contract_name": "SponsoredItemGooRaffle",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "e7a786a57574226468b45fed8e940af5647c7a71d2ea678fdae77145c72aad8c",
+      "prepared_code_sha256": "13984ebcc0ca25213c808a60afa594ab45c29c098c379f1dbd690b8f30d4af75",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_9d38f02720f40c96",
+      "contract_name": "EchoLinkToken",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "9d38f02720f40c962eb33861d00ce98990caafca25f2d107091a38be6d366832",
+      "prepared_code_sha256": "9d38f02720f40c962eb33861d00ce98990caafca25f2d107091a38be6d366832",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_4f2a1afa80f74275",
+      "contract_name": "StupidCrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "4f2a1afa80f74275340b46ca44fc0cb4bf8d7ce7632287faf0ff8782ebc336b6",
+      "prepared_code_sha256": "ee925110c8a8c5cd36a776c78db950347ab55fd74379c926b55d91d1b03a3be9",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a2360426106a73dc",
+      "contract_name": "DividendDistributor.sol",
+      "source_files": "eval_EA.jsonl",
+      "original_code_sha256": "a2360426106a73dc4b703d998f1e593479910a821b40d37f29a14bd8ede6403e",
+      "prepared_code_sha256": "a16636d0231c30681297fd2fc73fe5a851d85e7ff18bada0de0b5fd440a9652f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_414c0e8b767be290",
+      "contract_name": "9950.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "414c0e8b767be29002ba8ca3bac6dba9612a1abdfcb82c974f26abf2799730d2",
+      "prepared_code_sha256": "414c0e8b767be29002ba8ca3bac6dba9612a1abdfcb82c974f26abf2799730d2",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_6e2fefa0692bce86",
+      "contract_name": "EllipseMarketMaker",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "6e2fefa0692bce867ec531c75289a9c5596c4966547fc942fa00726556e2001b",
+      "prepared_code_sha256": "6e2fefa0692bce867ec531c75289a9c5596c4966547fc942fa00726556e2001b",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_4ddff2761946e1c3",
+      "contract_name": "ManagedAccount",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "4ddff2761946e1c32a86816b038193c4d5b60156306adc778e069f33fecf7bc7",
+      "prepared_code_sha256": "77107a1c613a8f0ec1e7a59ae72d3305f705a0597eaa865e52d1c2d9be1fbbe7",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_5f6061199dfd8f45",
+      "contract_name": "Upgradeable",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "5f6061199dfd8f4533fc594121b5513aa62902ad6f6a66d184d4f179ab31d8a4",
+      "prepared_code_sha256": "88407cde8444cf316a45b40f5952624762f70f65b319ec9ce063f5996e3e4cf8",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c0e9958c65658d36",
+      "contract_name": "CardsRaffle",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "c0e9958c65658d36a985b68adf8ffc71f46339de2f6c129e331999016602bbab",
+      "prepared_code_sha256": "69b8447242809a78cad97cc08dd5c6cd8446772463eabce0d3bf95d8f0e73545",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_fb367097d44d01e9",
+      "contract_name": "CrowdfundingPlatform",
+      "source_files": "eval_IS.jsonl",
+      "original_code_sha256": "fb367097d44d01e91e822c31fe5e51c32a52486d9059307272d82020ca75d38e",
+      "prepared_code_sha256": "b49c8af13effd83028196afabd6e86fe7f0adf867ed29e195ab074c3cb86fc5a",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_8fb064dc7ef452a6",
+      "contract_name": "FeeCollector",
+      "source_files": "eval_EA.jsonl",
+      "original_code_sha256": "8fb064dc7ef452a60b9752d4b915446e88a8941e51bcf25e1cdc98c0fa41518f",
+      "prepared_code_sha256": "22f3b2a3b5ca80250cb90cd415658cebf2a048ce8a91a1a745616722a7e84fea",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_9acbba242ad033ed",
+      "contract_name": "PIGGY_BANK",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "9acbba242ad033ed16e54a416e3091e0fb628b08d98f9ea660aa014407f1b154",
+      "prepared_code_sha256": "0504de2f73a9892b031fb5588f3de7c5c0317cb6d776d9bd9033c7509d483f11",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_9bf0d40d5a4e04d9",
+      "contract_name": "BaseWallet",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "9bf0d40d5a4e04d9b3220526b45dae4000f6b7f811d65c9764372987ab501da9",
+      "prepared_code_sha256": "78f42b8a7719432af62187218054c1b07d0bddb790cb542f8e0a8541ef8b4bd0",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_d279b744becb914c",
+      "contract_name": "BountyHunt",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "d279b744becb914ccf0ef16974d067b3ac2973c62a58ebcb260769c13a3a566e",
+      "prepared_code_sha256": "742544f109e446547b5cc5d4eebe38fb36b479b9eadd48207fad3978ca03557a",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_af26fb718766399d",
+      "contract_name": "50005.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "af26fb718766399d08dca25d08513b981fd1f9c809e346ad7949df6946ebde3a",
+      "prepared_code_sha256": "af26fb718766399d08dca25d08513b981fd1f9c809e346ad7949df6946ebde3a",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_90cddcb9f204f3d5",
+      "contract_name": "HODLWallet",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "90cddcb9f204f3d5fbf7d52f53a44d03ea24e8983c972b4af23b18d5c8881d5f",
+      "prepared_code_sha256": "c4176d5e3235e16c9bf19abe7ea0bf39e08b23d4936e8de8aa326374994c6762",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_2a2bbd2b8a52a1a8",
+      "contract_name": "ShortingRewards",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "2a2bbd2b8a52a1a8af4a417d7c3a238cf869392da8fda4d9ce731586bf379419",
+      "prepared_code_sha256": "446040cdf8aff0cf76bf24c24a4311e7a4958023e3a47469c1ba8ed555be87e2",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_3ff7798dce52906f",
+      "contract_name": "16637.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "3ff7798dce52906fcd2c9f6e9ba536c805203fa01060673eefb0d8971a6246ee",
+      "prepared_code_sha256": "3ff7798dce52906fcd2c9f6e9ba536c805203fa01060673eefb0d8971a6246ee",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_51692812d8b6ca60",
+      "contract_name": "HorseFutures",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "51692812d8b6ca605fd204877a27e19c9a546d4e5029cffc08ca5dfbd4dfca2e",
+      "prepared_code_sha256": "3334109e8049f18426a4323070d9f1db2371a14e26dc685933d7312fa4f107a7",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_2123dd944870f53c",
+      "contract_name": "HiroyukiCoinDark",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "2123dd944870f53c3a535791061a219a6f6acc53de41ace66d19882249f47fd9",
+      "prepared_code_sha256": "26778e07ed99b9be39f0d109ceefbe91adc59df1373e887df0e4db835ac85495",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_f14b90ba7fe55ab2",
+      "contract_name": "FreezableToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "f14b90ba7fe55ab296ac78c59cc945243e41d0f7b53f87b5be37c9438fdfdee4",
+      "prepared_code_sha256": "7e46027a33d40729bedf4fa9822a5dea450d51f5ae99289bef2d103db8a5cccf",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_0d8a3b09abd52572",
+      "contract_name": "Ownable",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "0d8a3b09abd52572ed548be7eec76ddd90189fa7e895ed11a21908c03714410e",
+      "prepared_code_sha256": "24e0cc734d0842dd7f92c79063da04330ff2023baea8bc8d2040a206e872bbf5",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a87d1d1931dc7eaa",
+      "contract_name": "3543.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "a87d1d1931dc7eaaa8f9663dc7310cf51edca0315556343a6f270982d8968548",
+      "prepared_code_sha256": "a87d1d1931dc7eaaa8f9663dc7310cf51edca0315556343a6f270982d8968548",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_3671cd425c0d7ba3",
+      "contract_name": "TokenTimelockVault",
+      "source_files": "eval_delegatecall.jsonl;eval_integeroverflow.jsonl;eval_timestamp.jsonl",
+      "original_code_sha256": "3671cd425c0d7ba3c68d5b0b282c57fd3ba06b6666173cb31425ab2078f36939",
+      "prepared_code_sha256": "3671cd425c0d7ba3c68d5b0b282c57fd3ba06b6666173cb31425ab2078f36939",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_0a0e41e631e3a20c",
+      "contract_name": "17830.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "0a0e41e631e3a20c0cb9c5eb2708fb2995f65a0fb962aa314ae169522e6b4a77",
+      "prepared_code_sha256": "0a0e41e631e3a20c0cb9c5eb2708fb2995f65a0fb962aa314ae169522e6b4a77",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_f93998778d2f270a",
+      "contract_name": "9918.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "f93998778d2f270a3b82526090a3b224e0de5670b132e85b8cd0cf99defa99b7",
+      "prepared_code_sha256": "f93998778d2f270a3b82526090a3b224e0de5670b132e85b8cd0cf99defa99b7",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_47598dd379f118f7",
+      "contract_name": "Serpent",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "47598dd379f118f7d41da9afdf40eb6fb196d8ac0411c6bac6ad54a325aab10d",
+      "prepared_code_sha256": "554bde62323fb47c09c147150d70c703742610a3b57013c03b8d713783217564",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_f1825dbda2b0fac2",
+      "contract_name": "VehicleOwnership",
+      "source_files": "eval_IU.jsonl",
+      "original_code_sha256": "f1825dbda2b0fac27cd13238572684aacf1b03d823e9fc67d716b614105741e0",
+      "prepared_code_sha256": "8b4280e71803a8fa97030c4e08594c600b0be03a03a3c99627185cd99e0d8fd4",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_5000bac2234e934b",
+      "contract_name": "1226.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "5000bac2234e934bd5da0f91985213eb0806eae168fb71f938edec8adad0c495",
+      "prepared_code_sha256": "5000bac2234e934bd5da0f91985213eb0806eae168fb71f938edec8adad0c495",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_f4000811918f1b93",
+      "contract_name": "HorseFutures",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "f4000811918f1b93cad06c06fe27f67d086c0721a33c1a38c2596780df0595b0",
+      "prepared_code_sha256": "81f3905d2f7d4f5e7ca3397979717c25aed820c046a067df4f7556bb5f7fd501",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_379492f800f771fe",
+      "contract_name": "ParkadeCoinCrowdsale",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "379492f800f771fe9480f1c11b70a36250e7e2bb0fb3d71f97c433d33c98802e",
+      "prepared_code_sha256": "420ea4d92abb5630f8a7ac77d53e6ec1baa282975b4cae82c65f3a6d9d61376a",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_5f9b95938c0eeb9d",
+      "contract_name": "5438.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "5f9b95938c0eeb9d389372cbfdd94d5762eac642383130c3c54a453e954c37a8",
+      "prepared_code_sha256": "5f9b95938c0eeb9d389372cbfdd94d5762eac642383130c3c54a453e954c37a8",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_3420b00bcdfe2c51",
+      "contract_name": "Basic",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "3420b00bcdfe2c51c599aa8228221dd0dafb3443048cd4c67cd0381bae4bd5fb",
+      "prepared_code_sha256": "fcbe3324fb844093f39f2ae932e72d7ff6809aa0b86a6589dbf4dc4f6a105ae6",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_eac603d05d1552a7",
+      "contract_name": "StandardToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "eac603d05d1552a74cde993b7a6ca91acb31c4ecc3fff4a9fbecdf63c340c4ee",
+      "prepared_code_sha256": "4c98f3dd9848a947a79bd426df64054400bb34d64bc2ae0dd75a85111231b41b",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_af9863ab000ed30f",
+      "contract_name": "bet_various_v2",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "af9863ab000ed30f0419f1906e31be49189ad68efd024396c407466a0504bc36",
+      "prepared_code_sha256": "af9863ab000ed30f0419f1906e31be49189ad68efd024396c407466a0504bc36",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_7e13fe598e44cb5f",
+      "contract_name": "16058.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "7e13fe598e44cb5f4fcd698f56c86b80f7fd31371a6b211b57718a066efc511c",
+      "prepared_code_sha256": "7e13fe598e44cb5f4fcd698f56c86b80f7fd31371a6b211b57718a066efc511c",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_fbb24080c7f74eeb",
+      "contract_name": "VestingToken",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "fbb24080c7f74eeb76994dd5a369448e8f7215fab4c81e7274ff0eb396307cbf",
+      "prepared_code_sha256": "a6616541dbdf696f32fdd240945fb19b9e90490a13c366299e55b9387752c84e",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c51848d4e24ad427",
+      "contract_name": "ProofOfExistence",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "c51848d4e24ad4277bcfc5311f2e77bf4eeef882b12f9b5501bd76f69137581a",
+      "prepared_code_sha256": "4d1587b4bc61ff1c880bc710d3d6111f37f473b379e0117e4df82d6488a703e9",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c7436d771bdbb18f",
+      "contract_name": "TokenStaking.sol",
+      "source_files": "eval_CI.jsonl",
+      "original_code_sha256": "c7436d771bdbb18f26dbdcce8f1fc9f92ad59bd62ce55da0339463b3208851e0",
+      "prepared_code_sha256": "829dda1da925373aed594ca3f6ef7f2e8ca22bdd19b3557bd9e659751c681eb7",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_1ca78b0bb1c4028a",
+      "contract_name": "W4T",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "1ca78b0bb1c4028af3b1c064595d4ae38083140c39707128f3658235325d2bab",
+      "prepared_code_sha256": "7bed7b8e6fe7ee84e6079115062ed6ff22cdeb483cc8b5a840f797de7e2c7d06",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e3dc8cfc43e17cf5",
+      "contract_name": "SimpleEthBank",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "e3dc8cfc43e17cf570e388a4dd9dfd5d9b6e8659e54fc87617e4fa2bec0ed5bc",
+      "prepared_code_sha256": "e3dc8cfc43e17cf570e388a4dd9dfd5d9b6e8659e54fc87617e4fa2bec0ed5bc",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_d72b9aeec5cc64e6",
+      "contract_name": "TokenVesting",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "d72b9aeec5cc64e65819d58e97df8e6897dc49b11f5783b93d740a41f1e6d0d6",
+      "prepared_code_sha256": "6bfe354585a53434eac065bd930596ffc7bc7970c3b269463cda3a06df6155ec",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c2d1ef9e9e1de1f0",
+      "contract_name": "ApartmentRental",
+      "source_files": "eval_IU.jsonl",
+      "original_code_sha256": "c2d1ef9e9e1de1f0ca01a50271580b12e9de98db94e4c4cfac140a74f4e54d46",
+      "prepared_code_sha256": "d79cdd26fa3cecc3d0b9fc47e837fb6573b616694b577354895eb21b3876bbfd",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e866400dec71f6bd",
+      "contract_name": "10295.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "e866400dec71f6bd0458fa35673536ef615e0fe4215a56dd51d77d0b95045a49",
+      "prepared_code_sha256": "e866400dec71f6bd0458fa35673536ef615e0fe4215a56dd51d77d0b95045a49",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_409abe3f3956fc16",
+      "contract_name": "PreICOProxyBuyer",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "409abe3f3956fc16926a8d3784e997027f133b65cb79db8223342a08dd3e959a",
+      "prepared_code_sha256": "71dd7d80d0c11f0b74cc7e10f30b3f3bae20d5607b03f1b2a4807122a8bc745c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_8ed4218051e64a19",
+      "contract_name": "ActionAuctionPlat",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "8ed4218051e64a19f4b5677113b093d6bc3790b0d0f8a0ca156bc62a1cce5405",
+      "prepared_code_sha256": "70c84cab7f7e0dee9757f8461f091bd3befa69a71c46c749806163c06904c080",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_5e0e149efcb0e8af",
+      "contract_name": "BasicCrowdsale",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "5e0e149efcb0e8af0f3fdb64386353beb86aa7b33bdbae1a841d58ba21a52f09",
+      "prepared_code_sha256": "c59a8de2b43bd124bcf85e99906bcf1e3b93fcbd4d3c153e02a8569b60f76215",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a98ce00cd23254b9",
+      "contract_name": "Blockjack",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "a98ce00cd23254b95a5294191d1339e7630ef953ad0789a080bae56e295e733f",
+      "prepared_code_sha256": "c5a2afaa456b76bee5a923894ac246b40e986e5e70bd452f9ce3eaa4b2508a38",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a525f3bfafc56df1",
+      "contract_name": "IChain",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "a525f3bfafc56df1b83bb037a86907a5682319c498b92c88a43de7d98e5045e4",
+      "prepared_code_sha256": "6af07e443773b09047b7d04c5e4716ba54d6612ac5173ddaea117a939941aeda",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_bd360487601d4b5f",
+      "contract_name": "Overflow_fixed_assert",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "bd360487601d4b5fd1f44b732b116c95d0f69e3e8c920e65dcd525801cdbc6c5",
+      "prepared_code_sha256": "6d9861151a4d02cf70ec1ea3597a5d80eb683bebb0cb0c3267dd18cdce9d468b",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_af4e79bb62e05e95",
+      "contract_name": "ImmutableTokenPrice",
+      "source_files": "eval_PO.jsonl",
+      "original_code_sha256": "af4e79bb62e05e951a013abef9617d60e67f1c59a01a2a7bba700ba900a8147e",
+      "prepared_code_sha256": "ad16416a4cbfbb8167992c88929854d9de9b29577173ac1c9187cdef89520bee",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_fa44c86108ad5d2e",
+      "contract_name": "AdditionalToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "fa44c86108ad5d2ef674c07614838194a2de9e49189866739ef49eb453ecde4a",
+      "prepared_code_sha256": "fa44c86108ad5d2ef674c07614838194a2de9e49189866739ef49eb453ecde4a",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_0a01c0fa052b6a25",
+      "contract_name": "TokenMintPoD",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "0a01c0fa052b6a257a9bedec816b2d11e9a4a7ca72c01f3600ae62e39addc757",
+      "prepared_code_sha256": "1c8b9f8c61aed14436f4c398d17f2592044eb4ef126a59f792db92a9a56f3836",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_8d184ad04a52ceb9",
+      "contract_name": "DonationTracker",
+      "source_files": "eval_AV.jsonl",
+      "original_code_sha256": "8d184ad04a52ceb9e6d877b1cf2eba2493601d7e9485c8e705594fe582fb04da",
+      "prepared_code_sha256": "9f098a2a006a4ae0f3006e70a5d78262dea98acc3f351dfb72a0b61d94c3efab",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_426982561660f62c",
+      "contract_name": "IcoRocketFuel",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "426982561660f62cffe6a1d9f2955c71002e561afb3d964ae8441d822d6466fc",
+      "prepared_code_sha256": "ce630d2c4968fb00c7abac9d15c4e39ac2e94d6c2b64129268dd9b485bd261d2",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_4f93c9c8c7737d97",
+      "contract_name": "PE.13.RCTreasury",
+      "source_files": "eval_PE.jsonl",
+      "original_code_sha256": "4f93c9c8c7737d97bb073f47bf6d1b84c0b3cbce59074b18346bf670c918ffd1",
+      "prepared_code_sha256": "45455ea9ead725b54af52990f50012ca2a3b30c60937f63b1828cd93f4d19fe9",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_0e305a11f95844e5",
+      "contract_name": "NBUNIERC20",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "0e305a11f95844e516d1cf67db6b8e22d5cf75b58bb71e10244b7a4105602c72",
+      "prepared_code_sha256": "76c28a54c4d4fc3391198080f40bb37b0b9c7babfd9570266c8c56b154f2f0fa",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_90b8f303c04c3b36",
+      "contract_name": "6193.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "90b8f303c04c3b362789359e96f7d5f265a45687f880acef05ff288cbd82383b",
+      "prepared_code_sha256": "90b8f303c04c3b362789359e96f7d5f265a45687f880acef05ff288cbd82383b",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_112a31b37def7442",
+      "contract_name": "SEEDCrowdsale",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "112a31b37def744232578e242858721622ccf62ac3b0ac6172daeefee357394a",
+      "prepared_code_sha256": "6fc9a9d3a584e6fbf3a61a51f644ddde6f72c82ea91dcd9b405434c03df731aa",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_62389f2f82800106",
+      "contract_name": "ParcelXToken",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "62389f2f8280010631a41bbe0137fce39be13b38362c96c1f366d2f1a1c772ea",
+      "prepared_code_sha256": "e8773ac97f2ef58b23c6f4bfc41cf5a7399f57d00efee1ae47391e8cd991d016",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_45e07e60cb49e6dc",
+      "contract_name": "OysterPearl",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "45e07e60cb49e6dc20658989e90c2e0da5310b04b6a6c07533642eb9bae53b27",
+      "prepared_code_sha256": "bff623606810f3497db25a30f6e649ec91567d6e6ea072ad28c4f29dcae250bd",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_d53079b11f7f6914",
+      "contract_name": "Destroy",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "d53079b11f7f691443e0b72d06c79ca82f7690f0204e9a1d07f81882758ca012",
+      "prepared_code_sha256": "f4cf41618bcee9cf861d611abfdaf6b995cb6e299c6d1e2e787185a6f3976907",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_4096b849422050dc",
+      "contract_name": "50009.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "4096b849422050dc006ff2002f2dc0e5fa7581aacd814f8a4449eb84cb6ae37a",
+      "prepared_code_sha256": "4096b849422050dc006ff2002f2dc0e5fa7581aacd814f8a4449eb84cb6ae37a",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_bf5763dff9525ca6",
+      "contract_name": "WhitelistManager",
+      "source_files": "eval_PE.jsonl;eval_PO.jsonl",
+      "original_code_sha256": "bf5763dff9525ca6816d02dbd24f3bc6f61deb4e7a11d9d5b08dc3e6dbee4b23",
+      "prepared_code_sha256": "013f5486ef626aaf54e9a53d153fce8f382f2f139297bc4519a1613739d653af",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_cf812f68602a0922",
+      "contract_name": "NinjaToken",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "cf812f68602a0922e4ea7fd957fcf29dfbe3f1f390b76ca62745ca75aa697c98",
+      "prepared_code_sha256": "511a4218f419b6fcc5f8a3b1530a88bc730791d6216887d994dec8fc2f29982f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ae90d939b7279847",
+      "contract_name": "BancorBuyer",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "ae90d939b72798479f21c562cabcfec01e7d95666b7ee3cc4ef31116fe91a7eb",
+      "prepared_code_sha256": "91b354c80d639d87cbdbc6f2357bfc8c283b064b7b5f0cefe599c52ae2eb9519",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_72a634bf61cd3294",
+      "contract_name": "NBAOnlineLaunchPromotion",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "72a634bf61cd329455f8ef19511f3fa8f5af36e09fede6ef2378e6288aaf3f52",
+      "prepared_code_sha256": "e94e14267f589b7d8caa6146b63785eb18cbf89f48a656d2af7834aadbdb7159",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_c9266f1fa3c0e36a",
+      "contract_name": "DaddyToken",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "c9266f1fa3c0e36a2a1ef3eaeeefd49234bbc9264251d4e3e66ee1fff0862926",
+      "prepared_code_sha256": "0d72ae9ebf0d66beacaeca85bec1e7855a76b440a87fc24fcd6c3195edec4b3e",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_e2278155cae65116",
+      "contract_name": "HorseyPilot",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "e2278155cae65116e3b671cb7a9f9a3d957174a27670767e8d7f61e33f48ac63",
+      "prepared_code_sha256": "228305f68415bbcb834f7f45035b4d85211cf82e809dc8188dab8fc6438eeab2",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_01ebe2b808ea1d17",
+      "contract_name": "DividendPayout.sol",
+      "source_files": "eval_EA.jsonl",
+      "original_code_sha256": "01ebe2b808ea1d171daedec00769907a976e7d6d1c5bce29db6e3f074a205195",
+      "prepared_code_sha256": "17bbf3ff4863083c5afa652babcc7f58881773fe5b95145322c3f87779179b68",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_3be33cfdf46778fc",
+      "contract_name": "Zmbc",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "3be33cfdf46778fc80fe7100a820829844d96437153b4f5a9f9dd4dd4c2768d8",
+      "prepared_code_sha256": "69028de31d1156df6dd263e779db8f5c008d84797ac0dc2ac951d4c234762856",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_49ba9c50e4411dee",
+      "contract_name": "TydoIco",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "49ba9c50e4411deee2bfd453ee5705f3ae99f2dd9cdd54114bf1a1f14992559e",
+      "prepared_code_sha256": "0a45a9303b3256739029975c83f8f5d4de1cc720751a27a49b804653895ddeba",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_df9521ec666b2e0b",
+      "contract_name": "LuckyETH",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "df9521ec666b2e0b650d62f92634bdc7a8393ed30b3af48172101a9e255c78e5",
+      "prepared_code_sha256": "c3e1d60b774d7bc1ead2e13c063df9257081fc5977944d93646c69c4fac1609f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_0da93dd44cd7d939",
+      "contract_name": "50039.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "0da93dd44cd7d93931b25c0acf68ccde2c6fb037f0bc6483e2c58d5646631d05",
+      "prepared_code_sha256": "0da93dd44cd7d93931b25c0acf68ccde2c6fb037f0bc6483e2c58d5646631d05",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_6de6ec3db43d454b",
+      "contract_name": "A2ACrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "6de6ec3db43d454b871d94c44ab35251dd38d65168708617982de3e677a648a5",
+      "prepared_code_sha256": "75cc45b80cadca7e10a087c15f3d92942c6af53a4b8c4ba902173bb25a04fc0c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_61355685fefa73d2",
+      "contract_name": "TransferableMultsig",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "61355685fefa73d20918533710ce40319f98c5ba570614b48a9adb75b130c090",
+      "prepared_code_sha256": "61355685fefa73d20918533710ce40319f98c5ba570614b48a9adb75b130c090",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_54ea76ec7bfdb24c",
+      "contract_name": "CToken",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "54ea76ec7bfdb24c5191bb439cb6044086874f121831c6b6ca1b5c9bbf37fdb3",
+      "prepared_code_sha256": "3a564a868785b0f91b815f25a504d0d5cd7640e04a213ba72e2e7a92ff485f54",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ccf20ead7282861c",
+      "contract_name": "22074.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "ccf20ead7282861cb0d73b334dcc41fce95602577e35a1a5192d0691c1ef97b2",
+      "prepared_code_sha256": "ccf20ead7282861cb0d73b334dcc41fce95602577e35a1a5192d0691c1ef97b2",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_caf0a732308c7f16",
+      "contract_name": "Tradesman",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "caf0a732308c7f1640736226ea852cf79225f8f999924a535a44002fad51b9a8",
+      "prepared_code_sha256": "7f039c21c691e48df7b14f6c63b6732cd176f23140b8276310607ebf7f9246a3",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ff9faa3fad174031",
+      "contract_name": "GStarCrowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "ff9faa3fad17403195975920251b7934f783c6f993eb75fa1bf25c6b5cb6ae3e",
+      "prepared_code_sha256": "3c6e67c1ff32574ea3bb190c7946d8dc647a78a05a635ce1b7be89174592aedb",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_37e28c507872a535",
+      "contract_name": "14439.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "37e28c507872a535a9c2d67c0213b74b9433c0b11cfd6d0918403be40369e3e2",
+      "prepared_code_sha256": "37e28c507872a535a9c2d67c0213b74b9433c0b11cfd6d0918403be40369e3e2",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_338d13991113db34",
+      "contract_name": "PIGGY_BANK",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "338d13991113db34715f9982c5c945976bf1acc24cccc27eb38c3d9a0489a6e1",
+      "prepared_code_sha256": "cb5751905700c6b640a2ed446f70044deddea6621c26c93cc098c7cdc4127207",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_56ba7c5a9121f702",
+      "contract_name": "CHCommittee",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "56ba7c5a9121f7022fce1e2e5abdfb0ff0f8b2a275cb484faf98b8181b965b49",
+      "prepared_code_sha256": "049ae4aecdde490865e89615f5e794ecb854d2487b355ddcb7748105cf479e5c",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_b2c3d17b53854905",
+      "contract_name": "KingOfTheHill",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "b2c3d17b538549058c0f949b51fac063274f9ef7af6aef9445e7929a32f5832a",
+      "prepared_code_sha256": "7672a56c20fb16724a0fae87cada3c7339411c4194d570ab89445c2a8f306364",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_81180bcdfb12e2f6",
+      "contract_name": "PLCRVoting",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "81180bcdfb12e2f6b8a82df0c3e4b6d230779bbc252a4db8cc70c120d01874c0",
+      "prepared_code_sha256": "da1165c2b2d747a7c6e4924e71c92a9aeec3ddd18d1aa461ed02ad284de193b8",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_7b87dd5f5a1f120f",
+      "contract_name": "Crowdsale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "7b87dd5f5a1f120f242f385dcbf260bbb637c955b77f6fc667a9701cf6e16c27",
+      "prepared_code_sha256": "dc1ad0f5919da83a4559aa96599b686319a4bc74b82d823047ab6dab6009dfea",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_ab78a7a0a0ca73db",
+      "contract_name": "BasicToken",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "ab78a7a0a0ca73dbae286f6cba5e7294ba9e70e6ca8a4272bce50a12f04c8af3",
+      "prepared_code_sha256": "93d4472d213e2a737d0d2ce2694d000d5736b7e16b213313bc5fb79947f2f82f",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_082363ab86c81932",
+      "contract_name": "EtherprisesLLC",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "082363ab86c81932dc7b3867657e33a80763e388137ab857009ce6860194b735",
+      "prepared_code_sha256": "bf210246c2e97540c61b840fa610820b557b829fb5f89ea381f21be4b7d67c71",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_824c3c1677a0305b",
+      "contract_name": "TMTGBaseToken",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "824c3c1677a0305bb8f1c665e8fd07de52511f3c95b9d2c99862001558e7e346",
+      "prepared_code_sha256": "90b0ef411ccc4698eb3f57b5f00b82a2140c9eed5bc86997bed8d279aace918d",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_0d5611d7641bb6a6",
+      "contract_name": "34904.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "0d5611d7641bb6a60c0294206c41750e8382715743bb6a01e491b8a028ea11ae",
+      "prepared_code_sha256": "0d5611d7641bb6a60c0294206c41750e8382715743bb6a01e491b8a028ea11ae",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_14257d328c54fa80",
+      "contract_name": "649.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "14257d328c54fa8012ba728005871b0b54cd5c61dfddcfee859d40154f50d63d",
+      "prepared_code_sha256": "14257d328c54fa8012ba728005871b0b54cd5c61dfddcfee859d40154f50d63d",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_6411fcf60a2cfb08",
+      "contract_name": "50037.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "6411fcf60a2cfb089aa626d5b9a499003e0d371edd9091f350d1858028157d18",
+      "prepared_code_sha256": "6411fcf60a2cfb089aa626d5b9a499003e0d371edd9091f350d1858028157d18",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_ea48422c7693fec0",
+      "contract_name": "Puppet",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "ea48422c7693fec03225abbb9f99dedfc507d48799f1c0f70b101d956f0a3418",
+      "prepared_code_sha256": "fa1b2e9bebb37e78e25638776c305a9ef79e48d9f3be95bbeff30878b6962ce4",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_a0081cf8e9d8ed61",
+      "contract_name": "33930.sol",
+      "source_files": "eval_delegatecall.jsonl",
+      "original_code_sha256": "a0081cf8e9d8ed6125e240310c582037d23817be82e6420dff03168c784d1b4b",
+      "prepared_code_sha256": "a0081cf8e9d8ed6125e240310c582037d23817be82e6420dff03168c784d1b4b",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_70ee8f2f2769dd01",
+      "contract_name": "40413.sol",
+      "source_files": "eval_integeroverflow.jsonl;eval_reentrancy.jsonl",
+      "original_code_sha256": "70ee8f2f2769dd01a157d77666b94070c9063eb61e3d8f9b8a8288fa064dd278",
+      "prepared_code_sha256": "70ee8f2f2769dd01a157d77666b94070c9063eb61e3d8f9b8a8288fa064dd278",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_34ec2b7d81053d37",
+      "contract_name": "AuctusTokenSale",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "34ec2b7d81053d3726436a5f0880418048631fb7eadff0945d36d179ed81c730",
+      "prepared_code_sha256": "34ec2b7d81053d3726436a5f0880418048631fb7eadff0945d36d179ed81c730",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_70a3d404f538f3e4",
+      "contract_name": "IU.13.RCNftHubL2",
+      "source_files": "eval_IU.jsonl;eval_PE.jsonl",
+      "original_code_sha256": "70a3d404f538f3e4a8fdce0b43828427945fb34c39e715bd39d6c7fac3ab28a8",
+      "prepared_code_sha256": "316116240493f777622a78a4f3569f193fcc2207e7d4c9efef911b348d20c659",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_8b27731b7dfe3eed",
+      "contract_name": "Test",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "8b27731b7dfe3eedb637ab05098ce76d17e15bf3cdb94b5e767fb1b093fb6cc5",
+      "prepared_code_sha256": "fa07a51faba9a23aff38f3174e1dc60d62132045e7d77bfe68d08ce441802a54",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_27623cae6bbaadfa",
+      "contract_name": "40762.sol",
+      "source_files": "eval_reentrancy.jsonl",
+      "original_code_sha256": "27623cae6bbaadfa6481f624828707c276f5695ef832f048d22e7385d7c14271",
+      "prepared_code_sha256": "27623cae6bbaadfa6481f624828707c276f5695ef832f048d22e7385d7c14271",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_57514d5aac95b731",
+      "contract_name": "Saturn",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "57514d5aac95b731937f362e268af5e4259392e8d8f5a85770b87063d4d9e587",
+      "prepared_code_sha256": "57514d5aac95b731937f362e268af5e4259392e8d8f5a85770b87063d4d9e587",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_c845167d29417935",
+      "contract_name": "13780.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "c845167d2941793597b6c2d00c51670ce0e3f2945145ec00364fff5e27342970",
+      "prepared_code_sha256": "c845167d2941793597b6c2d00c51670ce0e3f2945145ec00364fff5e27342970",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_a1c071f272259e87",
+      "contract_name": "50786.sol",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "a1c071f272259e87d2aa2b4f6fc10d64760446858b15015a52d419f43187fd6f",
+      "prepared_code_sha256": "a1c071f272259e87d2aa2b4f6fc10d64760446858b15015a52d419f43187fd6f",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_1a0f9e3a0ed5cf66",
+      "contract_name": "Tokenlock",
+      "source_files": "eval_integeroverflow.jsonl",
+      "original_code_sha256": "1a0f9e3a0ed5cf661b7f8b08184e3a0c962749a4ce0d09098eb84666cea17512",
+      "prepared_code_sha256": "a5373d887253d206eac5e5bb088c746a3f8c5ec71e6dd483a229a1535478d5ad",
+      "comments_changed": true
+    },
+    {
+      "contract_id": "sc_15ad6b70e7e033e4",
+      "contract_name": "39114.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "15ad6b70e7e033e4e93eced0437bc933e294a3bb18c11350defe69eb07659a89",
+      "prepared_code_sha256": "15ad6b70e7e033e4e93eced0437bc933e294a3bb18c11350defe69eb07659a89",
+      "comments_changed": false
+    },
+    {
+      "contract_id": "sc_40ed442acd1f057a",
+      "contract_name": "2252.sol",
+      "source_files": "eval_timestamp.jsonl",
+      "original_code_sha256": "40ed442acd1f057a2bfa90b6537000d3e12ecc88e6066efc863c33d3c0d3bcb1",
+      "prepared_code_sha256": "40ed442acd1f057a2bfa90b6537000d3e12ecc88e6066efc863c33d3c0d3bcb1",
+      "comments_changed": false
+    }
+  ]
+}
