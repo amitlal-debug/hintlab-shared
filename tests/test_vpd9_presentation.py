@@ -16,7 +16,9 @@ import hf_diagnostics
 
 class PresentationTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls): cls.tok = tokenizer()
+    def setUpClass(cls):
+        try: cls.tok = tokenizer()
+        except (ImportError, OSError) as exc: raise unittest.SkipTest('Optional locally cached tokenizer unavailable: '+type(exc).__name__)
 
     def test_plain_context_preserves_baseline_source_and_numeric_control(self):
         with tempfile.TemporaryDirectory() as d:

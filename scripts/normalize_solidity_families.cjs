@@ -1,6 +1,6 @@
 /* AST-shape grouping for audits, NOT proof of semantic equivalence. */
 const fs=require('fs');
-const parser=require(process.env.HINTLAB_SOLIDITY_PARSER || (process.env.HOME+'/.cache/solidity-learning/parser-0.20.2/node_modules/@solidity-parser/parser'));
+const parser=require(process.env.HINTLAB_SOLIDITY_PARSER || require('path').join(__dirname,'../tools/solidity-parser/node_modules/@solidity-parser/parser'));
 const builtin=new Set(['block','msg','tx','abi','this','super','require','assert','revert','keccak256','sha256','selfdestruct']);
 const sha=s=>require('crypto').createHash('sha256').update(s).digest('hex');
 function children(n,fn){if(!n||typeof n!=='object')return;if(Array.isArray(n)){for(const v of n)children(v,fn);return;}fn(n);for(const [k,v]of Object.entries(n))if(!['range','loc','tokens','comments'].includes(k))children(v,fn);}
