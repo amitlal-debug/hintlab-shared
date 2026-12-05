@@ -33,7 +33,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dictionary',type=Path,required=True)
     p.add_argument('--dictionary-sha256',required=True)
-    p.add_argument('--presentation', choices=('v1','priority-v2'), default='v1', help='Frozen presentation candidate; original v1 remains the default')
+    p.add_argument('--presentation', choices=('v1','priority-v2','partial-scope-v3'), default='v1', help='Frozen presentation candidate; original v1 remains the default')
     p.add_argument('--model',type=int,choices=LOCAL_MODELS,default=2)
     p.add_argument('--revision',required=True)
     p.add_argument('--num-contracts',type=int,default=20)
