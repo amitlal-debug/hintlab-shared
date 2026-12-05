@@ -1,0 +1,148 @@
+{
+  "schema_version": "0.1",
+  "dictionary_version": "audit-dictionary-v1",
+  "created_date": "2026-12-05",
+  "timezone": "Asia/Jerusalem",
+  "status": "curated_prototype_not_evaluated",
+  "scope": "Five manually curated entries from public primary audit reports; not an automated crawl or retrieval engine.",
+  "source_review": {
+    "method": "Read relevant sections of public audit reports in browser tools. All five reports are from OpenZeppelin; source diversity remains limited.",
+    "checked_date": "2026-12-05",
+    "original_code_or_patch_execution": "not_performed"
+  },
+  "evaluation_overlap_status": "NOT_CHECKED: source-project provenance and near-duplicate overlap with Ben500 and other evaluation sets must be checked before experimental use.",
+  "selection_status": "AST-gated source-only routing; see audit_dictionary.py. No lexical BM25 routing used.",
+  "runtime_policy": {
+    "input": "Code only; no labels, ground-truth categories, dataset IDs, or past predictions.",
+    "suggested_selection": "At most one relevant entry initially; no arbitrary fallback when no match. Thresholds and retrieval method are not calibrated.",
+    "model_content": "Only model_hint_en; keep source metadata, IDs and routing scores in audit logs. Any excerpt-specific observations must be grounded separately.",
+    "missing_context": "Do not infer either vulnerability or safety from missing definitions.",
+    "probabilities": "None. No frequency, risk probability, or calibrated similarity is claimed."
+  },
+  "entries": [
+    {
+      "id": "AUDIT-001",
+      "name_he": "שינוי כתובת רגישה ללא הרשאה",
+      "relevant_context_he": "פונקציה שמאפשרת לשנות כתובת המשמשת לביצוע פעולה רגישה.",
+      "candidate_signals": [
+        "public_or_external_entry",
+        "address_state_write",
+        "caller_supplied_address"
+      ],
+      "check_question_he": "מי רשאי לשנות את הכתובת, ומה נעשה באמצעותה?",
+      "limitations_he": "לא כל setter צריך הרשאה; צריך להראות השפעה רגישה ולבדוק ירושה ונתיבי קריאה.",
+      "model_hint_en": "For a setter that changes a sensitive execution address, check whether an untrusted caller can redirect subsequent privileged operations. Verify authorization on every reachable path, including inherited checks. Owning an Ownable base alone does not restrict a setter. An enforced owner or role check can block this specific path; absence from a snippet is not proof of absence.",
+      "source": {
+        "publisher": "OpenZeppelin",
+        "title": "Across Audit",
+        "url": "https://www.openzeppelin.com/news/across-audit",
+        "finding_heading": "Missing Access Control for `setDestinationSettler`",
+        "summary_he": "הדוח מתאר setter בלתי מוגן לכתובת settler; התיקון דווח ב־PR #733.",
+        "finding_status_as_reported": "Reported vulnerability; resolved per audit",
+        "reviewed_date": "2026-12-05",
+        "raw_sha256": "5464104750630671f13eb842e2867e4842193b1a92796ac5906f080a099ed953",
+        "finding_sha256": "9ce41d67ce5a8082b386c4af78c69f2dbd6bc3c14774d8f11a16836a7bb13324"
+      },
+      "editorial_status": "Hint and candidate signals are author-written generalizations, not quotations, proven necessary/sufficient conditions, or validated retrieval rules."
+    },
+    {
+      "id": "AUDIT-002",
+      "name_he": "קריאה חיצונית לפני השלמת עדכון מצב",
+      "relevant_context_he": "פעולה שמעבירה שליטה לחוזה אחר לפני שמצב רלוונטי הושלם.",
+      "candidate_signals": [
+        "external_call",
+        "state_write_after_call",
+        "shared_state"
+      ],
+      "check_question_he": "האם חזרה בזמן הקריאה מאפשרת להשתמש במצב ביניים באופן מזיק?",
+      "limitations_he": "סדר מקור אינו מסלול ביצוע; נדרשים callback אפשרי והשפעה מזיקה. שם modifier אינו הוכחת הגנה.",
+      "model_hint_en": "When an external call precedes a relevant state update, inspect whether callbacks can reach operations that consume inconsistent intermediate state. Ordering alone does not establish exploitable reentrancy. Completing relevant effects before interaction, or an effective lock covering the callback paths, may prevent this mechanism. Check actual modifier bodies and cross-function paths rather than relying on a guard name.",
+      "source": {
+        "publisher": "OpenZeppelin",
+        "title": "Ribbon Finance Audit",
+        "url": "https://www.openzeppelin.com/news/ribbon-finance-audit",
+        "finding_heading": "[M04] Inconsistent usage of reentrancy guard",
+        "summary_he": "הדוח מתאר עדכון מצב לאחר קריאה ב־startAuction, ללא נזק מיידי מוכח; דווח תיקון ב־PR #83.",
+        "finding_status_as_reported": "Preventive finding; no immediate negative implications established; fixed per audit",
+        "reviewed_date": "2026-12-05",
+        "raw_sha256": "3a1b89046db96632d29c2762eeac837a6490f272ad8e636559dad86e5c83b792",
+        "finding_sha256": "0ef4e459cc80593fd8938ca9e2341cc198a2bed69bef2e80007a067b8cc48ff1"
+      },
+      "editorial_status": "Hint and candidate signals are author-written generalizations, not quotations, proven necessary/sufficient conditions, or validated retrieval rules."
+    },
+    {
+      "id": "AUDIT-003",
+      "name_he": "התעלמות מכישלון בהעברת ERC-20",
+      "relevant_context_he": "קוד שממשיך לפעול לאחר העברת טוקנים בלי לוודא שהצליחה.",
+      "candidate_signals": [
+        "erc20_transfer_or_transferFrom",
+        "ignored_boolean_result"
+      ],
+      "check_question_he": "אם הטוקן מחזיר false, האם הפעולה עדיין מדווחת או נרשמת כהצלחה?",
+      "limitations_he": "יש להבחין בין ETH ל־ERC-20. SafeERC20 אינו מוכיח שהכמות שהתקבלה זהה לכמות המבוקשת.",
+      "model_hint_en": "For ERC-20 transfers, check whether failure can return false while the caller continues as if payment succeeded. An enforced boolean check or correctly used SafeERC20 can address this failure mode. Verify the supported token behavior and downstream accounting. This is distinct from native ETH transfer and from fee-on-transfer accounting; the same function name does not imply identical semantics.",
+      "source": {
+        "publisher": "OpenZeppelin",
+        "title": "Sponsored Periphery Audit",
+        "url": "https://www.openzeppelin.com/news/sponsored-periphery-audit",
+        "finding_heading": "Unchecked Return Value of `transfer` Call",
+        "summary_he": "הדוח מזהה תוצאת transfer שלא נבדקת ב־sweepErc20; ממליץ על SafeERC20 ומדווח תיקון ב־PR #43.",
+        "finding_status_as_reported": "Reported conditional failure; resolved per audit",
+        "reviewed_date": "2026-12-05",
+        "raw_sha256": "34a2b8d5b1b6c281f00297448c19408303270e7b0a4e331862304f5599461e79",
+        "finding_sha256": "cf8b458e601218ef8045158cb33d8c7935b0c289bbff2807a0d166bccb4a013c"
+      },
+      "editorial_status": "Hint and candidate signals are author-written generalizations, not quotations, proven necessary/sufficient conditions, or validated retrieval rules."
+    },
+    {
+      "id": "AUDIT-004",
+      "name_he": "עיגול שמאפשר לקבל ערך עודף",
+      "relevant_context_he": "המרת סכומים או יחידות השתתפות שבה חיתוך מספרי משנה את התמורה.",
+      "candidate_signals": [
+        "integer_division_or_fixed_point",
+        "asset_share_conversion",
+        "user_controlled_amount"
+      ],
+      "check_question_he": "מי מרוויח מהעיגול, והאם אפשר להפיק ממנו ערך בפועל?",
+      "limitations_he": "הערך נשען על דוח 2020; אין לייחס אותו אוטומטית לאירוע Balancer מאוחר יותר. שגיאת עיגול אינה בהכרח ניתנת לניצול.",
+      "model_hint_en": "For asset or share conversions, inspect rounding direction and whether user-controlled amounts can obtain more value than they pay, including repeated operations. Integer division alone is not evidence of a vulnerability. Conservative rounding for each operation and bounded error may prevent value extraction. Evaluate precision, fees, and reachable amounts; a generic rule to always round up is insufficient.",
+      "source": {
+        "publisher": "OpenZeppelin",
+        "title": "Balancer Contracts Audit",
+        "url": "https://www.openzeppelin.com/news/balancer-contracts-audit",
+        "finding_heading": "Rounding errors are not always in favor of the pool",
+        "summary_he": "בדוח Balancer מ־2020 תואר עיגול לטובת המשתמש בתנאים קיצוניים; הומלץ לבחור כיוון עיגול שמגן על המאגר.",
+        "finding_status_as_reported": "Low-severity conditional finding; recommendation, not a verified fix here",
+        "reviewed_date": "2026-12-05",
+        "raw_sha256": "9a9a3bc08ee8c1ff0df3509f43fd92cbb44c7ccff29d094474310cef25bf8e74",
+        "finding_sha256": "a2f8eb5432f47205336e8b8035d7cddc5051943ff696dbdb4f1bb5c7ecf5847e"
+      },
+      "editorial_status": "Hint and candidate signals are author-written generalizations, not quotations, proven necessary/sufficient conditions, or validated retrieval rules."
+    },
+    {
+      "id": "AUDIT-005",
+      "name_he": "מחיר חציוני ללא מספר מקורות מינימלי",
+      "relevant_context_he": "אורקל שמחשב מחיר ממספר משתנה של דיווחים.",
+      "candidate_signals": [
+        "price_aggregation",
+        "median",
+        "variable_report_count"
+      ],
+      "check_question_he": "כמה דיווחים תקפים נדרשים לפני שמחיר זמין לשימוש?",
+      "limitations_he": "הדפוס עוסק בגודל מדגם של אורקל; אינו שקול למניפולציית מחיר spot. מספר מקורות לבדו אינו מוכיח עצמאות או טריות.",
+      "model_hint_en": "When a price is aggregated from submitted reports, check whether too few valid sources can determine a value used by sensitive operations. A median alone does not ensure sufficient independent input. Enforcing an appropriate minimum of valid reports may mitigate this mechanism. Returning the count helps only if consumers enforce a policy. Missing aggregation code leaves the mechanism unresolved, not proven vulnerable.",
+      "source": {
+        "publisher": "OpenZeppelin",
+        "title": "Compound Open Oracle Audit",
+        "url": "https://www.openzeppelin.com/news/compound-open-oracle-audit",
+        "finding_heading": "[M02] Lack of minimum sample size requirement for official price calculation",
+        "summary_he": "הדוח מתריע שחציון עם מעט מקורות עשוי להיות ניתן להשפעה; ממליץ על מינימום דיווחים או חשיפת מספרם לצרכן.",
+        "finding_status_as_reported": "Potential manipulation risk; recommendation, not a verified fix here",
+        "reviewed_date": "2026-12-05",
+        "raw_sha256": "770f61d7e4e69edb5d8e9d7c9b0b60858386b4739fd0b8350aaada578065560b",
+        "finding_sha256": "854efbbd8d9daf9bf5ae8bac33f6681a57b88b583c39fb5ca921d857b9f018f7"
+      },
+      "editorial_status": "Hint and candidate signals are author-written generalizations, not quotations, proven necessary/sufficient conditions, or validated retrieval rules."
+    }
+  ]
+}

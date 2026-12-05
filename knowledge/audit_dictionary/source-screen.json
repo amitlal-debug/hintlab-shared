@@ -1,0 +1,212 @@
+{
+  "version": "source-screen-v1",
+  "method": "All Ben500 source metadata screened for explicit project/contract provenance markers; 7-token containment >=0.65 on cited code fragments with >=12 shingles. This conservative screen does not prove absence of family overlap or training contamination. Labels never used.",
+  "dataset_count": 500,
+  "source_urls": {
+    "AUDIT-001": [
+      "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositor.sol#L161",
+      "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositor.sol#L216",
+      "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositorExternal.sol#L16",
+      "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositorExternal.sol#L38-L42",
+      "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositorExternal.sol#L80-L82"
+    ],
+    "AUDIT-002": [
+      "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/libraries/GnosisAuction.sol#L78",
+      "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/libraries/VaultLifecycle.sol#L436",
+      "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/vaults/RibbonThetaVault.sol",
+      "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/vaults/RibbonThetaVault.sol#L286",
+      "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/vaults/RibbonThetaVault.sol#L300",
+      "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/vaults/RibbonThetaVault.sol#L301"
+    ],
+    "AUDIT-003": [
+      "https://github.com/UMAprotocol/across-contracts-private/blob/ec9bd791ea7fd59457ad315e8a2f8fb3765059e3/contracts/periphery/mintburn/SwapHandler.sol",
+      "https://github.com/UMAprotocol/across-contracts-private/blob/ec9bd791ea7fd59457ad315e8a2f8fb3765059e3/contracts/periphery/mintburn/SwapHandler.sol#L66-L69",
+      "https://github.com/UMAprotocol/across-contracts-private/blob/ec9bd791ea7fd59457ad315e8a2f8fb3765059e3/contracts/periphery/mintburn/SwapHandler.sol#L67"
+    ],
+    "AUDIT-004": [
+      "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L367",
+      "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L374",
+      "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L375",
+      "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L380",
+      "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L381"
+    ],
+    "AUDIT-005": [
+      "https://github.com/compound-finance/open-oracle/blob/e7a928334e5e454a88eec38e4ee1be5ee3b13f08/contracts/DelFiPrice.sol#L86"
+    ]
+  },
+  "downloads": [
+    {
+      "url": "https://github.com/UMAprotocol/across-contracts-private/blob/ec9bd791ea7fd59457ad315e8a2f8fb3765059e3/contracts/periphery/mintburn/SwapHandler.sol",
+      "status": 404
+    },
+    {
+      "url": "https://github.com/UMAprotocol/across-contracts-private/blob/ec9bd791ea7fd59457ad315e8a2f8fb3765059e3/contracts/periphery/mintburn/SwapHandler.sol#L66-L69",
+      "status": 404
+    },
+    {
+      "url": "https://github.com/UMAprotocol/across-contracts-private/blob/ec9bd791ea7fd59457ad315e8a2f8fb3765059e3/contracts/periphery/mintburn/SwapHandler.sol#L67",
+      "status": 404
+    },
+    {
+      "url": "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositor.sol#L161",
+      "status": 200,
+      "sha256": "039e26e48d99c33b3868589c5ff09265f2f4eae7ebcf71a2513e7eceb1663713"
+    },
+    {
+      "url": "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositor.sol#L216",
+      "status": 200,
+      "sha256": "039e26e48d99c33b3868589c5ff09265f2f4eae7ebcf71a2513e7eceb1663713"
+    },
+    {
+      "url": "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositorExternal.sol#L16",
+      "status": 200,
+      "sha256": "7ed010b04fe126dd992e06eac0f2fb90d0cddf5e3fdfd025c0148f5503bcdeec"
+    },
+    {
+      "url": "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositorExternal.sol#L38-L42",
+      "status": 200,
+      "sha256": "7ed010b04fe126dd992e06eac0f2fb90d0cddf5e3fdfd025c0148f5503bcdeec"
+    },
+    {
+      "url": "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositorExternal.sol#L80-L82",
+      "status": 200,
+      "sha256": "7ed010b04fe126dd992e06eac0f2fb90d0cddf5e3fdfd025c0148f5503bcdeec"
+    },
+    {
+      "url": "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L367",
+      "status": 200,
+      "sha256": "f55eb758fe2d3797e4e5e851284224389fabfdae27da2f5e113058888d5f9aa0"
+    },
+    {
+      "url": "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L374",
+      "status": 200,
+      "sha256": "f55eb758fe2d3797e4e5e851284224389fabfdae27da2f5e113058888d5f9aa0"
+    },
+    {
+      "url": "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L375",
+      "status": 200,
+      "sha256": "f55eb758fe2d3797e4e5e851284224389fabfdae27da2f5e113058888d5f9aa0"
+    },
+    {
+      "url": "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L380",
+      "status": 200,
+      "sha256": "f55eb758fe2d3797e4e5e851284224389fabfdae27da2f5e113058888d5f9aa0"
+    },
+    {
+      "url": "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L381",
+      "status": 200,
+      "sha256": "f55eb758fe2d3797e4e5e851284224389fabfdae27da2f5e113058888d5f9aa0"
+    },
+    {
+      "url": "https://github.com/compound-finance/open-oracle/blob/e7a928334e5e454a88eec38e4ee1be5ee3b13f08/contracts/DelFiPrice.sol#L86",
+      "status": 200,
+      "sha256": "5b23e9689dbff1bbaac79c95ce7246a38a3696ba8e6936a205db7a3c1555c61b"
+    },
+    {
+      "url": "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/libraries/GnosisAuction.sol#L78",
+      "status": 200,
+      "sha256": "6760ae20b6b222ad94d3a4d1347cbf4d84de1e4ce61ee1944dbb1fa0c27bbacc"
+    },
+    {
+      "url": "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/libraries/VaultLifecycle.sol#L436",
+      "status": 200,
+      "sha256": "280c19a24b8304bec5b61a3e42fa1e8437c56c403f2319a9ede908936bc3a906"
+    },
+    {
+      "url": "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/vaults/RibbonThetaVault.sol",
+      "status": 200,
+      "sha256": "6714bd6d1b33001e2c32dd0832a014f12268b869a7606c17b9093d7ac0840c0f"
+    },
+    {
+      "url": "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/vaults/RibbonThetaVault.sol#L286",
+      "status": 200,
+      "sha256": "6714bd6d1b33001e2c32dd0832a014f12268b869a7606c17b9093d7ac0840c0f"
+    },
+    {
+      "url": "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/vaults/RibbonThetaVault.sol#L300",
+      "status": 200,
+      "sha256": "6714bd6d1b33001e2c32dd0832a014f12268b869a7606c17b9093d7ac0840c0f"
+    },
+    {
+      "url": "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/vaults/RibbonThetaVault.sol#L301",
+      "status": 200,
+      "sha256": "6714bd6d1b33001e2c32dd0832a014f12268b869a7606c17b9093d7ac0840c0f"
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "AUDIT-001",
+      "reference_links": [
+        "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositor.sol#L161",
+        "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositor.sol#L216",
+        "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositorExternal.sol#L16",
+        "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositorExternal.sol#L38-L42",
+        "https://github.com/across-protocol/contracts/blob/108be77c29a3861c64bdf66209ac6735a6a87090/contracts/erc7683/ERC7683OrderDepositorExternal.sol#L80-L82"
+      ],
+      "downloaded": 5,
+      "candidate_overlaps": [],
+      "eligible_for_development_pilot": true
+    },
+    {
+      "entry_id": "AUDIT-002",
+      "reference_links": [
+        "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/libraries/GnosisAuction.sol#L78",
+        "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/libraries/VaultLifecycle.sol#L436",
+        "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/vaults/RibbonThetaVault.sol",
+        "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/vaults/RibbonThetaVault.sol#L286",
+        "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/vaults/RibbonThetaVault.sol#L300",
+        "https://github.com/ribbon-finance/ribbon-v2/blob/3fa3bec15ad1e2b18ad87f979b87a68368497f13/contracts/vaults/RibbonThetaVault.sol#L301"
+      ],
+      "downloaded": 6,
+      "candidate_overlaps": [],
+      "eligible_for_development_pilot": true
+    },
+    {
+      "entry_id": "AUDIT-003",
+      "reference_links": [
+        "https://github.com/UMAprotocol/across-contracts-private/blob/ec9bd791ea7fd59457ad315e8a2f8fb3765059e3/contracts/periphery/mintburn/SwapHandler.sol",
+        "https://github.com/UMAprotocol/across-contracts-private/blob/ec9bd791ea7fd59457ad315e8a2f8fb3765059e3/contracts/periphery/mintburn/SwapHandler.sol#L66-L69",
+        "https://github.com/UMAprotocol/across-contracts-private/blob/ec9bd791ea7fd59457ad315e8a2f8fb3765059e3/contracts/periphery/mintburn/SwapHandler.sol#L67"
+      ],
+      "downloaded": 0,
+      "candidate_overlaps": [],
+      "eligible_for_development_pilot": false,
+      "exclusion_reason": "Linked implementation code unavailable publicly; source-level duplicate screen incomplete."
+    },
+    {
+      "entry_id": "AUDIT-004",
+      "reference_links": [
+        "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L367",
+        "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L374",
+        "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L375",
+        "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L380",
+        "https://github.com/balancer-labs/balancer-core/blob/f4ed5d65362a8d6cec21662fb6eae233b0babc1f/contracts/BPool.sol#L381"
+      ],
+      "downloaded": 5,
+      "candidate_overlaps": [],
+      "eligible_for_development_pilot": true
+    },
+    {
+      "entry_id": "AUDIT-005",
+      "reference_links": [
+        "https://github.com/compound-finance/open-oracle/blob/e7a928334e5e454a88eec38e4ee1be5ee3b13f08/contracts/DelFiPrice.sol#L86"
+      ],
+      "downloaded": 1,
+      "candidate_overlaps": [
+        {
+          "reason": "project_or_contract_provenance_marker",
+          "name": "OpenOracle"
+        }
+      ],
+      "eligible_for_development_pilot": false,
+      "exclusion_reason": "Conservative provenance or token-overlap flag."
+    }
+  ],
+  "allowed_entry_ids": [
+    "AUDIT-001",
+    "AUDIT-002",
+    "AUDIT-004"
+  ],
+  "status": "screened_development_only_not_a_blind_test",
+  "ben500_csv_sha256": "9d74b657d68d23ec486495ca50b5c7ed4bd504785b1ae6920b193529c67fa73e"
+}

@@ -333,7 +333,11 @@ def _init_hf_causal_lm(spec: Dict[str, str]) -> Dict[str, Any]:
         "dtype": dtype,
         "low_cpu_mem_usage": True,
     }
-    if device != "cpu":
+    if device == "mps":
+        # Explicit placement avoids unintended disk offload on shared-memory Macs.
+        # This matches the allocation used by the local audit-dictionary pilot.
+        load_kwargs["device_map"] = {"": "mps"}
+    elif device != "cpu":
         load_kwargs["device_map"] = "auto"
 
     model = _from_pretrained_cached(AutoModelForCausalLM.from_pretrained, spec["model_id"], **load_kwargs)

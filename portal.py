@@ -300,9 +300,10 @@ def make_handler(path):
                 if parsed.path in guides:
                     return self.send_bytes(guides[parsed.path].read_bytes(),'text/plain; charset=utf-8')
                 files={"/":"index.html","/app.css":"app.css","/app.js":"app.js","/research.js":"research.js"}
+                files.update({'/audit-dictionary.html':'audit-dictionary.html','/audit-dictionary-summary.json':'audit-dictionary-summary.json'})
                 if parsed.path in files:
                     asset=ASSETS/files[parsed.path]
-                    content_type={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8"}[asset.suffix]
+                    content_type={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".json":"application/json; charset=utf-8"}[asset.suffix]
                     return self.send_bytes(asset.read_bytes(),content_type)
                 return self.send_json({"error":"Not found"},404)
             except LookupError as exc:

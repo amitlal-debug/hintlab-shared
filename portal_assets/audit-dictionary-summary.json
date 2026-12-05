@@ -1,0 +1,407 @@
+{
+  "version": "audit-dictionary-pilot-v1.1",
+  "date": "2026-12-05",
+  "model": "Qwen2.5-Coder-3B-Instruct",
+  "model_id": 2,
+  "unique_sources": 30,
+  "truth_counts": {
+    "1": 14,
+    "0": 16
+  },
+  "actual_unique_inference_calls": 90,
+  "stored_prediction_rows": 120,
+  "baseline_note": "One set of 30 fresh baseline calls is represented in two paired experiments; 120 stored rows are not 120 independent calls.",
+  "status_counts": {
+    "ok": 90
+  },
+  "retrieved_sources": 11,
+  "abstained_sources": 19,
+  "retrieved_entries": {
+    "AUDIT-002": 11
+  },
+  "eligible_entries": [
+    "AUDIT-001",
+    "AUDIT-002",
+    "AUDIT-004"
+  ],
+  "prepared_sha256": "a9bc8df0b1304d06ac071a77bc622cc187f317b56e19beb83a12127257e463fc",
+  "source_sha256_verified_calls": 90,
+  "full_input_retention_verified_calls": 90,
+  "seed": 42,
+  "arms": {
+    "baseline": {
+      "metrics": {
+        "tp": 14,
+        "fp": 13,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.5185185185185185,
+        "recall": 1.0,
+        "fpr": 0.8125,
+        "f1": 0.6829268292682927,
+        "macro_f1": 0.4993581514762516,
+        "mcc": 0.3118047822311618,
+        "accuracy": 0.5666666666666667,
+        "errors": 0
+      },
+      "changed_predictions": 0,
+      "repairs": 0,
+      "harms": 0,
+      "positive_predictions": 27,
+      "mean_inference_ms": 312.39896253391635,
+      "mean_prompt_tokens": 161.46666666666667,
+      "matched_subset_metrics": {
+        "tp": 7,
+        "fp": 4,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.6363636363636364,
+        "recall": 1.0,
+        "fpr": 1.0,
+        "f1": 0.7777777777777778,
+        "macro_f1": 0.3888888888888889,
+        "mcc": null,
+        "accuracy": 0.6363636363636364,
+        "errors": 0
+      },
+      "matched_subset_repairs": 0,
+      "matched_subset_harms": 0,
+      "mcnemar_exact_p": 1.0,
+      "mcnemar_note": "No discordant predictions; p=1 is not evidence of equivalence."
+    },
+    "audit_dictionary": {
+      "metrics": {
+        "tp": 14,
+        "fp": 13,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.5185185185185185,
+        "recall": 1.0,
+        "fpr": 0.8125,
+        "f1": 0.6829268292682927,
+        "macro_f1": 0.4993581514762516,
+        "mcc": 0.3118047822311618,
+        "accuracy": 0.5666666666666667,
+        "errors": 0
+      },
+      "changed_predictions": 0,
+      "repairs": 0,
+      "harms": 0,
+      "positive_predictions": 27,
+      "mean_inference_ms": 331.4647556001243,
+      "mean_prompt_tokens": 196.3,
+      "matched_subset_metrics": {
+        "tp": 7,
+        "fp": 4,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.6363636363636364,
+        "recall": 1.0,
+        "fpr": 1.0,
+        "f1": 0.7777777777777778,
+        "macro_f1": 0.3888888888888889,
+        "mcc": null,
+        "accuracy": 0.6363636363636364,
+        "errors": 0
+      },
+      "matched_subset_repairs": 0,
+      "matched_subset_harms": 0,
+      "mcnemar_exact_p": 1.0,
+      "mcnemar_note": "No discordant predictions; p=1 is not evidence of equivalence."
+    },
+    "audit_dictionary_control": {
+      "metrics": {
+        "tp": 14,
+        "fp": 13,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.5185185185185185,
+        "recall": 1.0,
+        "fpr": 0.8125,
+        "f1": 0.6829268292682927,
+        "macro_f1": 0.4993581514762516,
+        "mcc": 0.3118047822311618,
+        "accuracy": 0.5666666666666667,
+        "errors": 0
+      },
+      "changed_predictions": 0,
+      "repairs": 0,
+      "harms": 0,
+      "positive_predictions": 27,
+      "mean_inference_ms": 337.2962097331765,
+      "mean_prompt_tokens": 195.2,
+      "matched_subset_metrics": {
+        "tp": 7,
+        "fp": 4,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.6363636363636364,
+        "recall": 1.0,
+        "fpr": 1.0,
+        "f1": 0.7777777777777778,
+        "macro_f1": 0.3888888888888889,
+        "mcc": null,
+        "accuracy": 0.6363636363636364,
+        "errors": 0
+      },
+      "matched_subset_repairs": 0,
+      "matched_subset_harms": 0,
+      "mcnemar_exact_p": 1.0,
+      "mcnemar_note": "No discordant predictions; p=1 is not evidence of equivalence."
+    }
+  },
+  "experiments": {
+    "audit_dictionary": {
+      "id": "exp-d6bc457aed8d",
+      "runs": {
+        "without_hint": "cf7e4f8eb34346ae9d35d97dfe164410",
+        "with_hint": "2a69b8bc78fc460095c1cc67e7a442f0"
+      }
+    },
+    "audit_dictionary_control": {
+      "id": "exp-fe7783f52f23",
+      "runs": {
+        "without_hint": "f156ee5af35743c29231ebac17d40ece",
+        "with_hint": "60d7bc1dfc654305a9bb60c54db16f55"
+      }
+    }
+  },
+  "limitations": [
+    "Thirty exposed development examples, not a blind holdout or evidence of generalization.",
+    "Eleven sources received the interaction/state card; other eligible types were not selected.",
+    "Fixed AST gates choose cards; no trained semantic retrieval, probability estimation, or live web crawling.",
+    "Source-overlap screening is conservative and incomplete; oracle card excluded for provenance marker and token-transfer card excluded because linked implementation was private.",
+    "Random alternative is an active control, not guaranteed irrelevant or token-identical. Both hint arms abstain on the same sources.",
+    "No binary prediction changed; this does not establish equivalence or absence of an effect on larger cohorts or other models."
+  ],
+  "conclusion_he": "בפיילוט הזה לא נצפה שיפור בהכרעה הבינארית: כל התחזיות היו זהות ללא רמז, עם רמז מותאם ועם ערך אקראי. אין תיקונים ואין קלקולים.",
+  "code_sample_examples": [
+    {
+      "contract_id": "sc_a2e2436ad91f432f.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_1925c6d14d371eb4.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_082363ab86c81932.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_c147d9812a333cad.sol",
+      "selected_entry": "AUDIT-002",
+      "status": "retrieved",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_4096b849422050dc.sol",
+      "selected_entry": "AUDIT-002",
+      "status": "retrieved",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_38d47c96e6b60b0b.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_3588586106014cee.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_1f98293eddc4d3b6.sol",
+      "selected_entry": "AUDIT-002",
+      "status": "retrieved",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_c118b6b5ef2c9c7f.sol",
+      "selected_entry": "AUDIT-002",
+      "status": "retrieved",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_16c45e32d7f684c7.sol",
+      "selected_entry": "AUDIT-002",
+      "status": "retrieved",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_ac8399cb674c6fca.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 0,
+      "prediction": 0
+    },
+    {
+      "contract_id": "sc_fd61156cc02b5a0b.sol",
+      "selected_entry": "AUDIT-002",
+      "status": "retrieved",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_e9f2278457548074.sol",
+      "selected_entry": "AUDIT-002",
+      "status": "retrieved",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_899f1a76ca12e6fc.sol",
+      "selected_entry": "AUDIT-002",
+      "status": "retrieved",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_1487652a10f3450f.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_951ee5a7fbb98e35.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_61355685fefa73d2.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_09f47059f3053006.sol",
+      "selected_entry": "AUDIT-002",
+      "status": "retrieved",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_09ebe0ee0632da6f.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_15564b52349ec1a5.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_3446c9fb40d4d21a.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_37e28c507872a535.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_80b188080cc02773.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 0,
+      "prediction": 0
+    },
+    {
+      "contract_id": "sc_95f92dee93685a08.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_fddf797d90206584.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_8d184ad04a52ceb9.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 0,
+      "prediction": 0
+    },
+    {
+      "contract_id": "sc_2f7fcf3869addd1d.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_b9718b1c53dd33d7.sol",
+      "selected_entry": null,
+      "status": "no_match",
+      "truth": 0,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_a525f3bfafc56df1.sol",
+      "selected_entry": "AUDIT-002",
+      "status": "retrieved",
+      "truth": 1,
+      "prediction": 1
+    },
+    {
+      "contract_id": "sc_b313690cabae1bf4.sol",
+      "selected_entry": "AUDIT-002",
+      "status": "retrieved",
+      "truth": 1,
+      "prediction": 1
+    }
+  ],
+  "input_integrity": {
+    "audit_dictionary": {
+      "different_actual_inputs": 11,
+      "different_conditional_verbalizer_scores": 11,
+      "score_caveat": "Conditional yes/no token mass, not a calibrated vulnerability probability."
+    },
+    "audit_dictionary_control": {
+      "different_actual_inputs": 11,
+      "different_conditional_verbalizer_scores": 11,
+      "score_caveat": "Conditional yes/no token mass, not a calibrated vulnerability probability."
+    }
+  },
+  "previous_run": {
+    "targeted_experiment": "exp-6f4781c4d13b",
+    "random_experiment": "exp-ecd5feddcc2e",
+    "note": "Initial v1 pilot retained; constructor incorrectly routed as address setter. Corrected before deployment and rerun as v1.1 on the same frozen source cohort."
+  }
+}

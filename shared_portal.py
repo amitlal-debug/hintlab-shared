@@ -148,12 +148,13 @@ class Application:
         if method != 'GET':
             return self.json({'error':'Method not allowed'},405)
         assets = {'/':'index.html','/app.css':'app.css','/app.js':'app.js','/research.js':'research.js','/shared.js':'shared.js'}
+        assets.update({'/audit-dictionary.html':'audit-dictionary.html','/audit-dictionary-summary.json':'audit-dictionary-summary.json'})
         if path in assets:
             file = BASE/'portal_assets'/assets[path]
             body = file.read_bytes()
             if path == '/':
                 body = body.replace(b'</head>', b'<script src="/shared.js" defer></script></head>')
-            types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'}
+            types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8'}
             return 200, types[file.suffix], body, []
         guides = {f'/docs/{name}':BASE/'docs'/name for name in ('INSTALLATION.md','ANTIGRAVITY_START_HERE.md','SHARED_PORTAL.md','TEAM_SETUP.md')}
         if path in guides:
