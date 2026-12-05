@@ -13,7 +13,7 @@ ENGINE='audit_dictionary'
 HINT_ID=9
 
 def catalog():
-    return json.loads(CATALOG.read_text())['entries']
+    return json.loads(CATALOG.read_text(encoding='utf-8'))['entries']
 
 def extract(source):
     run=subprocess.run(['node',str(ROOT/'scripts/audit_dictionary_facts.cjs')],input=json.dumps([{'id':'source_only','source':source}]),text=True,capture_output=True,check=True,timeout=30)

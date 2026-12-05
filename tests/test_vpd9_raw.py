@@ -47,10 +47,12 @@ class RawRunTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             subprocess.run(['git', 'init', '-q', str(root)], check=True)
+            subprocess.run(['git', '-C', str(root), 'config', 'core.autocrlf', 'false'], check=True)
             (root/'nested').mkdir()
             (root/'nested/b').write_bytes(b'contents\n')
             (root/'a').write_bytes(b'executable\n');(root/'a').chmod(0o755)
             subprocess.run(['git', '-C', str(root), 'add', 'a', 'nested/b'], check=True)
+            subprocess.run(['git', '-C', str(root), 'update-index', '--chmod=+x', 'a'], check=True)
             expected = subprocess.check_output(['git', '-C', str(root), 'write-tree'], text=True).strip()
             tree = GitTree();tree.add('nested/b', b'contents\n');tree.add('a', b'executable\n', executable=True)
             self.assertEqual(tree.digest(), expected)
