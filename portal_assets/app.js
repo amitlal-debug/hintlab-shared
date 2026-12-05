@@ -81,7 +81,7 @@ function buildVpdCommand(){
   const count=Number(setup.count);
   if(!Number.isInteger(count)||count<1||count>250||!/^[a-f0-9]{40}$/.test(model.revision)||!/^[a-f0-9]{64}$/.test(cfg.dictionary_sha256))return '';
   const quote=value=>"'"+String(value).replace(/'/g,"'\"'\"'")+"'";
-  return `cd ${quote(projectRoot)}\n.venv-models/bin/python scripts/run_vpd9_exploratory.py --dictionary knowledge/vpd9/exploratory-v1/dictionary.json --dictionary-sha256 ${cfg.dictionary_sha256} --model ${model.id} --revision ${model.revision} --num-contracts ${count} --seed 20261205 --presentation ${setup.vpdPresentation==='priority-v2'?'priority-v2':'v1'} --execute --portal-port 8791`;
+  return `cd ${quote(projectRoot)}\n.venv-models/bin/python scripts/run_vpd9_exploratory.py --dictionary knowledge/vpd9/exploratory-v1/dictionary.json --dictionary-sha256 ${cfg.dictionary_sha256} --model ${model.id} --revision ${model.revision} --num-contracts ${count} --seed 20261205 --presentation ${['priority-v2','partial-scope-v3'].includes(setup.vpdPresentation)?setup.vpdPresentation:'v1'} --execute --portal-port 8791`;
 }
 function vpdSetup(){
   if(!vpdExploratory)return '<section class="rp-panel"><h2>10 · VPD9</h2><p>טוען תצורת פיילוט חקרני…</p></section>';
@@ -94,7 +94,7 @@ function vpdSetup(){
   <p>ההרצה תשווה חמישה תנאים על אותם חוזים: ללא רמז, טקסט כללי באורך דומה, שמות קטגוריות, התדירויות שנצפו ותדירויות מעורבבות. <span id="vpd-planned-calls">${Number(setup.count)*5}</span> קריאות מקומיות מתוכננות.</p>
   <fieldset class="hl-hint-choices"><legend>סוגי hint</legend>${hintChoices.filter(h=>h[0]!=='5').map(([id,name,help])=>`<label class="hl-hint-choice"><input type="checkbox" data-setup-hint="${id}" ${id==='10'?'checked':''}><span><strong>${id} · ${name}</strong><small>${help}</small></span></label>`).join('')}</fieldset>
   <div class="rp-filters"><label class="rp-filter"><span>מודל מקומי</span><select data-setup="model">${cfg.models.map(m=>`<option value="${m.id}" ${String(m.id)===setup.model?'selected':''} ${m.available?'':'disabled'}>${escape(m.name)}${m.available?'':' · לא זמין מקומית'}</option>`).join('')}</select></label>
-  <label class="rp-filter"><span>מספר חוזים מתוך Dev250</span><input type="number" min="1" max="250" step="1" value="${setup.count}" data-setup="count"></label><label class="rp-filter"><span>גרסת הצגת VPD9</span><select data-setup="vpdPresentation"><option value="v1" ${setup.vpdPresentation!=='priority-v2'?'selected':''}>v1 · מקורית</option><option value="priority-v2" ${setup.vpdPresentation==='priority-v2'?'selected':''}>v2 · מועמדת לבדיקה חקרנית</option></select></label></div>
+  <label class="rp-filter"><span>מספר חוזים מתוך Dev250</span><input type="number" min="1" max="250" step="1" value="${setup.count}" data-setup="count"></label><label class="rp-filter"><span>גרסת הצגת VPD9</span><select data-setup="vpdPresentation"><option value="v1" ${!['priority-v2','partial-scope-v3'].includes(setup.vpdPresentation)?'selected':''}>v1 · מקורית</option><option value="priority-v2" ${setup.vpdPresentation==='priority-v2'?'selected':''}>v2 · עדיפות לפי תדירות</option><option value="partial-scope-v3" ${setup.vpdPresentation==='partial-scope-v3'?'selected':''}>v3 · רשימה חלקית · ניסויי</option></select></label></div>
   <p><a href="/vpd9.html" target="_blank" rel="noopener">המילון, הסינון ומגבלות הפיילוט</a></p>
   <div id="setup-command-region">${commandPreview()}</div></section>`;
 }

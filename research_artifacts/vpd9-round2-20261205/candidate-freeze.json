@@ -1,0 +1,25 @@
+{
+  "candidate": "partial-scope-v3",
+  "version": "vpd9-exploratory-1.2.0",
+  "frozen_at": "2026-12-05T21:54:29.950200+00:00",
+  "reason": "One candidate from completed development200: clarify partial category scope without adding named categories or changing numerical data.",
+  "evaluation_outputs_seen": false,
+  "changes": "Only framing/presentation. Existing v1 and priority-v2 renderer unchanged; same NEUTRAL passage token-matched to new rates length.",
+  "selection_bias": "Mistral selected after earlier favorable development results; Ben500 exposed, no blind/project-separated claim.",
+  "phase_overlap_dev250": {
+    "development": 74,
+    "evaluation": 61
+  },
+  "old20_extra_in_development": "sc_f65a5f65abeb23f5.sol",
+  "files": {
+    "vpd9/partial_scope.py": "89c4555be9c0dbc9a45a4e434b47f430c664fa038e557eb9b643932543422d51",
+    "vpd9/presentation.py": "d11d61e9b21817a9b58c7ffa883418953c5bbf23c9e2778ed37cba7d7297834f",
+    "vpd9/experiment.py": "9493cb0db522710fd9cb61412a5c1f3a74e50be8fbef133e4ed4a960c2a5de55",
+    "vpd9/analysis.py": "01f58416f974ce38fbea976c71a97fab4adf8de70a6471b7094d4a91b2389e4e",
+    "scripts/run_vpd9_cohort.py": "24f10dccb242354fde077783feb3f7c114a10a5ef430511a2857f166729ff66b"
+  },
+  "development_analysis_sha256": "88fe2bcf514319b2a3d0459bfeb6a51e29ef7d99904e01e67a34f3ae916a6cf5",
+  "protocol_sha256": "5434a9a224a52ff9f308c015e478075059e746f868bed43d44916265d9da52bc",
+  "manifest_sha256": "c5f659bf806e9192401fec252308ef8c24ed3462b2f278901696e055b1aaab3f",
+  "decision_rule": "Unchanged protocol.md: compare both versions on identical ten-arm-valid intersection; require candidate rates Positive F1 and Macro-F1 > v2, MCC not lower, FPR not higher. Rates-specific success additionally requires all controls defeated on Positive F1, Macro-F1 and MCC plus direct rates-only-correct advantage over permuted. Report mixed effects/failure otherwise; no v4."
+}

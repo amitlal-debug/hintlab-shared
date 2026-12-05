@@ -1,0 +1,15 @@
+{
+  "v2": {
+    "actual_calls": 805,
+    "invalid_outputs": 0,
+    "independent_confusion_metrics_verified": true,
+    "journal_sha256": "cc0115ed2183bbf0256eb0102c08682b85e16ae27749aaa0eedc0befb5a54046"
+  },
+  "candidate": {
+    "actual_calls": 805,
+    "invalid_outputs": 0,
+    "independent_confusion_metrics_verified": true,
+    "journal_sha256": "89f735d0934c3e4f87ee3874eabf1ea0d2f038eaadde5ef06309c5ce9064ee8e"
+  },
+  "unique_ids_across_both_runs": 1610
+}

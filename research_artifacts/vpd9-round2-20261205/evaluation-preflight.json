@@ -1,0 +1,10 @@
+{
+  "sources": 161,
+  "prompts_per_version": 805,
+  "baseline_prompts_identical": true,
+  "candidate_frozen_before_evaluation": true,
+  "max_prompt_tokens": {
+    "priority-v2": 975,
+    "partial-scope-v3": 1004
+  }
+}
