@@ -1,0 +1,293 @@
+{
+  "name": "VPD9",
+  "portal_id": 10,
+  "version": "0.4.0",
+  "scientific_status": "blocked_scientific_gates",
+  "aggregate_pilot_status": "pilot_only_overlap_unverified",
+  "actual_model_calls": 0,
+  "deployed": false,
+  "counts": {
+    "reference_contracts": 48346,
+    "wild_sources": 47398,
+    "wild_metadata_rows": 972975,
+    "wild_sources_with_metadata": 47398,
+    "wild_result_addresses": 47451,
+    "wild_results_without_source": 120,
+    "wild_sources_without_results": 67,
+    "audit_file_annotations": 1646,
+    "audit_unique_issues": null,
+    "audit_annotation_categories": {
+      "SWC-100": 75,
+      "SWC-101": 204,
+      "SWC-102": 115,
+      "SWC-103": 105,
+      "SWC-104": 116,
+      "SWC-105": 42,
+      "SWC-106": 3,
+      "SWC-107": 138,
+      "SWC-108": 36,
+      "SWC-109": 1,
+      "SWC-110": 7,
+      "SWC-111": 11,
+      "SWC-112": 12,
+      "SWC-113": 30,
+      "SWC-114": 86,
+      "SWC-115": 8,
+      "SWC-116": 65,
+      "SWC-117": 4,
+      "SWC-118": 3,
+      "SWC-119": 34,
+      "SWC-120": 23,
+      "SWC-121": 3,
+      "SWC-122": 5,
+      "SWC-123": 14,
+      "SWC-124": 9,
+      "SWC-125": 4,
+      "SWC-126": 9,
+      "SWC-128": 103,
+      "SWC-129": 22,
+      "SWC-131": 51,
+      "SWC-132": 2,
+      "SWC-133": 3,
+      "SWC-134": 12,
+      "SWC-135": 291
+    },
+    "tool_export_rows": 329896,
+    "eligible_strict_rows": 0,
+    "dappscan_linked_source_files": 948,
+    "dappscan_sources_verified_against_available_git_tree": 817
+  },
+  "overlap": {
+    "raw_matching_reference_rows": 947,
+    "lexical_matching_reference_rows": 1016,
+    "lexical_unknown_reference_rows": 12
+  },
+  "gates": {
+    "source_lineage": true,
+    "mainnet_source_linkage": false,
+    "issue_identity": false,
+    "tool_success_coverage": false,
+    "evaluation_project_family_exclusion": false,
+    "holdout_reserved": false
+  },
+  "blockers": [
+    "DAppSCAN annotations lack unique report issue IDs and source-to-mainnet linkage.",
+    "Raw tool logs have been ingested; exact builds and per-run enabled-category coverage remain unverified.",
+    "Complete AST screen found 72 matching Wild files in 47 candidate families; evaluation and Wild project identities remain unresolved.",
+    "A new unexposed project/family-separated holdout has not been reserved."
+  ],
+  "claims": [
+    "Historical annotations and tool flags are not validated vulnerability prevalence.",
+    "No validated reference dictionary or scientific results produced."
+  ],
+  "technical_conditions": [
+    "baseline",
+    "neutral",
+    "categories",
+    "rates",
+    "permuted"
+  ],
+  "continuation": {
+    "raw_run_rows_all_datasets": 378774,
+    "raw_run_rows_icse20": 378116,
+    "curated_rows_schema_audit_only": 658,
+    "raw_archive_git_tree_verified": true,
+    "ben500_upstream_source_matches": 500,
+    "ben500_authoritative_project_ids_recovered": 0,
+    "project_tests_passed": 95,
+    "preflight_prompts_v04": 2500,
+    "actual_model_calls": 0,
+    "ast_status": "completed_observed_overlap_screen",
+    "last_reported_ast_sources": 64568,
+    "ast_total_sources": 64568,
+    "ast_reference_sources": 47398,
+    "ast_evaluation_sources": 17170,
+    "ast_matching_wild_sources": 72,
+    "ast_matching_families": 47,
+    "ast_reference_token_fallback_sources": 589
+  },
+  "exploratory": {
+    "status": "exploratory_historical_alert_rates",
+    "ready": true,
+    "version": "vpd9-exploratory-1.0.0",
+    "dictionary_path": "knowledge/vpd9/exploratory-v1/dictionary.json",
+    "dictionary_sha256": "33200510272478a1904fdc0ed571cb75ca55ac8ee27cd6f4727cc2c2d3a15420",
+    "primary_tool": "mythril",
+    "reference_sources": 46342,
+    "primary_successful_sources": 40968,
+    "counts": {
+      "wild_sources_initial": 47398,
+      "observed_overlap_seeds": 72,
+      "overlap_union_family_sources": 72,
+      "invalid_parse_sources": 589,
+      "after_overlap_and_parse_filter": 46737,
+      "deduplicated_sources_removed": 395,
+      "retained_reference_sources": 46342,
+      "successful_runs_by_tool": {
+        "mythril": 40968,
+        "osiris": 6775,
+        "oyente": 39756,
+        "slither": 40145
+      },
+      "run_statuses_after_dedup": {
+        "honeybadger:unknown": 9470,
+        "honeybadger:failed_or_incomplete": 10875,
+        "maian:failed_or_incomplete": 8981,
+        "maian:unknown": 4177,
+        "manticore:unknown": 9279,
+        "manticore:failed_or_incomplete": 1263,
+        "mythril:success": 40968,
+        "mythril:failed_or_incomplete": 5133,
+        "mythril:unknown": 241,
+        "osiris:failed_or_incomplete": 39329,
+        "osiris:success": 6775,
+        "osiris:unknown": 238,
+        "oyente:success": 39756,
+        "oyente:failed_or_incomplete": 6529,
+        "oyente:unknown": 57,
+        "securify:unknown": 45899,
+        "securify:failed_or_incomplete": 435,
+        "securify:invalid_json": 8,
+        "slither:success": 40145,
+        "slither:unknown": 6152,
+        "slither:failed_or_incomplete": 45,
+        "smartcheck:unknown": 46314,
+        "smartcheck:failed_or_incomplete": 28,
+        "solhint:unknown": 46342
+      }
+    },
+    "models": [
+      {
+        "id": 2,
+        "name": "Qwen2.5-Coder-3B",
+        "revision": "488639f1ff808d1d3d0ba301aef8c11461451ec5",
+        "available": true,
+        "tokenizer_preflight": "passed",
+        "sources_checked": 250,
+        "prompts_checked": 1250,
+        "max_prompt_tokens": 551,
+        "weights_loaded": false,
+        "actual_model_calls": 0
+      },
+      {
+        "id": 5,
+        "name": "Llama 3.1-8B",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "available": true,
+        "tokenizer_preflight": "passed",
+        "sources_checked": 250,
+        "prompts_checked": 1250,
+        "max_prompt_tokens": 514,
+        "weights_loaded": false,
+        "actual_model_calls": 0
+      },
+      {
+        "id": 6,
+        "name": "Mistral-7B",
+        "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+        "available": true,
+        "tokenizer_preflight": "passed",
+        "sources_checked": 250,
+        "prompts_checked": 1250,
+        "max_prompt_tokens": 652,
+        "weights_loaded": false,
+        "actual_model_calls": 0
+      },
+      {
+        "id": 7,
+        "name": "Qwen2.5-7B",
+        "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "available": true,
+        "tokenizer_preflight": "passed",
+        "sources_checked": 250,
+        "prompts_checked": 1250,
+        "max_prompt_tokens": 551,
+        "weights_loaded": false,
+        "actual_model_calls": 0
+      },
+      {
+        "id": 8,
+        "name": "Phi-3.5-mini (3.8B)",
+        "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+        "available": true,
+        "tokenizer_preflight": "passed",
+        "sources_checked": 250,
+        "prompts_checked": 1250,
+        "max_prompt_tokens": 662,
+        "weights_loaded": false,
+        "actual_model_calls": 0
+      },
+      {
+        "id": 9,
+        "name": "Gemma 2-9B",
+        "available": false,
+        "reason": "No cached snapshot; no automatic download"
+      }
+    ],
+    "metrics": {
+      "access_control": {
+        "count": 1063,
+        "denominator": 40968,
+        "rate": 0.025947080648310878,
+        "metric_kind": "observed_historical_alert_frequency",
+        "unit": "deduplicated_source_with_tool_success_evidence_category_coverage_unknown",
+        "category_coverage_verified": false
+      },
+      "arithmetic": {
+        "count": 18260,
+        "denominator": 40968,
+        "rate": 0.4457137277875415,
+        "metric_kind": "observed_historical_alert_frequency",
+        "unit": "deduplicated_source_with_tool_success_evidence_category_coverage_unknown",
+        "category_coverage_verified": false
+      },
+      "front_running": {
+        "count": 1991,
+        "denominator": 40968,
+        "rate": 0.04859890646358133,
+        "metric_kind": "observed_historical_alert_frequency",
+        "unit": "deduplicated_source_with_tool_success_evidence_category_coverage_unknown",
+        "category_coverage_verified": false
+      },
+      "reentrancy": {
+        "count": 8310,
+        "denominator": 40968,
+        "rate": 0.20284124194493264,
+        "metric_kind": "observed_historical_alert_frequency",
+        "unit": "deduplicated_source_with_tool_success_evidence_category_coverage_unknown",
+        "category_coverage_verified": false
+      },
+      "unchecked_low_calls": {
+        "count": 441,
+        "denominator": 40968,
+        "rate": 0.010764499121265378,
+        "metric_kind": "observed_historical_alert_frequency",
+        "unit": "deduplicated_source_with_tool_success_evidence_category_coverage_unknown",
+        "category_coverage_verified": false
+      }
+    },
+    "evaluation_status": "exposed_Dev250_not_blind_holdout",
+    "project_separation_verified": false,
+    "category_coverage_verified": false,
+    "actual_model_calls": 0
+  },
+  "latest_exploratory_results": {
+    "scope": "exposed development; exploratory only",
+    "model_selection_bias": true,
+    "cross_model_success": false,
+    "mistral_priority_v2": {
+      "n": 100,
+      "positive_f1_before": 0.6507936507936508,
+      "positive_f1_after": 0.6776859504132231,
+      "repairs": 6,
+      "harms": 1,
+      "experiment_id": "exp-b436deec892d"
+    },
+    "qwen_priority_v2": {
+      "n": 100,
+      "positive_f1_before": 0.5321100917431193,
+      "positive_f1_after": 0.5048543689320388
+    },
+    "report": "docs/VPD9_IMPROVEMENT_REVIEW_2026-12-05.md"
+  }
+}

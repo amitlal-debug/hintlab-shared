@@ -1,0 +1,128 @@
+{
+  "schema": "vpd9-row-level-v1",
+  "version": "0.3.0",
+  "status": "blocked_scientific_gates",
+  "aggregate_pilot": false,
+  "sources": {
+    "DAppSCAN": {
+      "repo": "InPlusLab/DAppSCAN",
+      "commit": "66a56619c44770e05c2db600fa6468115ff0dcd5",
+      "license": null,
+      "default_branch": "main",
+      "size_kb": 1144640,
+      "root_tree_truncated": true
+    },
+    "smartbugs-wild": {
+      "repo": "smartbugs/smartbugs-wild",
+      "commit": "91ec17573d3e0f42cc7d4a6d2883b941901c26e5",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "default_branch": "master",
+      "size_kb": 248543,
+      "root_tree_truncated": false
+    },
+    "smartbugs-results": {
+      "repo": "smartbugs/smartbugs-results",
+      "commit": "f7b1728df62740f7e043f8f86645ad3a60465793",
+      "license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0",
+        "node_id": "MDc6TGljZW5zZTI="
+      },
+      "default_branch": "master",
+      "size_kb": 556447,
+      "root_tree_truncated": true
+    }
+  },
+  "gates": {
+    "source_lineage": true,
+    "mainnet_source_linkage": false,
+    "issue_identity": false,
+    "tool_success_coverage": false,
+    "evaluation_project_family_exclusion": false,
+    "holdout_reserved": false
+  },
+  "counts": {
+    "reference_contracts": 48346,
+    "wild_sources": 47398,
+    "wild_metadata_rows": 972975,
+    "wild_sources_with_metadata": 47398,
+    "wild_result_addresses": 47451,
+    "wild_results_without_source": 120,
+    "wild_sources_without_results": 67,
+    "audit_file_annotations": 1646,
+    "audit_unique_issues": null,
+    "audit_annotation_categories": {
+      "SWC-100": 75,
+      "SWC-101": 204,
+      "SWC-102": 115,
+      "SWC-103": 105,
+      "SWC-104": 116,
+      "SWC-105": 42,
+      "SWC-106": 3,
+      "SWC-107": 138,
+      "SWC-108": 36,
+      "SWC-109": 1,
+      "SWC-110": 7,
+      "SWC-111": 11,
+      "SWC-112": 12,
+      "SWC-113": 30,
+      "SWC-114": 86,
+      "SWC-115": 8,
+      "SWC-116": 65,
+      "SWC-117": 4,
+      "SWC-118": 3,
+      "SWC-119": 34,
+      "SWC-120": 23,
+      "SWC-121": 3,
+      "SWC-122": 5,
+      "SWC-123": 14,
+      "SWC-124": 9,
+      "SWC-125": 4,
+      "SWC-126": 9,
+      "SWC-128": 103,
+      "SWC-129": 22,
+      "SWC-131": 51,
+      "SWC-132": 2,
+      "SWC-133": 3,
+      "SWC-134": 12,
+      "SWC-135": 291
+    },
+    "tool_export_rows": 329896,
+    "eligible_strict_rows": 0,
+    "dappscan_linked_source_files": 948,
+    "dappscan_sources_verified_against_available_git_tree": 817
+  },
+  "blockers": [
+    "DAppSCAN annotations lack unique report issue IDs and source-to-mainnet linkage.",
+    "SmartBugs summary omits run status, tool revision and supported-category coverage; raw logs require separate ingestion.",
+    "Evaluation project provenance and conservative AST family closure are unresolved.",
+    "A new unexposed project/family-separated holdout has not been reserved."
+  ],
+  "rates_computed": false,
+  "verified_dictionary_written": false,
+  "artifacts": {
+    "audit_findings.csv": "d9b36b8174b5cd6b0e3558e1dc0f632b0e20911e5374836be5e84be6c7c71239",
+    "overlap_audit.json": "0f2a4df242fc887b5e8c45f4d44bdbffb84c8fafb71f7703fc44066b98a47b1a",
+    "reference_contracts.csv": "ea82073d7254e4004629cbfa5d547fea5a05290925e65d16c0b99d5dcc61b1cf",
+    "tool_runs.csv": "ad599feff12a04d3dbbc18f979a324b5970457e45b2e0a079582e6a2e54c6deb",
+    "source_files_manifest.json": "998e70a06e6e722d7b9bda8bd4941020ed71388ac71129a0ccdf67f17c1eaa85",
+    "duplicate_audit.json": "6e94acd1ef49789d931e8d79b4a06f4b5feaade2a98583393c490d5cb082c17e"
+  },
+  "input_archives": {
+    "wild_source_tar_sha256": "4bcd16806c2c80850235742ab0ccf46646dd2de5f1319c9f9683bc5e2f7fe607",
+    "wild_metadata_tar_sha256": "0136233a4998930e246c647492c5f79e290c84ff643237a3b8c4359986c5b7f2"
+  },
+  "license_note": "Wild Apache-2.0 excludes contract sources (original licenses retained). DAppSCAN license unknown in inspected root metadata; do not redistribute raw corpus.",
+  "pipeline_fingerprints": {
+    "corpus.py": "cadffebf98faed26f55d81b6821409ae0d73dddfb446197342bf73cbae7508ca",
+    "core.py": "258f717c9dec9700e05263a29ed17352d40456e8c0b03a34a4d4489e666ae0d4"
+  }
+}

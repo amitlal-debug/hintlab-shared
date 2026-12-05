@@ -22,6 +22,8 @@ import statistics
 import time
 import uuid
 
+from security_knowledge import SECURITY_KNOWLEDGE_SHA256, SECURITY_KNOWLEDGE_VERSION
+
 BASE = Path(__file__).resolve().parent
 DEFAULT_DB = BASE / ".hintlab" / "experiments.sqlite3"
 DEMO_DB = BASE / ".hintlab" / "demo.sqlite3"
@@ -228,7 +230,7 @@ def load_dataset(csv_path, contracts_dir):
 
 def code_fingerprints():
     return {name:digest((BASE/name).read_bytes()) for name in
-            ("model_handler.py","hinter.py","Spliter.py","extract_function_features.py","ast_parser.py","experiment_runner.py")}
+            ("model_handler.py","hinter.py","security_knowledge.py","Spliter.py","extract_function_features.py","ast_parser.py","experiment_runner.py")}
 
 
 def save_prediction(path, run_id, row):
@@ -326,8 +328,8 @@ def create_experiment(args, path):
     if not model_ids or len(set(model_ids))!=len(model_ids) or any(i not in range(1,11) for i in model_ids):
         raise ValueError("--models must contain unique IDs from 1 to 10")
     metadata=[int(x.strip()) for x in args.metadata.split(",")]
-    if not metadata or len(set(metadata))!=len(metadata) or any(i not in (1,2,3) for i in metadata):
-        raise ValueError("--metadata must contain unique hint types from 1 to 3")
+    if not metadata or len(set(metadata))!=len(metadata) or any(i not in (1,2,3,4) for i in metadata):
+        raise ValueError("--metadata must contain unique hint types from 1 to 4")
     experiment_id="exp-"+uuid.uuid4().hex[:12]
     config={"demo":False,"records":records,"audit":audit,"csv_path":str(Path(args.csv).resolve()),
             "dataset_sha256":audit["csv_sha256"],"sample_sha256":digest(json_text(records).encode()),
@@ -337,6 +339,30 @@ def create_experiment(args, path):
             "prompt_version":PROMPT_VERSION,"smartbert_path":str(Path(args.smartbert_path).resolve()) if args.smartbert_path else None,
             "hardware":platform.platform(),"python":platform.python_version(),
             "manifest_sha256":digest(Path(args.manifest).read_bytes()) if args.manifest else None}
+    if 4 in metadata:
+        config["security_knowledge_card"]={"version":SECURITY_KNOWLEDGE_VERSION,"sha256":SECURITY_KNOWLEDGE_SHA256}
+    card_path = getattr(args, "security_card_file", None)
+    if card_path:
+        if 4 not in metadata:
+            raise ValueError("--security-card-file requires metadata type 4")
+        from security_knowledge import validate_security_card
+        payload = json.loads(Path(card_path).read_text(encoding="utf-8"))
+        card = validate_security_card(payload["fixed_security_knowledge"])
+        config["security_knowledge_card"] = {k: card[k] for k in ("version", "sha256")}
+        config["security_card_payload"] = card
+        config["security_card_file_sha256"] = digest(Path(card_path).read_bytes())
+    provenance_path = getattr(args, "dataset_provenance", None)
+    if provenance_path:
+        provenance_path = Path(provenance_path).resolve()
+        provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
+        if provenance.get("prepared_csv_sha256") != audit["csv_sha256"]:
+            raise ValueError("Dataset preparation checksum does not match the CSV")
+        expected = {r["contract_id"] + ".sol": r["prepared_code_sha256"] for r in provenance["records"]}
+        if any(expected.get(r["contract_id"]) != r["source_sha256"] for r in records):
+            raise ValueError("Dataset preparation source checksums do not match")
+        config["dataset_preparation"] = {"path":str(provenance_path),
+            "sha256":digest(provenance_path.read_bytes()),
+            **{k:v for k,v in provenance.items() if k != "records"}}
     with database(path) as db:
         db.execute("INSERT INTO experiments VALUES(?,?,?)",(experiment_id,utcnow(),json_text(config)))
     return experiment_id,config
@@ -354,6 +380,9 @@ def run_experiment(args, path):
             raise ValueError("Resume requires a real experiment and unchanged pipeline code")
         if digest(Path(config["csv_path"]).read_bytes())!=config["dataset_sha256"]:
             raise ValueError("Dataset changed since the experiment started")
+        preparation=config.get("dataset_preparation")
+        if preparation and digest(Path(preparation["path"]).read_bytes())!=preparation["sha256"]:
+            raise ValueError("Dataset preparation manifest changed since the experiment started")
     else:
         experiment_id,config=create_experiment(args,path)
     # Verify the frozen source sample before loading any expensive model.
@@ -404,7 +433,7 @@ def run_experiment(args, path):
                             else:
                                 import hinter
                                 t=time.perf_counter()
-                                hints=hinter.generate_hints(source,metadata_types=config["metadata_types"],smartbert_model_path=config["smartbert_path"])
+                                hints=hinter.generate_hints(source,metadata_types=config["metadata_types"],smartbert_model_path=config["smartbert_path"],security_card=config.get("security_card_payload"))
                                 hint_record={"hints":hints,"hint_ms":(time.perf_counter()-t)*1000}
                                 if 1 in config["metadata_types"] and hints.get("smartbert_function_vulnerabilities"):
                                     classifier=hinter._get_smartbert_classifier(config["smartbert_path"])
@@ -459,10 +488,12 @@ def main():
     parser.add_argument("--demo",action="store_true",help="Create synthetic data in a separate demo database; no models/API")
     parser.add_argument("--db",type=Path,default=None)
     parser.add_argument("--models",default="1",help="Comma-separated model IDs, e.g. 1,2,5")
-    parser.add_argument("--metadata",default="1",help="Hint types: 1=SmartBERT, 2=tail, 3=structure; both conditions are always run")
+    parser.add_argument("--metadata",default="1",help="Hint types: 1=SmartBERT, 2=tail, 3=structure, 4=fixed security knowledge; both conditions are always run")
     parser.add_argument("--num-contracts",type=int,default=20)
     parser.add_argument("--seed",type=int,default=42)
     parser.add_argument("--csv",type=Path,default=DEFAULT_CSV)
+    parser.add_argument("--security-card-file",type=Path,help="Explicit fixed-card JSON payload; content is validated and frozen in experiment config")
+    parser.add_argument("--dataset-provenance",type=Path,help="Preparation manifest with frozen CSV and source checksums")
     parser.add_argument("--contracts-dir",type=Path,default=BASE/"only contracts")
     parser.add_argument("--owner",default="local")
     parser.add_argument("--split",choices=["pilot","train","validation","test"],default="pilot")

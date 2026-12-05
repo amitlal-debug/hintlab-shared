@@ -1,0 +1,7 @@
+{
+  "fixed_security_knowledge": {
+    "version": "solidity-security-card-loop2-v4",
+    "sha256": "0c6a3c97d24121702bd708300bfe4fbbff10c169d9b7a13ab138862dd26d605e",
+    "content": "SOLIDITY SECURITY REVIEW CHECKLIST (reference only)\n\nReview every supplied function, including view and pure functions. Read-only code can contain local defects in calculations or validation. Omitted callers or setup do not erase a defect visible in the code; do not invent missing behavior.\n\n1. Calculations and validation: Inspect precedence, denominators, units, elapsed-time formulas, narrowing casts, and compiler-dependent arithmetic. Check external return values against the assumptions required by their use. A positive value check alone does not establish price validity, but a missing freshness check alone does not prove a manipulable oracle.\n2. Storage and uniqueness: Inspect writes using caller-supplied keys. Can a caller replace another user's record, reuse a default key, or update coupled records inconsistently? Distinguish intended updates from violations of ownership or uniqueness.\n3. Authorization and interactions: For actions that require privilege, inspect actual caller checks and modifier definitions. Public updates need not be privileged. For external interactions, check accounting order and callback reachability. A modifier name alone proves no protection.\n\nAssess the entire snippet under the existing task question. Sensitive operations are review locations, not automatic verdicts. Keep the existing yes/no output format."
+  }
+}

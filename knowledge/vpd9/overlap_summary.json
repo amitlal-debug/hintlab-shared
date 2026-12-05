@@ -1,0 +1,25 @@
+{
+  "status": "partial_screen_not_family_clearance",
+  "evaluation_inputs": [
+    {
+      "directory": "datasets/ben500/contracts",
+      "files": 500
+    },
+    {
+      "directory": "only contracts",
+      "files": 16670
+    }
+  ],
+  "target_labels_read": false,
+  "raw_matching_reference_rows": 947,
+  "lexical_matching_reference_rows": 1016,
+  "lexical_unknown_reference_rows": 12,
+  "ast_family_audit": "not_completed",
+  "project_closure": "unresolved_evaluation_project_provenance",
+  "holdout": "not_reserved_no_new_unexposed_cohort",
+  "limitations": [
+    "Lexical screen is token identity, not semantic equivalence.",
+    "Ben500 includes Dev250 sources; old full evaluation source directory also screened.",
+    "No rate calculation or scientific inference allowed before full AST/project/holdout gates."
+  ]
+}

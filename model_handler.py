@@ -36,6 +36,8 @@ import sys
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
+from security_knowledge import SECURITY_KNOWLEDGE_KEY
+
 # Silence noisy Windows symlink warnings from huggingface_hub
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
@@ -173,6 +175,9 @@ def _build_contract_state(
     """Format contract first, appending supplementary hints only when non-trivial."""
     code_part = f"Solidity Contract:\n```solidity\n{contract_code[:code_limit]}\n```"
     meta_str = _format_metadata(metadata)
+    fixed_card = isinstance(metadata, dict) and SECURITY_KNOWLEDGE_KEY in metadata
+    if fixed_card and (len(contract_code) > code_limit or (meta_limit is not None and len(meta_str) > meta_limit)):
+        raise ValueError("Hint 4 requires the full code and security card; this backend's character budget would truncate the input.")
     trace = _PREDICTION_TRACE.get()
     if trace is not None:
         trace["input_info"] = {
@@ -186,9 +191,14 @@ def _build_contract_state(
         return code_part
     if meta_limit is not None and len(meta_str) > meta_limit:
         meta_str = meta_str[:meta_limit] + "..."
+    heading = (
+        "Supplementary Security Knowledge / Context (fixed general reference and any selected hints; verify independently):\n"
+        if fixed_card else
+        "Supplementary Static Context (automated hints — verify independently against the contract above):\n"
+    )
     return (
         f"{code_part}\n\n"
-        "Supplementary Static Context (automated hints — verify independently against the contract above):\n"
+        f"{heading}"
         f"{meta_str}"
     )
 
@@ -334,8 +344,11 @@ def _init_hf_causal_lm(spec: Dict[str, str]) -> Dict[str, Any]:
         "low_cpu_mem_usage": True,
     }
     if device == "mps":
-        # Explicit placement avoids unintended disk offload on shared-memory Macs.
-        # This matches the allocation used by the local audit-dictionary pilot.
+        # MPS shares system RAM. Accelerate's automatic placement uses only
+        # currently available RAM and can offload layers to disk even when the
+        # model fits the GPU's supported working set. Explicit placement keeps
+        # PyTorch's normal MPS allocation safeguards and fails on insufficient
+        # memory rather than silently turning every token into disk I/O.
         load_kwargs["device_map"] = {"": "mps"}
     elif device != "cpu":
         load_kwargs["device_map"] = "auto"
@@ -418,7 +431,18 @@ def init(model_id: int) -> Dict[str, Any]:
     return handle
 
 
-def _run_prompt_causal_lm(handle: Dict[str, Any], prompt: str, max_new_tokens: int = 32) -> str:
+def _build_causal_prompt(state: str) -> str:
+    """Shared prompt text for inference and tokenizer-only preflight checks."""
+    return (
+        "You are a Solidity smart contract security auditor.\n"
+        "Analyze the following contract (and any supplementary context) to determine if the contract has any security vulnerability.\n"
+        "Respond with ONLY 'yes' or 'no'.\n\n"
+        f"{state}\n\n"
+        "Is this contract vulnerable? (yes/no):"
+    )
+
+
+def _run_prompt_causal_lm(handle: Dict[str, Any], prompt: str, max_new_tokens: int = 32, require_full_input: bool = False) -> str:
     import torch
 
     tokenizer = handle["tokenizer"]
@@ -432,8 +456,9 @@ def _run_prompt_causal_lm(handle: Dict[str, Any], prompt: str, max_new_tokens: i
 
     inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=4096)
     trace = _PREDICTION_TRACE.get()
-    if trace is not None:
+    if trace is not None or require_full_input:
         full_ids = tokenizer(text, truncation=False, add_special_tokens=True)["input_ids"]
+    if trace is not None:
         trace["input_info"].update({
             "full_prompt_tokens": len(full_ids),
             "retained_prompt_tokens": int(inputs["input_ids"].shape[1]),
@@ -441,6 +466,8 @@ def _run_prompt_causal_lm(handle: Dict[str, Any], prompt: str, max_new_tokens: i
             "tokenizer_truncation_side": tokenizer.truncation_side,
         })
         trace["actual_input"] = tokenizer.decode(inputs["input_ids"][0], skip_special_tokens=False)
+    if require_full_input and len(full_ids) > int(inputs["input_ids"].shape[1]):
+        raise ValueError("Hint 4 requires the full code and security card; the 4096-token prompt budget would truncate the input.")
     inputs = {k: v.to(model.device) for k, v in inputs.items()}
 
     with torch.no_grad():
@@ -659,14 +686,11 @@ def predict(
         return _normalize_yes_no(label)
 
     if backend == "hf_causal_lm":
-        prompt = (
-            "You are a Solidity smart contract security auditor.\n"
-            "Analyze the following contract (and any supplementary context) to determine if the contract has any security vulnerability.\n"
-            "Respond with ONLY 'yes' or 'no'.\n\n"
-            f"{state_full}\n\n"
-            "Is this contract vulnerable? (yes/no):"
+        prompt = _build_causal_prompt(state_full)
+        raw = _run_prompt_causal_lm(
+            handle, prompt, max_new_tokens=8,
+            require_full_input=isinstance(metadata, dict) and SECURITY_KNOWLEDGE_KEY in metadata,
         )
-        raw = _run_prompt_causal_lm(handle, prompt, max_new_tokens=8)
         return _normalize_yes_no(raw)
 
     if backend == "hf_zero_shot":
@@ -885,11 +909,11 @@ def _prompt_metadata_types(
     if metadata_types is not None:
         return normalizer(metadata_types)
     while True:
-        raw = input("Pick metadata type(s) (0 for no hints, or 1-3, e.g. '0', '1', or '1,2,3'): ").strip()
+        raw = input("Pick metadata type(s) (0 for no hints, or 1-4, e.g. '0', '4', or '1,4'): ").strip()
         try:
             return normalizer(raw)
         except Exception as exc:
-            print(f"Invalid selection ({exc}). Please enter 0, 1, 2, 3, or comma-separated IDs.")
+            print(f"Invalid selection ({exc}). Please enter 0, 1, 2, 3, 4, or comma-separated IDs.")
 
 
 def _prompt_num_contracts(num_contracts: Optional[int], max_count: int) -> int:
@@ -1079,7 +1103,7 @@ if __name__ == "__main__":
         "--metadata",
         type=str,
         default=None,
-        help="Metadata type(s) (0 for no hints, or 1-3, e.g. 0, 1, or 1,2,3)",
+        help="Metadata type(s) (0 for no hints, or 1-4, e.g. 0, 4, or 1,4)",
     )
     parser.add_argument("--num-contracts", type=int, default=None, help="Number of contracts to evaluate")
     parser.add_argument("--seed", type=int, default=42, help="Random sampling seed (default: 42)")

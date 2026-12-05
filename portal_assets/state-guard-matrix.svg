@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#ECFEFF"/>
+    </linearGradient>
+    <linearGradient id="headerGrad2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#115E59"/>
+      <stop offset="55%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="hubGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <filter id="cardShadow2" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrowWrite" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#E11D48"/>
+    </marker>
+    <marker id="arrowRef" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0284C7"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="16" y="16" width="1168" height="868" rx="28" fill="url(#bgGrad2)" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Top Header Banner -->
+  <rect x="36" y="36" width="1128" height="106" rx="20" fill="url(#headerGrad2)" filter="url(#cardShadow2)"/>
+
+  <!-- Experimental Status Pill (Left) -->
+  <rect x="60" y="54" width="236" height="38" rx="19" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <circle cx="272" cy="73" r="6" fill="#D97706"/>
+  <text x="162" y="80" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="20" font-weight="800" fill="#92400E" text-anchor="middle" direction="rtl">מנגנון ניסויי</text>
+  <text x="62" y="118" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="600" fill="#CCFBF1" text-anchor="start" direction="ltr">Source-Only · 650 Tokens Max · Engine 7 (v1.1)</text>
+
+  <!-- Title & Subtitle (Right) -->
+  <text x="1136" y="82" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="start" direction="rtl">סוג ב׳: מפת משתני מצב ונקודות כניסה — StateGuardMatrix</text>
+  <text x="1136" y="118" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="17.2" font-weight="400" fill="#E0F2FE" text-anchor="start" direction="rtl">פירוט בדיקות ל-public/external משני-מצב בלבד; פונקציות getter מופיעות ב-references בלבד</text>
+
+  <!-- LEFT COLUMN: Verified Full Small Source (8 lines) + Actual Generated Matrix -->
+  <rect x="36" y="160" width="614" height="258" rx="18" fill="#0F172A" filter="url(#cardShadow2)"/>
+  <circle cx="62" cy="184" r="5.5" fill="#FB7185"/>
+  <circle cx="80" cy="184" r="5.5" fill="#FBBF24"/>
+  <circle cx="98" cy="184" r="5.5" fill="#34D399"/>
+  <text x="630" y="189" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="15.5" font-weight="700" fill="#94A3B8" text-anchor="start" direction="rtl">מקור מלא לדוגמה: 8 שורות, כולל הגדרת המודיפייר בשורה 4</text>
+  <line x1="52" y1="200" x2="634" y2="200" stroke="#1E293B" stroke-width="1.5"/>
+
+  <g font-family="'JetBrains Mono','SF Mono','Menlo',monospace" font-size="10.9" direction="ltr" text-anchor="start">
+    <text x="50" y="224" fill="#64748B">1</text><text x="72" y="224" fill="#38BDF8">pragma solidity ^0.8.20;</text>
+    <text x="50" y="248" fill="#64748B">2</text><text x="72" y="248" fill="#E2E8F0"><tspan fill="#2DD4BF">contract</tspan> Registry {</text>
+    <text x="50" y="272" fill="#FBBF24" font-weight="700">3</text><text x="72" y="272" fill="#FDE68A"> address admin;</text>
+    <text x="50" y="296" fill="#38BDF8" font-weight="700">4</text><text x="72" y="296" fill="#BAE6FD"> modifier onlySetup(){require(admin==address(0));_;}</text>
+    <text x="50" y="320" fill="#34D399" font-weight="700">5</text><text x="72" y="320" fill="#A7F3D0"> function initAdmin(address a) external onlySetup {require(a!=address(0));admin=a;}</text>
+    <text x="50" y="344" fill="#FB7185" font-weight="700">6</text><text x="72" y="344" fill="#FECDD3"> function setAdmin(address a) public {admin=a;}</text>
+    <text x="50" y="368" fill="#94A3B8" font-weight="700">7</text><text x="72" y="368" fill="#CBD5E1"> function isAdmin(address u) external view returns(bool){return u==admin;}</text>
+    <text x="50" y="392" fill="#64748B">8</text><text x="72" y="392" fill="#E2E8F0">}</text>
+  </g>
+
+  <!-- Arrow Transition -->
+  <rect x="238" y="425" width="210" height="28" rx="14" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="343" y="444" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="15" font-weight="700" fill="#115E59" text-anchor="middle" direction="rtl">פלט המחולל המאומת ↓</text>
+
+  <!-- Exact Hint Output Card -->
+  <rect x="36" y="460" width="614" height="264" rx="18" fill="#FFFFFF" stroke="#14B8A6" stroke-width="2" filter="url(#cardShadow2)"/>
+  <rect x="36" y="460" width="614" height="36" rx="17" fill="#F0FDFA"/>
+  <text x="630" y="484" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="16" font-weight="800" fill="#115E59" text-anchor="start" direction="rtl">פלט אמיתי של state_guard_matrix v1.1 (גוף מודיפייר שלם ושורות מוזחות)</text>
+
+  <g font-family="'JetBrains Mono','SF Mono','Menlo',monospace" font-size="10.2" direction="ltr" text-anchor="start" fill="#1E293B">
+    <text x="48" y="510" fill="#0F766E" font-weight="700">STATE / ENTRY-POINT MAP — syntactic links, not verified authorization.</text>
+    <text x="48" y="525"><tspan font-weight="700">Pragma:</tspan> pragma solidity ^0.8.20;; <tspan fill="#0284C7">checked_arithmetic_default</tspan></text>
+    <text x="48" y="540"><tspan font-weight="700">Unchecked blocks:</tspan> none extracted</text>
+    <text x="48" y="555"><tspan fill="#B45309" font-weight="700">Registry.admin L3:</tspan> references=initAdmin,setAdmin,isAdmin;</text>
+    <text x="62" y="569" fill="#E11D48" font-weight="700">direct writers=initAdmin,setAdmin</text>
+    <text x="48" y="584" fill="#0369A1">Check detail below covers explicit public/external state-changing entry points only;</text>
+    <text x="62" y="598" fill="#0369A1">other functions remain in source and reference rows.</text>
+    <text x="48" y="613"><tspan fill="#059669" font-weight="700">Registry.initAdmin (L5) [external]:</tspan> checks=L5 require(a!=address(0));</text>
+    <text x="62" y="627" fill="#059669" font-weight="700">modifiers=onlySetup:resolved</text>
+    <text x="48" y="642" fill="#0F766E"> modifier onlySetup L4: modifier onlySetup(){require(admin==address(0));_;}</text>
+    <text x="48" y="657"><tspan fill="#E11D48" font-weight="700">Registry.setAdmin (L6) [public]:</tspan> checks=not extracted in function body</text>
+    <text x="62" y="671" fill="#E11D48">(not an authorization requirement); modifiers=none applied</text>
+    <text x="48" y="687" fill="#334155">State rows omitted=0; entry-point rows omitted=0; other functions outside</text>
+    <text x="62" y="701" fill="#334155">check detail=1; unresolved state references=0.</text>
+    <text x="48" y="715" fill="#64748B">[Excerpted footer: Observed checks/modifier names do not prove protection...]</text>
+  </g>
+
+  <!-- RIGHT COLUMN: Relationship Map Illustration Panel -->
+  <rect x="670" y="160" width="494" height="564" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" filter="url(#cardShadow2)"/>
+
+  <!-- Pragma Top Ribbon inside Diagram -->
+  <rect x="742" y="188" width="350" height="40" rx="20" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+  <text x="917" y="214" font-family="'JetBrains Mono','Heebo',sans-serif" font-size="14.5" font-weight="700" fill="#0369A1" text-anchor="middle" direction="ltr">^0.8.20 · checked_arithmetic_default</text>
+
+  <!-- Edges Connecting Functions to Central State Hub -->
+  <path d="M 826 322 C 858 352, 876 370, 892 394" fill="none" stroke="#E11D48" stroke-width="3.5" marker-end="url(#arrowWrite)"/>
+  <path d="M 1006 322 C 974 352, 956 370, 940 394" fill="none" stroke="#E11D48" stroke-width="3.5" marker-end="url(#arrowWrite)"/>
+  <path d="M 826 546 C 858 516, 876 498, 892 474" fill="none" stroke="#0284C7" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrowRef)"/>
+  <path d="M 1006 546 C 974 516, 956 498, 940 474" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="4 6"/>
+
+  <!-- Node 1: initAdmin L5 (State-Changing Entry Point with Resolved Modifier) -->
+  <rect x="692" y="252" width="194" height="70" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text x="789" y="279" font-family="'JetBrains Mono',monospace" font-size="14.5" font-weight="700" fill="#065F46" text-anchor="middle">initAdmin (L5)</text>
+  <text x="789" y="300" font-family="'Heebo','Rubik',sans-serif" font-size="13.5" font-weight="700" fill="#047857" text-anchor="middle" direction="rtl">כניסה משנת-מצב · L5</text>
+  <text x="789" y="316" font-family="'Heebo','Rubik',sans-serif" font-size="12.5" font-weight="600" fill="#065F46" text-anchor="middle" direction="rtl">מודיפייר פתור בשורה 4</text>
+
+  <!-- Node 2: setAdmin L6 (State-Changing Entry Point without Body Check) -->
+  <rect x="948" y="252" width="194" height="70" rx="14" fill="#FFF1F2" stroke="#F43F5E" stroke-width="2.5"/>
+  <text x="1045" y="279" font-family="'JetBrains Mono',monospace" font-size="14.5" font-weight="700" fill="#9F1239" text-anchor="middle">setAdmin (L6)</text>
+  <text x="1045" y="300" font-family="'Heebo','Rubik',sans-serif" font-size="13.5" font-weight="700" fill="#BE123C" text-anchor="middle" direction="rtl">כניסה משנת-מצב · public</text>
+  <text x="1045" y="316" font-family="'Heebo','Rubik',sans-serif" font-size="12.5" font-weight="600" fill="#9F1239" text-anchor="middle" direction="rtl">ללא בדיקה או מודיפייר</text>
+
+  <!-- Central Storage State Hub -->
+  <g filter="url(#cardShadow2)">
+    <rect x="832" y="396" width="170" height="76" rx="20" fill="url(#hubGrad)" stroke="#0C4A6E" stroke-width="3"/>
+    <ellipse cx="917" cy="398" rx="60" ry="10" fill="#38BDF8" opacity="0.55"/>
+    <text x="917" y="434" font-family="'JetBrains Mono',monospace" font-size="16.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">admin (L3)</text>
+    <text x="917" y="458" font-family="'Heebo','Rubik',sans-serif" font-size="14" font-weight="600" fill="#E0F2FE" text-anchor="middle" direction="rtl">משתנה מצב בחוזה</text>
+  </g>
+
+  <!-- Node 3: isAdmin L7 (View Getter -> in references ONLY, excluded from check rows!) -->
+  <rect x="692" y="546" width="194" height="72" rx="14" fill="#F0F9FF" stroke="#0284C7" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="789" y="571" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700" fill="#075985" text-anchor="middle">isAdmin (L7) [view]</text>
+  <text x="789" y="592" font-family="'Heebo','Rubik',sans-serif" font-size="13" font-weight="700" fill="#0369A1" text-anchor="middle" direction="rtl">פונקציית getter (קריאה)</text>
+  <text x="789" y="610" font-family="'Heebo','Rubik',sans-serif" font-size="12.5" font-weight="600" fill="#075985" text-anchor="middle" direction="rtl">מופיעה ב-references בלבד</text>
+
+  <!-- Node 4: Unresolved Boundary -->
+  <rect x="948" y="546" width="194" height="72" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1045" y="571" font-family="'JetBrains Mono',monospace" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">unresolved = 0</text>
+  <text x="1045" y="592" font-family="'Heebo','Rubik',sans-serif" font-size="13.5" font-weight="600" fill="#64748B" text-anchor="middle" direction="rtl">ירושה / הצללה / מקור חלקי</text>
+  <text x="1045" y="610" font-family="'Heebo','Rubik',sans-serif" font-size="12.5" font-weight="500" fill="#64748B" text-anchor="middle" direction="rtl">מסומנים מפורשות כשקיימים</text>
+
+  <!-- Legend & Caption -->
+  <text x="917" y="662" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="18.5" font-weight="800" fill="#1E293B" text-anchor="middle" direction="rtl">מיקוד בדיקות ב-public/external משני-מצב בלבד</text>
+  <text x="917" y="692" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="15" font-weight="500" fill="#475569" text-anchor="middle" direction="rtl">פונקציות getter נשמרות ב-references ובמקור המלא, ללא שורת בדיקה מטעה</text>
+
+  <!-- BOTTOM LIMITATION BANNER -->
+  <rect x="36" y="744" width="1128" height="116" rx="18" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5"/>
+  <circle cx="1118" cy="802" r="26" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <text x="1118" y="812" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="28" font-weight="900" fill="#B45309" text-anchor="middle">!</text>
+
+  <text x="1074" y="786" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="20.5" font-weight="800" fill="#92400E" text-anchor="start" direction="rtl">מגבלה מפורשת: קישורים תחביריים באותו חוזה בלבד — אינם הוכחת קריאה, הצבעה או הרשאה</text>
+  <text x="1074" y="818" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="17.5" font-weight="500" fill="#78350F" text-anchor="start" direction="rtl">שדה references כולל גם כתיבות ואינו מוכיח קריאה; ירושה, הצללת שמות ומקור חלקי נותרים לא-פתורים.</text>
+  <text x="1074" y="844" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="16.5" font-weight="600" fill="#92400E" text-anchor="start" direction="rtl">טווח קומפיילר לא-חד-משמעי מסווג unknown — ונוכחות require או מודיפייר אינה הוכחת הגנה.</text>
+</svg>

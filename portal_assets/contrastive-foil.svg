@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FDF4FF"/>
+    </linearGradient>
+    <linearGradient id="headerGrad3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#581C87"/>
+      <stop offset="55%" stop-color="#7E22CE"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="55%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <filter id="cardShadow3" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E293B" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="16" y="16" width="1168" height="868" rx="28" fill="url(#bgGrad3)" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Top Header Banner -->
+  <rect x="36" y="36" width="1128" height="106" rx="20" fill="url(#headerGrad3)" filter="url(#cardShadow3)"/>
+
+  <!-- Experimental Status Pill (Left) -->
+  <rect x="60" y="54" width="236" height="38" rx="19" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <circle cx="272" cy="73" r="6" fill="#D97706"/>
+  <text x="162" y="80" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="20" font-weight="800" fill="#92400E" text-anchor="middle" direction="rtl">מנגנון ניסויי</text>
+  <text x="62" y="118" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="15" font-weight="600" fill="#F3E8FF" text-anchor="start" direction="ltr">Source-Only · 650 Tokens Max · Engine 8</text>
+
+  <!-- Title & Subtitle (Right) -->
+  <text x="1136" y="82" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="start" direction="rtl">סוג ג׳: ניגוד החלטה מותנה-תחביר — ContrastiveFoil</text>
+  <text x="1136" y="118" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="19" font-weight="400" fill="#F3E8FF" text-anchor="start" direction="rtl">הצבת תרחיש סיכון מול תרחיש תקין במשקל שווה רק עבור מבנה AST שנצפה בחוזה</text>
+
+  <!-- LEFT COLUMN: Verified Full Small Source (7 lines) + Actual Generated Output -->
+  <rect x="36" y="160" width="614" height="258" rx="18" fill="#0F172A" filter="url(#cardShadow3)"/>
+  <circle cx="62" cy="184" r="5.5" fill="#FB7185"/>
+  <circle cx="80" cy="184" r="5.5" fill="#FBBF24"/>
+  <circle cx="98" cy="184" r="5.5" fill="#34D399"/>
+  <text x="630" y="189" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="15.5" font-weight="700" fill="#94A3B8" text-anchor="start" direction="rtl">מקור מלא לדוגמה: 7 שורות, כולל טריגר זמן בשורה 5</text>
+  <line x1="52" y1="200" x2="634" y2="200" stroke="#1E293B" stroke-width="1.5"/>
+
+  <g font-family="'JetBrains Mono','SF Mono','Menlo',monospace" font-size="15" direction="ltr" text-anchor="start">
+    <text x="56" y="232" fill="#64748B">1</text><text x="84" y="232" fill="#38BDF8">pragma solidity ^0.8.20;</text>
+    <text x="56" y="260" fill="#64748B">2</text><text x="84" y="260" fill="#E2E8F0"><tspan fill="#C084FC">contract</tspan> TimelockRelease {</text>
+    <text x="56" y="288" fill="#64748B">3</text><text x="84" y="288" fill="#CBD5E1"> uint unlockAt;</text>
+    <text x="56" y="316" fill="#64748B">4</text><text x="84" y="316" fill="#E2E8F0"> <tspan fill="#C084FC">function</tspan> claim() <tspan fill="#C084FC">external view returns</tspan>(bool){</text>
+    <text x="56" y="344" fill="#FB7185" font-weight="700">5</text><text x="84" y="344" fill="#FDE68A">  return <tspan fill="#FB7185" font-weight="700">block.timestamp</tspan>&gt;=unlockAt;</text>
+    <text x="56" y="372" fill="#64748B">6</text><text x="84" y="372" fill="#E2E8F0"> }</text>
+    <text x="56" y="400" fill="#64748B">7</text><text x="84" y="400" fill="#E2E8F0">}</text>
+  </g>
+
+  <!-- Arrow Transition -->
+  <rect x="208" y="425" width="270" height="28" rx="14" fill="#F3E8FF" stroke="#A855F7" stroke-width="1.5"/>
+  <text x="343" y="444" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="15" font-weight="700" fill="#6B21A8" text-anchor="middle" direction="rtl">פלט המחולל המאומת · ללא דמיון וקטורי ↓</text>
+
+  <!-- Exact Hint Output Card -->
+  <rect x="36" y="460" width="614" height="264" rx="18" fill="#FFFFFF" stroke="#A855F7" stroke-width="2" filter="url(#cardShadow3)"/>
+  <rect x="36" y="460" width="614" height="38" rx="17" fill="#FAF5FF"/>
+  <text x="630" y="485" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="16.5" font-weight="800" fill="#581C87" text-anchor="start" direction="rtl">פלט אמיתי של contrastive_foil (שורות ארוכות מוזחות)</text>
+
+  <g font-family="'JetBrains Mono','SF Mono','Menlo',monospace" font-size="11.3" direction="ltr" text-anchor="start" fill="#1E293B">
+    <text x="50" y="513" fill="#7E22CE" font-weight="700">CONDITIONAL CONTRASTS — general review criteria, not verdicts</text>
+    <text x="66" y="529" fill="#7E22CE" font-weight="700">about this source.</text>
+    <text x="50" y="547"><tspan font-weight="700">Observed in TimelockRelease.claim (L4-6):</tspan> L5 `block.timestamp`</text>
+    <text x="50" y="566" fill="#BE123C"><tspan font-weight="700">Risk case:</tspan> a manipulable block value determines an economically</text>
+    <text x="66" y="582" fill="#BE123C">sensitive outcome, or the time formula has incorrect units or ordering.</text>
+    <text x="50" y="601" fill="#047857"><tspan font-weight="700">Contrasting case:</tspan> a correctly computed deadline or duration has</text>
+    <text x="66" y="617" fill="#047857">appropriate tolerance; mere time use is not a vulnerability.</text>
+    <text x="50" y="636" fill="#581C87" font-weight="700">Contrast: sensitive outcome / invalid formula &lt;&gt; valid deadline</text>
+    <text x="66" y="652" fill="#581C87" font-weight="700">with appropriate tolerance</text>
+    <text x="50" y="671" fill="#475569">Compiler regime: checked_arithmetic_default. These criteria are not exhaustive.</text>
+    <text x="50" y="689" fill="#64748B">Partial syntax, not an execution proof or a safety verdict;</text>
+    <text x="66" y="705" fill="#64748B">inspect the full original source.</text>
+  </g>
+
+  <!-- RIGHT COLUMN: Balanced Scales Illustration Panel -->
+  <rect x="670" y="160" width="494" height="564" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" filter="url(#cardShadow3)"/>
+
+  <!-- Top AST Trigger Pill feeding the Fulcrum -->
+  <rect x="729" y="190" width="376" height="44" rx="22" fill="#FAF5FF" stroke="#9333EA" stroke-width="2.5"/>
+  <text x="917" y="218" font-family="'Heebo','Rubik',sans-serif" font-size="16" font-weight="800" fill="#6B21A8" text-anchor="middle" direction="rtl">טריגר תחבירי שנצפה בשורה 5 של הפונקציה</text>
+  <line x1="917" y1="234" x2="917" y2="274" stroke="#9333EA" stroke-width="3" stroke-dasharray="5 4"/>
+
+  <!-- Balanced Scale Artwork (Strictly Horizontal Beam!) -->
+  <g filter="url(#cardShadow3)">
+    <rect x="827" y="592" width="180" height="22" rx="11" fill="url(#brassGrad)"/>
+    <rect x="859" y="574" width="116" height="20" rx="8" fill="#B45309"/>
+    <rect x="907" y="294" width="20" height="284" rx="8" fill="url(#brassGrad)"/>
+
+    <rect x="757" y="292" width="320" height="14" rx="7" fill="url(#brassGrad)"/>
+    <circle cx="917" cy="299" r="22" fill="#FEF3C7" stroke="#B45309" stroke-width="5"/>
+    <circle cx="917" cy="299" r="7" fill="#7E22CE"/>
+
+    <!-- Left Pan Suspension Chains (Centered at x=781) -->
+    <line x1="781" y1="306" x2="721" y2="416" stroke="#64748B" stroke-width="2.5"/>
+    <line x1="781" y1="306" x2="841" y2="416" stroke="#64748B" stroke-width="2.5"/>
+    <circle cx="781" cy="306" r="6" fill="#92400E"/>
+
+    <!-- Right Pan Suspension Chains (Centered at x=1053) -->
+    <line x1="1053" y1="306" x2="993" y2="416" stroke="#64748B" stroke-width="2.5"/>
+    <line x1="1053" y1="306" x2="1113" y2="416" stroke="#64748B" stroke-width="2.5"/>
+    <circle cx="1053" cy="306" r="6" fill="#92400E"/>
+
+    <!-- Left Card on Scale Pan: Risk Case -->
+    <rect x="689" y="416" width="184" height="122" rx="16" fill="#FFF1F2" stroke="#E11D48" stroke-width="2.5"/>
+    <path d="M 697 542 Q 781 566 865 542" fill="none" stroke="url(#brassGrad)" stroke-width="7" stroke-linecap="round"/>
+    <text x="781" y="450" font-family="'Heebo','Rubik',sans-serif" font-size="18.5" font-weight="800" fill="#9F1239" text-anchor="middle" direction="rtl">תרחיש סיכון</text>
+    <text x="781" y="478" font-family="'Heebo','Rubik',sans-serif" font-size="15" font-weight="600" fill="#BE123C" text-anchor="middle" direction="rtl">תוצאה רגישה כלכלית או</text>
+    <text x="781" y="502" font-family="'Heebo','Rubik',sans-serif" font-size="15" font-weight="600" fill="#BE123C" text-anchor="middle" direction="rtl">נוסחת זמן ביחידות שגויות</text>
+    <text x="781" y="525" font-family="'Heebo','Rubik',sans-serif" font-size="13.5" font-weight="700" fill="#881337" text-anchor="middle" direction="rtl">(דורש אימות בקוד)</text>
+
+    <!-- Right Card on Scale Pan: Benign Contrasting Case -->
+    <rect x="961" y="416" width="184" height="122" rx="16" fill="#ECFDF5" stroke="#059669" stroke-width="2.5"/>
+    <path d="M 969 542 Q 1053 566 1137 542" fill="none" stroke="url(#brassGrad)" stroke-width="7" stroke-linecap="round"/>
+    <text x="1053" y="450" font-family="'Heebo','Rubik',sans-serif" font-size="18.5" font-weight="800" fill="#065F46" text-anchor="middle" direction="rtl">תרחיש מנוגד תקין</text>
+    <text x="1053" y="478" font-family="'Heebo','Rubik',sans-serif" font-size="15" font-weight="600" fill="#047857" text-anchor="middle" direction="rtl">מועד פקיעה מחושב כראוי</text>
+    <text x="1053" y="502" font-family="'Heebo','Rubik',sans-serif" font-size="15" font-weight="600" fill="#047857" text-anchor="middle" direction="rtl">עם מרווח סבילות מתאים</text>
+    <text x="1053" y="525" font-family="'Heebo','Rubik',sans-serif" font-size="13.5" font-weight="700" fill="#064E3B" text-anchor="middle" direction="rtl">(דורש אימות בקוד)</text>
+  </g>
+
+  <text x="917" y="658" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="17.5" font-weight="800" fill="#1E293B" text-anchor="middle" direction="rtl">מאזניים סימטריים — ללא קוד מתחרה וללא דמיון וקטורי</text>
+  <text x="917" y="690" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="15.5" font-weight="500" fill="#475569" text-anchor="middle" direction="rtl">ללא טריגר תחבירי לא מוזרק כלל ניגוד, כדי לא להציף חוזי לוגיקה</text>
+
+  <!-- BOTTOM LIMITATION BANNER -->
+  <rect x="36" y="744" width="1128" height="116" rx="18" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5"/>
+  <circle cx="1118" cy="802" r="26" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <text x="1118" y="812" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="28" font-weight="900" fill="#B45309" text-anchor="middle">!</text>
+
+  <text x="1074" y="786" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="20.5" font-weight="800" fill="#92400E" text-anchor="start" direction="rtl">מגבלה מפורשת: הקריטריונים כלליים ואינם תוויות או הוכחת פגיעות לחוזה היעד</text>
+  <text x="1074" y="818" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="17.5" font-weight="500" fill="#78350F" text-anchor="start" direction="rtl">עצם הופעת הטריגר אינה נוטה לאף כף; היעדר טריגר אינו מעיד על חוזה בטוח ודורש בדיקת לוגיקה.</text>
+  <text x="1074" y="844" font-family="'Heebo','Rubik','Arial Hebrew',sans-serif" font-size="16.5" font-weight="600" fill="#92400E" text-anchor="start" direction="rtl">אין נתוני שיפור מוכחים עד להשלמת הניסוי הקפוא על ארבעת המודלים שנבחרו.</text>
+</svg>

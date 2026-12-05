@@ -30,8 +30,14 @@ def class_scores(logits,ids):
 
 def format_input(tokenizer,source,layout,metadata=None):
  if len(source)>12000:raise ValueError("Full source exceeds12000 character budget")
- state=legacy._build_contract_state(source,metadata)
- if layout=='legacy_user':messages=[{'role':'user','content':INSTRUCTIONS+'\n\n'+state+'\n\nIs this contract vulnerable? (yes/no):'}]
+ if layout=='split_roles' and isinstance(metadata,dict) and 'vpd9_reference' in metadata:
+  from vpd9.presentation import HEADING
+  if set(metadata)!={'vpd9_reference'} or not isinstance(metadata['vpd9_reference'],str) or not metadata['vpd9_reference'].strip():
+   raise ValueError('VPD9 plain reference must be the only nonempty metadata field')
+  state=f"Solidity Contract:\n```solidity\n{source}\n```\n\n"+HEADING+metadata['vpd9_reference']
+ else:
+  state=legacy._build_contract_state(source,metadata)
+ if layout=='legacy_user':messages=[{'role':'user','content':legacy._build_causal_prompt(state)}]
  elif layout=='split_roles':messages=[{'role':'system','content':INSTRUCTIONS},{'role':'user','content':state+"\n\nIs this contract vulnerable? (yes/no):"}]
  else:raise ValueError('Unknown diagnostic prompt layout')
  if not getattr(tokenizer,'chat_template',None):raise ValueError('Diagnostic comparison requires an explicit supported chat template')

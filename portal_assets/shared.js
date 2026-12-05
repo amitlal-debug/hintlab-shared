@@ -33,6 +33,7 @@
     return result.replace("cd '.'\n.venv-models/bin/python scripts/", 'python scripts/').replace("cd '.'\n.venv/bin/python experiment_runner.py", 'python shared_runner.py').replace("cd '.'\n.venv/bin/python scripts/", 'python scripts/');
   };
   connection = function () {
+    if (setup.hints.includes('10')) return experimentSetup();
     return experimentSetup() + `<section class="rp-panel"><h2>הרצה במחשב שלך, תוצאות משותפות</h2><p>תחילה מתקינים ומגדירים את הסנכרון לפי <a href="/docs/TEAM_SETUP.md" target="_blank" rel="noopener">מדריך הצוות</a>. לאחר מכן מפעילים את הפקודה בתיקיית העותק שלך. אין צורך להשאיר פורטל מקומי פועל.</p><pre dir="ltr">python shared_runner.py --models 1 --metadata 1 --num-contracts 20</pre><p>כל תחזית נשמרת קודם במחשב שלך. תוצאות חדשות נשלחות לענן בזמן ההרצה, וכל חברי הצוות רואים אותן כאן. ניתוק אינו עוצר את הניסוי; אפשר לסנכרן שוב לאחר החיבור.</p><p>להדגמה ללא קריאות למודל: <code dir="ltr">python shared_runner.py --demo</code></p></section>`;
   };
   helpView = function () {

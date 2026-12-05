@@ -4,22 +4,16 @@ hinter.py
 Metadata ("hint") generator for Solidity smart contracts, designed to enrich
 inputs passed to the 10 vulnerability-prediction models in ``model_handler.py``.
 
-Provides 3 distinct metadata generators:
+Provides 4 distinct metadata generators:
   1. SmartBERT + Spliter Function Vulnerabilities (``smartbert_function_vulnerabilities``)
      Splits the contract into individual functions using ``Spliter`` and uses
      ``web3se/SmartBERT-v3`` (or a fine-tuned SmartBERT checkpoint if present)
      to classify each function as ``"clean"`` or one of 13 vulnerability types,
      returning ``{function_signature: label}``.
-  2. Static Security & Risk-Pattern Scan (``static_security_signals``)
-     Comment/string-masked full-file analysis for Solidity pragma version risks,
-     dangerous primitives (``tx.origin``, ``delegatecall``, ``selfdestruct``,
-     inline ``assembly``), low-level call / reentrancy ordering signals,
-     timestamp dependence, unbounded loops, and protective mitigations.
-  3. Contract Structure & Attack-Surface Summary (``contract_structure_and_attack_surface``)
-     Architectural profile built on ``extract_function_features`` and AST/regex
-     declarations: contract/interface/library breakdown, inheritance, state
-     surface, external/payable entry points, unguarded mutating functions, and
-     guard coverage ratio.
+  2. Truncated Tail Recovery & Import Context (``truncated_tail_context``).
+  3. Neutral State-Write & Value-Flow Map (``state_and_value_flow_map``).
+  4. Fixed Security Knowledge (``fixed_security_knowledge``): a versioned,
+     code-independent reference, not a prediction or retrieved example.
 
 Public API:
   - ``METADATA_REGISTRY``
@@ -27,6 +21,7 @@ Public API:
   - ``hint_smartbert_functions(contract_code, smartbert_model_path=None) -> dict[str, str]``
   - ``hint_static_security_signals(contract_code) -> dict``
   - ``hint_contract_structure(contract_code) -> dict``
+  - ``hint_fixed_security_knowledge(contract_code) -> dict``
   - ``generate_hints(contract_code, metadata_types=(1, 2, 3), ...) -> dict``
 """
 
@@ -37,19 +32,14 @@ import logging
 import os
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Sequence, Tuple, Union
 
-import torch
-import torch.nn.functional as F
-from transformers import (
-    AutoModel,
-    AutoModelForSequenceClassification,
-    AutoTokenizer,
-    PreTrainedTokenizerBase,
-)
+if TYPE_CHECKING:
+    import torch
+    from transformers import PreTrainedTokenizerBase
 
 import Spliter
-from extract_function_features import extract_function_records, mask_comments_and_strings
+from security_knowledge import hint_fixed_security_knowledge, validate_security_card
 
 logger = logging.getLogger("hinter")
 if not logger.handlers:
@@ -159,6 +149,14 @@ METADATA_REGISTRY: Dict[int, Dict[str, str]] = {
             "and external entry-point actions without judgmental risk labels."
         ),
     },
+    4: {
+        "key": "fixed_security_knowledge",
+        "name": "Fixed Solidity Security Knowledge",
+        "description": (
+            "Adds the same versioned security reference to every contract, "
+            "without code-specific predictions, retrieval, or truth labels."
+        ),
+    },
 }
 
 
@@ -170,6 +168,8 @@ _SMARTBERT_CACHE: Dict[Tuple[str, str], "_SmartBERTFunctionClassifier"] = {}
 
 
 def _resolve_device(device: Optional[str] = None) -> torch.device:
+    import torch
+
     if device:
         return torch.device(device)
     if torch.cuda.is_available():
@@ -206,6 +206,8 @@ class _SmartBERTFunctionClassifier:
         device: Optional[str] = None,
         temperature: float = 0.05,
     ) -> None:
+        from transformers import AutoModel, AutoModelForSequenceClassification, AutoTokenizer
+
         self.model_name_or_path = model_name_or_path or _default_smartbert_source()
         self.device = _resolve_device(device)
         self.temperature = temperature
@@ -243,6 +245,9 @@ class _SmartBERTFunctionClassifier:
 
     def _embed(self, texts: Sequence[str], batch_size: int = 16) -> torch.Tensor:
         """Compute L2-normalized mean-pooled SmartBERT embeddings."""
+        import torch
+        import torch.nn.functional as F
+
         embs: List[torch.Tensor] = []
         for i in range(0, len(texts), batch_size):
             chunk = [t.replace("\x00", "").strip() for t in texts[i : i + batch_size]]
@@ -262,6 +267,8 @@ class _SmartBERTFunctionClassifier:
 
     def classify_functions(self, functions: Sequence[str], batch_size: int = 16) -> List[str]:
         """Return predicted label ('clean' or 1 of 13 vuln types) per function."""
+        import torch
+
         if not functions:
             return []
 
@@ -408,6 +415,8 @@ def hint_truncated_tail_context(
     if not contract_code or not contract_code.strip():
         return {}
 
+    from extract_function_features import mask_comments_and_strings
+
     masked = mask_comments_and_strings(contract_code)
     imports = _extract_imports(Spliter.remove_comments(contract_code))
     total_chars = len(contract_code)
@@ -535,6 +544,8 @@ def hint_state_and_value_flow_map(contract_code: str) -> Dict[str, Any]:
     if not contract_code or not contract_code.strip():
         return {}
 
+    from extract_function_features import mask_comments_and_strings
+
     masked = mask_comments_and_strings(contract_code)
     declarations: List[Dict[str, Any]] = []
     counts = {"contract": 0, "abstract_contract": 0, "interface": 0, "library": 0}
@@ -620,14 +631,15 @@ def normalize_metadata_selection(
     """Parse and validate metadata type selection.
 
     Returns ``[]`` when ``0`` / ``"none"`` is selected (no hints), or an
-    ordered list of IDs in ``{1, 2, 3}``.
+    ordered list of registered IDs. ``all`` includes Hint 4; the generate_hints
+    default remains the historical (1, 2, 3) selection.
     """
     if isinstance(metadata_types, int):
         selected = [metadata_types]
     elif isinstance(metadata_types, str):
         raw = metadata_types.strip().lower()
         if raw == "all":
-            selected = [1, 2, 3]
+            selected = list(METADATA_REGISTRY)
         elif raw == "none":
             selected = [0]
         else:
@@ -643,13 +655,13 @@ def normalize_metadata_selection(
 
     if 0 in selected:
         if len(set(selected)) > 1:
-            raise ValueError("Cannot combine 0 (no hints) with metadata types 1-3.")
+            raise ValueError("Cannot combine 0 (no hints) with metadata types 1-4.")
         return []
 
     deduped: List[int] = []
     for mid in selected:
         if mid not in METADATA_REGISTRY:
-            raise ValueError(f"Metadata type ID must be 0 or in 1-3, got: {mid!r}")
+            raise ValueError(f"Metadata type ID must be 0 or in 1-4, got: {mid!r}")
         if mid not in deduped:
             deduped.append(mid)
     return deduped
@@ -660,16 +672,17 @@ def generate_hints(
     metadata_types: Union[int, str, Sequence[int]] = (1, 2, 3),
     smartbert_model_path: Optional[str] = None,
     device: Optional[str] = None,
+    security_card: Optional[dict] = None,
 ) -> Dict[str, Any]:
-    """Generate 1 to 3 types of metadata for a Solidity contract.
+    """Generate selected metadata for a Solidity contract.
 
     Parameters
     ----------
     contract_code : str
         Full Solidity source code.
     metadata_types : int | str | Sequence[int]
-        Which metadata type(s) to generate: ``1``, ``2``, ``3``, ``"1,2"``,
-        ``"all"``, or ``[1, 2, 3]``.
+        Which metadata type(s) to generate: ``1`` through ``4``, ``"1,2"``,
+        ``"all"``, or a sequence. The default is still ``(1, 2, 3)``.
     smartbert_model_path : str | None
         Optional path to a SmartBERT checkpoint (used when type 1 is selected).
     device : str | None
@@ -695,6 +708,8 @@ def generate_hints(
             val = hint_truncated_tail_context(contract_code)
         elif mid == 3:
             val = hint_state_and_value_flow_map(contract_code)
+        elif mid == 4:
+            val = validate_security_card(security_card) if security_card is not None else hint_fixed_security_knowledge(contract_code)
         else:
             val = {}
         if val:

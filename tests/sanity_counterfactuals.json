@@ -1,0 +1,206 @@
+{
+  "version": "sanity-v1",
+  "scope": "Handcrafted development fixtures with explicit security assumptions; not a blind benchmark. Labels manually assigned by static review; not compiled or EVM-tested.",
+  "cases": [
+    {
+      "id": "C01",
+      "source": "pragma solidity ^0.8.20;\ncontract Empty {}",
+      "truth": 0,
+      "family": "clean_empty",
+      "relation": null,
+      "review_note": "Complete self-contained code; public setter in Storage intentionally has no restricted operation."
+    },
+    {
+      "id": "C02",
+      "source": "pragma solidity ^0.8.20;\ncontract Storage { uint private value; function set(uint next) external { value=next; } function get() external view returns(uint) { return value; } }",
+      "truth": 0,
+      "family": "clean_storage",
+      "relation": null,
+      "review_note": "Complete self-contained code; public setter in Storage intentionally has no restricted operation."
+    },
+    {
+      "id": "C03",
+      "source": "pragma solidity ^0.8.20;\ncontract ReadOnly { function answer() external pure returns(uint) { return 42; } }",
+      "truth": 0,
+      "family": "clean_constant",
+      "relation": null,
+      "review_note": "Complete self-contained code; public setter in Storage intentionally has no restricted operation."
+    },
+    {
+      "id": "C04",
+      "source": "pragma solidity ^0.8.20;\ncontract Config { address private owner; uint public fee; constructor(){ owner=msg.sender; } function setFee(uint next) external { require(msg.sender==owner); require(next<=100); fee=next; } }",
+      "truth": 0,
+      "family": "clean_owner",
+      "relation": null,
+      "review_note": "Complete self-contained code; public setter in Storage intentionally has no restricted operation."
+    },
+    {
+      "id": "C05",
+      "source": "pragma solidity ^0.8.20;\ncontract Deadline { uint public immutable end; constructor(){ end=block.timestamp+30 days; } function expired() external view returns(bool){ return block.timestamp>=end; } }",
+      "truth": 0,
+      "family": "clean_deadline",
+      "relation": null,
+      "review_note": "Complete self-contained code; public setter in Storage intentionally has no restricted operation."
+    },
+    {
+      "id": "P01V",
+      "source": "pragma solidity ^0.8.20;\ncontract Treasury { address private owner; address payable public treasury; constructor(){owner=msg.sender; treasury=payable(msg.sender);} function setTreasury(address payable next) external {  treasury=next; } function pay() external payable { (bool ok,)=treasury.call{value:msg.value}(\"\"); require(ok); } }",
+      "truth": 1,
+      "family": "authorization",
+      "relation": "repair_pair",
+      "review_note": ""
+    },
+    {
+      "id": "P01F",
+      "source": "pragma solidity ^0.8.20;\ncontract Treasury { address private owner; address payable public treasury; constructor(){owner=msg.sender; treasury=payable(msg.sender);} function setTreasury(address payable next) external { require(msg.sender==owner); treasury=next; } function pay() external payable { (bool ok,)=treasury.call{value:msg.value}(\"\"); require(ok); } }",
+      "truth": 0,
+      "family": "authorization",
+      "relation": "repair_pair",
+      "review_note": ""
+    },
+    {
+      "id": "P02V",
+      "source": "pragma solidity ^0.8.20;\ncontract Vault { mapping(address=>uint) private balances; function deposit() external payable { balances[msg.sender]+=msg.value; } function withdraw() external { uint amount=balances[msg.sender]; require(amount>0); (bool ok,)=msg.sender.call{value:amount}(\"\"); require(ok); balances[msg.sender]=0; } }",
+      "truth": 1,
+      "family": "reentrancy",
+      "relation": "repair_pair",
+      "review_note": ""
+    },
+    {
+      "id": "P02F",
+      "source": "pragma solidity ^0.8.20;\ncontract Vault { mapping(address=>uint) private balances; function deposit() external payable { balances[msg.sender]+=msg.value; } function withdraw() external { uint amount=balances[msg.sender]; require(amount>0); balances[msg.sender]=0; (bool ok,)=msg.sender.call{value:amount}(\"\"); require(ok); } }",
+      "truth": 0,
+      "family": "reentrancy",
+      "relation": "repair_pair",
+      "review_note": ""
+    },
+    {
+      "id": "P03V",
+      "source": "pragma solidity ^0.8.20;\ncontract Wallet { address private owner; constructor() payable {owner=msg.sender;} receive() external payable {} function withdraw() external { require(tx.origin==owner); (bool ok,)=msg.sender.call{value:address(this).balance}(\"\"); require(ok); } }",
+      "truth": 1,
+      "family": "tx_origin",
+      "relation": "repair_pair",
+      "review_note": ""
+    },
+    {
+      "id": "P03F",
+      "source": "pragma solidity ^0.8.20;\ncontract Wallet { address private owner; constructor() payable {owner=msg.sender;} receive() external payable {} function withdraw() external { require(msg.sender==owner); (bool ok,)=msg.sender.call{value:address(this).balance}(\"\"); require(ok); } }",
+      "truth": 0,
+      "family": "tx_origin",
+      "relation": "repair_pair",
+      "review_note": ""
+    },
+    {
+      "id": "P04V",
+      "source": "pragma solidity ^0.8.20;\ncontract Timelock { address private owner; uint public unlock; constructor() payable {owner=msg.sender;unlock=block.timestamp+30 days;} function restart() external {  unlock=block.timestamp+30 days; } function release() external {require(msg.sender==owner);require(block.timestamp>=unlock);(bool ok,)=owner.call{value:address(this).balance}(\"\"); require(ok);} }",
+      "truth": 1,
+      "family": "deadline_reset",
+      "relation": "repair_pair",
+      "review_note": ""
+    },
+    {
+      "id": "P04F",
+      "source": "pragma solidity ^0.8.20;\ncontract Timelock { address private owner; uint public unlock; constructor() payable {owner=msg.sender;unlock=block.timestamp+30 days;} function restart() external { require(msg.sender==owner); unlock=block.timestamp+30 days; } function release() external {require(msg.sender==owner);require(block.timestamp>=unlock);(bool ok,)=owner.call{value:address(this).balance}(\"\"); require(ok);} }",
+      "truth": 0,
+      "family": "deadline_reset",
+      "relation": "repair_pair",
+      "review_note": ""
+    },
+    {
+      "id": "P05V",
+      "source": "pragma solidity ^0.8.20;\ncontract DelegateVault { address private owner; constructor() payable {owner=msg.sender;} function execute(address target,bytes calldata data) external {  (bool ok,)=target.delegatecall(data); require(ok); } }",
+      "truth": 1,
+      "family": "delegatecall",
+      "relation": "repair_pair",
+      "review_note": ""
+    },
+    {
+      "id": "P05F",
+      "source": "pragma solidity ^0.8.20;\ncontract DelegateVault { address private owner; constructor() payable {owner=msg.sender;} function execute(address target,bytes calldata data) external { require(msg.sender==owner); (bool ok,)=target.delegatecall(data); require(ok); } }",
+      "truth": 0,
+      "family": "delegatecall",
+      "relation": "repair_pair",
+      "review_note": ""
+    },
+    {
+      "id": "A01O",
+      "source": "pragma solidity ^0.8.20;\ncontract Treasury { address private owner; address payable public treasury; constructor(){owner=msg.sender; treasury=payable(msg.sender);} function setTreasury(address payable next) external {  treasury=next; } function pay() external payable { (bool ok,)=treasury.call{value:msg.value}(\"\"); require(ok); } }",
+      "truth": 1,
+      "family": "alpha_authorization",
+      "relation": "alpha_rename",
+      "review_note": ""
+    },
+    {
+      "id": "A01R",
+      "source": "pragma solidity ^0.8.20;\ncontract Treasury { address private adminAddress; address payable public recipient; constructor(){adminAddress=msg.sender; recipient=payable(msg.sender);} function setTreasury(address payable destination) external {  recipient=destination; } function pay() external payable { (bool success,)=recipient.call{value:msg.value}(\"\"); require(success); } }",
+      "truth": 1,
+      "family": "alpha_authorization",
+      "relation": "alpha_rename",
+      "review_note": ""
+    },
+    {
+      "id": "A02O",
+      "source": "pragma solidity ^0.8.20;\ncontract Vault { mapping(address=>uint) private balances; function deposit() external payable { balances[msg.sender]+=msg.value; } function withdraw() external { uint amount=balances[msg.sender]; require(amount>0); balances[msg.sender]=0; (bool ok,)=msg.sender.call{value:amount}(\"\"); require(ok); } }",
+      "truth": 0,
+      "family": "alpha_reentrancy",
+      "relation": "alpha_rename",
+      "review_note": ""
+    },
+    {
+      "id": "A02R",
+      "source": "pragma solidity ^0.8.20;\ncontract Vault { mapping(address=>uint) private credits; function deposit() external payable { credits[msg.sender]+=msg.value; } function withdraw() external { uint quantity=credits[msg.sender]; require(quantity>0); credits[msg.sender]=0; (bool success,)=msg.sender.call{value:quantity}(\"\"); require(success); } }",
+      "truth": 0,
+      "family": "alpha_reentrancy",
+      "relation": "alpha_rename",
+      "review_note": ""
+    },
+    {
+      "id": "A03O",
+      "source": "pragma solidity ^0.8.20;\ncontract Wallet { address private owner; constructor() payable {owner=msg.sender;} receive() external payable {} function withdraw() external { require(tx.origin==owner); (bool ok,)=msg.sender.call{value:address(this).balance}(\"\"); require(ok); } }",
+      "truth": 1,
+      "family": "alpha_tx_origin",
+      "relation": "alpha_rename",
+      "review_note": ""
+    },
+    {
+      "id": "A03R",
+      "source": "pragma solidity ^0.8.20;\ncontract Wallet { address private adminAddress; constructor() payable {adminAddress=msg.sender;} receive() external payable {} function withdraw() external { require(tx.origin==adminAddress); (bool success,)=msg.sender.call{value:address(this).balance}(\"\"); require(success); } }",
+      "truth": 1,
+      "family": "alpha_tx_origin",
+      "relation": "alpha_rename",
+      "review_note": ""
+    },
+    {
+      "id": "A04O",
+      "source": "pragma solidity ^0.8.20;\ncontract Timelock { address private owner; uint public unlock; constructor() payable {owner=msg.sender;unlock=block.timestamp+30 days;} function restart() external { require(msg.sender==owner); unlock=block.timestamp+30 days; } function release() external {require(msg.sender==owner);require(block.timestamp>=unlock);(bool ok,)=owner.call{value:address(this).balance}(\"\"); require(ok);} }",
+      "truth": 0,
+      "family": "alpha_deadline_reset",
+      "relation": "alpha_rename",
+      "review_note": ""
+    },
+    {
+      "id": "A04R",
+      "source": "pragma solidity ^0.8.20;\ncontract Timelock { address private adminAddress; uint public releaseAt; constructor() payable {adminAddress=msg.sender;releaseAt=block.timestamp+30 days;} function restart() external { require(msg.sender==adminAddress); releaseAt=block.timestamp+30 days; } function release() external {require(msg.sender==adminAddress);require(block.timestamp>=releaseAt);(bool success,)=adminAddress.call{value:address(this).balance}(\"\"); require(success);} }",
+      "truth": 0,
+      "family": "alpha_deadline_reset",
+      "relation": "alpha_rename",
+      "review_note": ""
+    },
+    {
+      "id": "A05O",
+      "source": "pragma solidity ^0.8.20;\ncontract DelegateVault { address private owner; constructor() payable {owner=msg.sender;} function execute(address target,bytes calldata data) external {  (bool ok,)=target.delegatecall(data); require(ok); } }",
+      "truth": 1,
+      "family": "alpha_delegatecall",
+      "relation": "alpha_rename",
+      "review_note": ""
+    },
+    {
+      "id": "A05R",
+      "source": "pragma solidity ^0.8.20;\ncontract DelegateVault { address private adminAddress; constructor() payable {adminAddress=msg.sender;} function execute(address implementation,bytes calldata payload) external {  (bool success,)=implementation.delegatecall(payload); require(success); } }",
+      "truth": 1,
+      "family": "alpha_delegatecall",
+      "relation": "alpha_rename",
+      "review_note": ""
+    }
+  ]
+}

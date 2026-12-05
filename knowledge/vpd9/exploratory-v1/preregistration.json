@@ -1,0 +1,19 @@
+{
+  "status": "exploratory_historical_alert_rates",
+  "primary_tool": "mythril",
+  "selection_reason": "Explicit raw success=true/error=null/issues-list evidence; other tools use weaker completion heuristics or lack positive completion evidence. Selected without model outcomes.",
+  "dedup_policy": "Connected components under exact raw, exact lexical and valid conservative AST hashes; retain lowest source ID among structurally parsed, overlap-free members, independently of alerts or run success.",
+  "overlap_policy": "Union of all observed evaluation raw/lexical/AST overlaps, propagated through connected reference families; no project-separation guarantee.",
+  "denominator": "Deduplicated retained sources with positive tool-level run success evidence; NOT category-supported runs. Enabled checks and exact builds remain unknown.",
+  "conditions": [
+    "baseline",
+    "neutral",
+    "categories",
+    "rates",
+    "permuted"
+  ],
+  "seed": 20261205,
+  "evaluation": "exposed Dev250, not blind holdout",
+  "model_calls": 0,
+  "authorization": "User explicitly approved separate exploratory track; strict scientific gates remain unchanged. User will choose and execute a local model."
+}
