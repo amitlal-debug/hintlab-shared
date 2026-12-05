@@ -21,7 +21,7 @@ def bind_result_server(database, preferred_port):
     try:
         return ThreadingHTTPServer(('127.0.0.1', preferred_port), handler)
     except OSError as exc:
-        if (exc.errno != errno.EADDRINUSE and getattr(exc, 'winerror', None) != 10048) or preferred_port == 0:
+        if (exc.errno != errno.EADDRINUSE and getattr(exc, 'winerror', None) not in (10048, 10013)) or preferred_port == 0:
             raise
         server = ThreadingHTTPServer(('127.0.0.1', 0), handler)
         print(f'Port {preferred_port} is occupied; previous portal preserved. '

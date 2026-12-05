@@ -3,6 +3,7 @@ from pathlib import Path
 import socket
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
 from scripts.run_vpd9_exploratory import bind_result_server
 
 
@@ -19,6 +20,15 @@ class ResultPortTests(unittest.TestCase):
                     pass
             finally:
                 server.server_close()
+
+    def test_windows_exclusive_listener_error_uses_an_ephemeral_port(self):
+        error=PermissionError('Windows exclusive listener conflict')
+        error.winerror=10013
+        fallback=Mock(server_port=23456)
+        with patch('http.server.ThreadingHTTPServer', side_effect=[error,fallback]) as server:
+            result=bind_result_server(Path('unused-fixture.sqlite3'),8791)
+        self.assertIs(result,fallback)
+        self.assertEqual(server.call_args_list[1].args[0],('127.0.0.1',0))
 
     def test_automatic_port_binds_without_precheck_race(self):
         with tempfile.TemporaryDirectory() as d:
