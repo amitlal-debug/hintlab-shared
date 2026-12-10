@@ -14,7 +14,7 @@ def main():
  if a.cooldown<0:raise ValueError('Invalid cooldown')
  engines=a.engines.split(',')
  if not engines or len(set(engines))!=len(engines)or any(e not in IDS for e in engines):raise ValueError('Unknown or duplicate engines')
- prepared=json.loads(a.prepared.read_text());records=prepared['records'];bundles={r['contract_id']:r['bundles']for r in prepared['prepared']}
+ prepared=json.loads(a.prepared.read_text(encoding='utf-8'));records=prepared['records'];bundles={r['contract_id']:r['bundles']for r in prepared['prepared']}
  if 'audit_dictionary' in engines:
   for file,checksum in prepared['fingerprints'].items():
    if er.digest((ROOT/file).read_bytes())!=checksum:raise ValueError('Changed audit retrieval preparation source: '+file)
@@ -35,13 +35,13 @@ def main():
          'inference':{'layout':'split_roles'if is_causal else f'existing_{spec_backend}','do_sample':False if is_causal else None,'repetition_penalty':1.0 if is_causal else None,'max_new_tokens':8 if is_causal else None},
          'development_only':True,'labels_changed':False}
  if a.resume:
-  frozen=json.loads(manifest.read_text())
+  frozen=json.loads(manifest.read_text(encoding='utf-8'))
   for k in ['model_id','arms','prepared_sha256','fingerprints']:
    if config[k]!=frozen[k]:raise ValueError('Changed resume '+k)
   config=frozen
  else:
   if manifest.exists():raise ValueError('Existing workflow, use resume or a new output')
-  manifest.write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n')
+  manifest.write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
   for file in fingerprints:
    dest=out/'source-snapshots'/file;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes((ROOT/file).read_bytes())
  from sync_results import client_from_config
@@ -49,7 +49,7 @@ def main():
  from portal_reports import portable_report
  client=None if a.no_sync else client_from_config();owner=client.username if client else'local';er.init_db(dbpath)
  expfile=out/'experiments.json'
- if a.resume and expfile.exists():experiments=json.loads(expfile.read_text())
+ if a.resume and expfile.exists():experiments=json.loads(expfile.read_text(encoding='utf-8'))
  else:
   experiments={}
   for arm in arms:
@@ -68,7 +68,7 @@ def main():
    except Exception as exc:print('SYNC_PENDING',type(exc).__name__,flush=True)
  journal=out/'inferences.jsonl';done={}
  if journal.exists():
-  for line in journal.read_text().splitlines():
+  for line in journal.read_text(encoding='utf-8').splitlines():
    r=json.loads(line);done[(r['contract_id'],r['arm'])]=r
  if a.resume:
   # Recover a crash between durable journal write and database persistence.
@@ -84,6 +84,12 @@ def main():
   resolved={'backend':handle['backend'],'spec':handle['spec'],'load_ms':(time.perf_counter()-t)*1000}
   if use_diag:resolved.update(device=str(handle['model'].device),dtype=str(handle['model'].dtype),generation_config=handle['model'].generation_config.to_dict())
   (out/'resolved-model.json').write_text(json.dumps(resolved,indent=2)+'\n');print('MODEL',a.model,resolved['backend'],flush=True)
+  # Preflight all full prompts before inference on causal LMs, without truncation or model calls.
+  if use_diag:
+   for rec in records:
+    source=Path(rec['path']).read_text(encoding='utf-8')
+    for arm in ['baseline',*arms]:hf_diagnostics.format_input(handle['tokenizer'],source,'split_roles',None if arm=='baseline'else bundles[rec['contract_id']][arm]['metadata'])
+   print('PREFLIGHT_ALL_FULL_INPUTS_OK',flush=True)
   with journal.open('a')as stream:
    for i,rec in enumerate(records):
     source=Path(rec['path']).read_text(encoding='utf-8');order=['baseline',*arms];off=i%len(order);order=order[off:]+order[:off]
@@ -124,6 +130,6 @@ def main():
   if torch.backends.mps.is_available():torch.mps.empty_cache()
  sync()
  for arm,e in experiments.items():
-  data=experiment_data(dbpath,e['id']);(out/(arm+'-portal.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n');(out/(arm+'-report.html')).write_text(portable_report(data))
+  data=experiment_data(dbpath,e['id']);(out/(arm+'-portal.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');(out/(arm+'-report.html')).write_text(portable_report(data),encoding='utf-8')
  print('COMPLETE',len(done),'actual unique inferences',flush=True)
 if __name__=='__main__':main()

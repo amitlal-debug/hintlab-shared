@@ -101,7 +101,9 @@ class ExploratoryGateTests(unittest.TestCase):
 
 class ExploratoryPairedTests(unittest.TestCase):
     @classmethod
-    def setUpClass(cls):cls.tok=tokenizer()
+    def setUpClass(cls):
+        try: cls.tok = tokenizer()
+        except (ImportError, OSError) as exc: raise unittest.SkipTest('Optional locally cached tokenizer unavailable: '+type(exc).__name__)
 
     def test_real_tokenizer_paired_mock_errors_metrics_and_no_label_leak(self):
         with tempfile.TemporaryDirectory() as d:

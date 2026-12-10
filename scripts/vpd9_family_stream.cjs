@@ -9,7 +9,7 @@ const readline = require('readline');
 const original = fs.readFileSync(path.join(__dirname, 'normalize_solidity_families.cjs'), 'utf8');
 const boundary = original.indexOf("const input=JSON.parse(fs.readFileSync(0,'utf8'))");
 if (boundary < 0) throw new Error('Existing normalizer interface changed');
-const normalize = new Function('require', 'process', original.slice(0, boundary) + '\nreturn normalize;')(require, process);
+const normalize = new Function('require', 'process', '__dirname', original.slice(0, boundary) + '\nreturn normalize;')(require, process, __dirname);
 const digest = s => crypto.createHash('sha256').update(s).digest('hex');
 const rl = readline.createInterface({input: process.stdin, crlfDelay: Infinity});
 rl.on('line', line => {

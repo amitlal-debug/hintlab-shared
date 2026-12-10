@@ -38,7 +38,8 @@ class ExperimentGateTests(unittest.TestCase):
 class OfflineExperimentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tok = tokenizer()
+        try: cls.tok = tokenizer()
+        except (ImportError, OSError) as exc: raise unittest.SkipTest('Optional locally cached tokenizer unavailable: '+type(exc).__name__)
 
     def test_source_only_backend_paired_database_frozen_prompts_and_errors(self):
         import experiment_runner as er

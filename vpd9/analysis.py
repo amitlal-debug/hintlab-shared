@@ -25,7 +25,7 @@ def analyze(output):
                 r['score'] = None
         return enrich_metrics(er.summarize(rr,planned))
     baseline = groups['baseline']
-    result = {'status':prepared['scientific_status'],'cohort':'exposed Dev250 development, not blind holdout',
+    result = {'status':prepared['scientific_status'],'cohort':'exposed development sources, not blind holdout',
         'project_separation_verified':False,'synthetic_mock':all(r.get('synthetic_mock') for r in rows),
         'unique_source_count':len(prepared['records']),'unique_inference_count':len(rows),
         'all_conditions_valid_intersection':len(common),'conditions':{},

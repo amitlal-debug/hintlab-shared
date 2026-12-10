@@ -288,6 +288,86 @@
       "positive_f1_before": 0.5321100917431193,
       "positive_f1_after": 0.5048543689320388
     },
-    "report": "docs/VPD9_IMPROVEMENT_REVIEW_2026-12-05.md"
-  }
+    "report": "docs/VPD9_IMPROVEMENT_REVIEW_2026-12-05.md",
+    "development_200": {
+      "model": "Mistral-7B",
+      "presentation": "priority-v2",
+      "n": 200,
+      "actual_model_calls": 1000,
+      "positive_f1_before": 0.570281124497992,
+      "positive_f1_after": 0.5701754385964912,
+      "macro_f1_before": 0.4308,
+      "macro_f1_after": 0.5002,
+      "fpr_before": 0.8018018018018018,
+      "fpr_after": 0.6666666666666666,
+      "repairs": 17,
+      "harms": 8,
+      "invalid_outputs_by_arm": {
+        "neutral": 2
+      },
+      "experiment_id": "exp-6cec9dd21756",
+      "evaluation_161_status": "completed"
+    },
+    "evaluation_161": {
+      "planned": 161,
+      "common_valid": 161,
+      "actual_model_calls": 1610,
+      "invalid_outputs": 0,
+      "baseline_verdict_drift": 0,
+      "passes_candidate_improvement_rule": false,
+      "overall_success": false,
+      "decision": "Retain priority-v2 as exploratory reference; do not promote v3; no more tuning on this evaluation cohort.",
+      "versions": {
+        "v2": {
+          "presentation": "priority-v2",
+          "rates": {
+            "f1_positive": 0.6764705882352942,
+            "macro_f1": 0.5585742771684945,
+            "mcc": 0.1824096532436053,
+            "recall": 0.8214285714285714,
+            "precision": 0.575,
+            "fpr": 0.6623376623376623,
+            "tp": 69,
+            "fp": 51,
+            "tn": 26,
+            "fn": 15
+          },
+          "direct_rates_vs_permuted": {
+            "rates_only_correct": 7,
+            "permuted_only_correct": 4,
+            "paired": 161
+          },
+          "passes_rates_contribution_rule": false
+        },
+        "candidate": {
+          "presentation": "partial-scope-v3",
+          "rates": {
+            "f1_positive": 0.6761904761904762,
+            "macro_f1": 0.5345238095238095,
+            "mcc": 0.15859120902415433,
+            "recall": 0.8452380952380952,
+            "precision": 0.5634920634920635,
+            "fpr": 0.7142857142857143,
+            "tp": 71,
+            "fp": 55,
+            "tn": 22,
+            "fn": 13
+          },
+          "direct_rates_vs_permuted": {
+            "rates_only_correct": 3,
+            "permuted_only_correct": 2,
+            "paired": 161
+          },
+          "passes_rates_contribution_rule": true
+        }
+      },
+      "experiment_ids": {
+        "evaluation-v2": "exp-a1ac0648379a",
+        "evaluation-candidate": "exp-00b580905528"
+      },
+      "review": "docs/VPD9_ROUND2_REVIEW_2026-12-06.md"
+    }
+  },
+  "actual_model_calls_scope": "strict_scientific_track_only",
+  "portal_deployed": true
 }

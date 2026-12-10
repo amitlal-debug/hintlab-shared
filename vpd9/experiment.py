@@ -22,7 +22,7 @@ LOCAL_MODELS = tuple(range(1, 11))
 FINGERPRINT_FILES = ('vpd9/core.py', 'vpd9/experiment.py', 'vpd9/study.py',
                      'hf_diagnostics.py', 'model_handler.py', 'experiment_runner.py',
                      'scripts/run_vpd9_experiment.py', 'vpd9/exploratory.py',
-                     'vpd9/analysis.py', 'scripts/run_vpd9_exploratory.py', 'vpd9/presentation.py')
+                     'vpd9/analysis.py', 'scripts/run_vpd9_exploratory.py', 'vpd9/presentation.py', 'vpd9/partial_scope.py')
 
 
 def fingerprints():
@@ -111,7 +111,7 @@ def prepare_exploratory(records, config, model_id, revision=None, *, tokenizer_f
 
 
 def _prepare(records, config, model_id, revision, *, tokenizer_factory, track, presentation='v1'):
-    if presentation not in ('v1', 'priority-v2') or (track != 'exploratory' and presentation != 'v1'):
+    if presentation not in ('v1', 'priority-v2', 'partial-scope-v3') or (track != 'exploratory' and presentation != 'v1'):
         raise ValueError('Unknown or non-exploratory presentation')
     renderer, version = render, VERSION
     if track == 'exploratory':
@@ -121,6 +121,9 @@ def _prepare(records, config, model_id, revision, *, tokenizer_factory, track, p
         if presentation == 'priority-v2':
             from .presentation import render_priority, VERSION as priority_version
             renderer, version = render_priority, priority_version
+        if presentation == 'partial-scope-v3':
+            from .partial_scope import render_partial_scope, VERSION as partial_version
+            renderer, version = render_partial_scope, partial_version
     else:
         data = load_verified(config)  # Strict path unchanged; no fallback.
     if model_id not in LOCAL_MODELS:

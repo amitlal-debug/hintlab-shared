@@ -21,7 +21,7 @@ def bind_result_server(database, preferred_port):
     try:
         return ThreadingHTTPServer(('127.0.0.1', preferred_port), handler)
     except OSError as exc:
-        if exc.errno != errno.EADDRINUSE or preferred_port == 0:
+        if (exc.errno != errno.EADDRINUSE and getattr(exc, 'winerror', None) not in (10048, 10013)) or preferred_port == 0:
             raise
         server = ThreadingHTTPServer(('127.0.0.1', 0), handler)
         print(f'Port {preferred_port} is occupied; previous portal preserved. '
@@ -33,7 +33,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dictionary',type=Path,required=True)
     p.add_argument('--dictionary-sha256',required=True)
-    p.add_argument('--presentation', choices=('v1','priority-v2'), default='v1', help='Frozen presentation candidate; original v1 remains the default')
+    p.add_argument('--presentation', choices=('v1','priority-v2','partial-scope-v3'), default='v1', help='Frozen presentation candidate; original v1 remains the default')
     p.add_argument('--model',type=int,choices=LOCAL_MODELS,default=2)
     p.add_argument('--dataset',choices=['dev250','ben500','all','zenodo_defi','all_datasets'],default='dev250')
     p.add_argument('--revision',default=None)

@@ -1,3 +1,4 @@
 # Frozen datasets and VPD9 artifacts retain identical bytes/checksums across Windows and Unix.
 datasets/** -text whitespace=cr-at-eol
-knowledge/vpd9/** -text whitespace=cr-at-eol
+knowledge/vpd9/** -text
+research_artifacts/vpd9-round2-20261205/** -text
