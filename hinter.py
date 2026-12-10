@@ -157,6 +157,46 @@ METADATA_REGISTRY: Dict[int, Dict[str, str]] = {
             "without code-specific predictions, retrieval, or truth labels."
         ),
     },
+    5: {
+        "key": "micro_trace",
+        "name": "MicroTrace Lexical AST Trace",
+        "description": (
+            "Extracts a compact line-numbered lexical trace of guards, operations, "
+            "state writes, and modifiers from the highest-priority functions."
+        ),
+    },
+    6: {
+        "key": "state_guard_matrix",
+        "name": "StateGuardMatrix Entry-Point Map",
+        "description": (
+            "Maps local state declarations to externally reachable functions, "
+            "modifiers, and observed guard statements."
+        ),
+    },
+    7: {
+        "key": "contrastive_foil",
+        "name": "ContrastiveFoil Conditional Contrasts",
+        "description": (
+            "Detects up to two high-risk syntactic triggers and presents side-by-side "
+            "risk vs. benign contrasting review conditions."
+        ),
+    },
+    8: {
+        "key": "audit_dictionary",
+        "name": "Audit Dictionary Pattern Cards",
+        "description": (
+            "Routes syntax-gated offline audit reference cards when matching "
+            "Solidity patterns are observed."
+        ),
+    },
+    9: {
+        "key": "vpd9_reference",
+        "name": "VPD9 Historical Mythril Priority Reference",
+        "description": (
+            "Appends a fixed contract-independent reference table of historical "
+            "SmartBugs-Wild Mythril alert frequencies."
+        ),
+    },
 }
 
 
@@ -655,16 +695,54 @@ def normalize_metadata_selection(
 
     if 0 in selected:
         if len(set(selected)) > 1:
-            raise ValueError("Cannot combine 0 (no hints) with metadata types 1-4.")
+            raise ValueError("Cannot combine 0 (no hints) with metadata types 1-9.")
         return []
 
     deduped: List[int] = []
     for mid in selected:
         if mid not in METADATA_REGISTRY:
-            raise ValueError(f"Metadata type ID must be 0 or in 1-4, got: {mid!r}")
+            raise ValueError(f"Metadata type ID must be 0 or in 1-9, got: {mid!r}")
         if mid not in deduped:
             deduped.append(mid)
     return deduped
+
+
+_VPD9_CACHE: Dict[str, Any] = {}
+_AUDIT_ALLOWED_CACHE: Optional[set] = None
+
+
+def _approx_token_counter():
+    return lambda s: max(1, (len(s) + 2) // 3)
+
+
+def _get_audit_allowed_ids() -> Optional[set]:
+    global _AUDIT_ALLOWED_CACHE
+    if _AUDIT_ALLOWED_CACHE is None:
+        screen_path = Path(__file__).resolve().parent / "knowledge" / "audit_dictionary" / "source-screen.json"
+        if screen_path.is_file():
+            data = json.loads(screen_path.read_text(encoding="utf-8"))
+            _AUDIT_ALLOWED_CACHE = set(data.get("allowed_entry_ids", []))
+        else:
+            _AUDIT_ALLOWED_CACHE = set()
+    return _AUDIT_ALLOWED_CACHE or None
+
+
+def _render_vpd9_hint(contract_code: str, presentation: str = "priority-v2") -> str:
+    from dataclasses import replace
+    from vpd9.core import FrozenConfig, sha
+    from vpd9.exploratory import load_exploratory, render_exploratory
+    from vpd9.presentation import render_priority
+
+    if not _VPD9_CACHE:
+        dict_path = Path(__file__).resolve().parent / "knowledge" / "vpd9" / "exploratory-v1" / "dictionary.json"
+        cfg = FrozenConfig(str(dict_path.resolve()), sha(dict_path.read_bytes()), "mythril", seed=20261205)
+        _VPD9_CACHE["cfg"] = cfg
+        _VPD9_CACHE["data"] = load_exploratory(cfg)
+    cfg = replace(_VPD9_CACHE["cfg"], condition="rates")
+    renderer = render_priority if presentation == "priority-v2" else render_exploratory
+    code_for_vpd = contract_code if contract_code.strip() else "// empty"
+    bundle = renderer(code_for_vpd, _VPD9_CACHE["data"], cfg, _approx_token_counter())
+    return str(bundle.get("metadata", {}).get("vpd9_reference", "")).strip()
 
 
 def generate_hints(
@@ -673,6 +751,8 @@ def generate_hints(
     smartbert_model_path: Optional[str] = None,
     device: Optional[str] = None,
     security_card: Optional[dict] = None,
+    vpd_presentation: str = "priority-v2",
+    seed: int = 42,
 ) -> Dict[str, Any]:
     """Generate selected metadata for a Solidity contract.
 
@@ -681,12 +761,18 @@ def generate_hints(
     contract_code : str
         Full Solidity source code.
     metadata_types : int | str | Sequence[int]
-        Which metadata type(s) to generate: ``1`` through ``4``, ``"1,2"``,
+        Which metadata type(s) to generate: ``1`` through ``9``, ``"2,4,6,7,8"``,
         ``"all"``, or a sequence. The default is still ``(1, 2, 3)``.
     smartbert_model_path : str | None
         Optional path to a SmartBERT checkpoint (used when type 1 is selected).
     device : str | None
         Optional torch device override for SmartBERT.
+    security_card : dict | None
+        Optional explicit Hint 4 fixed security card payload.
+    vpd_presentation : str
+        VPD9 rendering profile when type 9 is selected (``"priority-v2"`` or ``"v1"``).
+    seed : int
+        Deterministic seed for Hint 8 control/selection reproducibility.
 
     Returns
     -------
@@ -695,6 +781,19 @@ def generate_hints(
     """
     selected = normalize_metadata_selection(metadata_types)
     hints: Dict[str, Any] = {}
+
+    rh_extraction = None
+    rh_mod = None
+    tok_counter = _approx_token_counter()
+    if any(m in (5, 6, 7) for m in selected):
+        import research_hints as rh_mod  # lazy import to keep Hint 4 dependency-free
+        try:
+            rh_extraction = rh_mod.extract(contract_code)
+            rh_mod.verify_quotes(contract_code, rh_extraction)
+        except Exception:
+            rh_extraction = {"parser_mode": "unparsed", "functions": [], "contracts": [], "pragma": []}
+
+    _RH_ENGINES = {5: "micro_trace", 6: "state_guard_matrix", 7: "contrastive_foil"}
 
     for mid in selected:
         key = METADATA_REGISTRY[mid]["key"]
@@ -710,6 +809,20 @@ def generate_hints(
             val = hint_state_and_value_flow_map(contract_code)
         elif mid == 4:
             val = validate_security_card(security_card) if security_card is not None else hint_fixed_security_knowledge(contract_code)
+        elif mid in _RH_ENGINES:
+            eng = _RH_ENGINES[mid]
+            bundle = rh_mod.generate(rh_extraction, eng, tok_counter, 650)
+            val = bundle.get("metadata", {}).get(eng, "")
+        elif mid == 8:
+            import audit_dictionary as ad
+            try:
+                ex_ad = ad.extract(contract_code)
+            except Exception:
+                ex_ad = {"parser_mode": "unparsed", "functions": [], "state_declarations": [], "audit_calls": []}
+            bundle, _ = ad.generate(contract_code, ex_ad, tok_counter, 650, _get_audit_allowed_ids(), seed)
+            val = bundle.get("metadata", {}).get("audit_dictionary") or {}
+        elif mid == 9:
+            val = _render_vpd9_hint(contract_code, presentation=vpd_presentation)
         else:
             val = {}
         if val:

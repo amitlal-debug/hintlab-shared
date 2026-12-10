@@ -30,7 +30,7 @@ def preflight(tok, source, metadata):
     n = int(encoded['input_ids'].shape[1])
     if n + 8 > 4096:
         raise ValueError('Full rendered chat plus generation reserve exceeds 4096; no truncation')
-    if source not in messages[1]['content']:
+    if source not in messages[-1]['content']:
         raise ValueError('Original full code missing from prompt')
     return {'messages': messages, 'rendered_prompt': text, 'prompt_sha256': sha(text.encode()),
             'prompt_tokens': n, 'generation_reserve': 8, 'input_truncated': False,

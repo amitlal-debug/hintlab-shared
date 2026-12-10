@@ -71,6 +71,10 @@ def read_predictions(db, run_id):
     return [json.loads(r[0]) for r in db.execute("SELECT payload FROM predictions WHERE run_id=? ORDER BY contract_id",(run_id,))]
 
 
+def row_dataset(row):
+    return row.get("source_dataset") or row.get("dataset") or "default"
+
+
 def filter_rows(rows, project="", vulnerability=""):
     return [r for r in rows if (not project or r.get("project")==project) and
             (not vulnerability or vulnerability in r.get("vulnerability_types", ""))]
@@ -85,7 +89,7 @@ def experiment_data(path, experiment_id, project="", vulnerability=""):
         config = json.loads(exp["config"])
         name,fallback=experiment_name(db,experiment_id,config)
         result = {"id":exp["id"],"name":name,"default_name":fallback,"created_at":exp["created_at"],"config":{k:v for k,v in config.items() if k!="records"},
-                  "runs":[],"pairs":[],"projects":[],"vulnerability_types":[]}
+                  "runs":[],"pairs":[],"projects":[],"vulnerability_types":[],"datasets":[]}
         rows_by_run, all_rows = {}, []
         for run in db.execute("SELECT * FROM runs WHERE experiment_id=? ORDER BY model_id,condition",(experiment_id,)):
             full = read_predictions(db,run["id"])
@@ -102,14 +106,31 @@ def experiment_data(path, experiment_id, project="", vulnerability=""):
             result["runs"].append({**dict(run),"details":json.loads(run["details"]),"metrics":metrics})
         result["projects"]=sorted({r.get("project","") for r in all_rows})
         result["vulnerability_types"]=sorted({r.get("vulnerability_types","") for r in all_rows if r.get("vulnerability_types")})
+        result["datasets"]=sorted({row_dataset(r) for r in all_rows})
         for model in sorted({r["model_id"] for r in result["runs"]}):
             runs={r["condition"]:r for r in result["runs"] if r["model_id"]==model}
             if {"without_hint","with_hint"}.issubset(runs):
                 a,b=runs["without_hint"],runs["with_hint"]
-                pair=paired_comparison(rows_by_run[a["id"]],rows_by_run[b["id"]])
+                before_rows,after_rows=rows_by_run[a["id"]],rows_by_run[b["id"]]
+                pair=paired_comparison(before_rows,after_rows)
                 pair['before']=enrich_metrics(pair['before'])
                 pair['after']=enrich_metrics(pair['after'])
-                result["pairs"].append({"model_id":model,"model_name":a["model_name"],"before_run":a["id"],"after_run":b["id"],**pair})
+                ds_names=sorted({row_dataset(r) for r in before_rows+after_rows})
+                by_dataset={}
+                for ds in ds_names:
+                    sb=[r for r in before_rows if row_dataset(r)==ds]
+                    sa=[r for r in after_rows if row_dataset(r)==ds]
+                    sp=paired_comparison(sb,sa)
+                    by_dataset[ds]={
+                        "paired":sp["paired"],"excluded":sp["excluded"],
+                        "repairs":sp["repairs"],"harms":sp["harms"],
+                        "same_correct":sum(x["kind"]=="same_correct" for x in sp["examples"]),
+                        "same_wrong":sum(x["kind"]=="same_wrong" for x in sp["examples"]),
+                        "delta_f1":sp["delta_f1"],
+                        "before":enrich_metrics(sp["before"]),
+                        "after":enrich_metrics(sp["after"]),
+                    }
+                result["pairs"].append({"model_id":model,"model_name":a["model_name"],"before_run":a["id"],"after_run":b["id"],"by_dataset":by_dataset,**pair})
         return result
 
 

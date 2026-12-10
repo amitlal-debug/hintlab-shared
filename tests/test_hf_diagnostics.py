@@ -29,5 +29,19 @@ class InputTests(unittest.TestCase):
    self.assertIn('Is this contract vulnerable? (yes/no):',messages[-1]['content'])
    self.assertEqual(messages[0]['role'],'user' if layout=='legacy_user' else 'system')
   with self.assertRaisesRegex(ValueError,'Full source'):d.format_input(tok,'x'*12001,'legacy_user')
+ def test_split_roles_folds_system_when_template_rejects_system_role(self):
+  import types,json
+  tok=Mock();tok.chat_template='gemma-no-system'
+  def apply_tpl(messages,**kw):
+   if any(m['role']=='system' for m in messages):raise ValueError('System role not supported')
+   return json.dumps(messages)
+  tok.apply_chat_template.side_effect=apply_tpl
+  tok.return_value={'input_ids':types.SimpleNamespace(shape=(1,25))}
+  source='contract GemmaCheck {}'
+  messages,text,inputs,special=d.format_input(tok,source,'split_roles')
+  self.assertEqual(len(messages),1)
+  self.assertEqual(messages[0]['role'],'user')
+  self.assertIn(source,messages[0]['content'])
+  self.assertIn(d.INSTRUCTIONS,messages[0]['content'])
 
 if __name__=='__main__':unittest.main()

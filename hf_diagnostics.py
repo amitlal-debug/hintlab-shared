@@ -41,7 +41,12 @@ def format_input(tokenizer,source,layout,metadata=None):
  elif layout=='split_roles':messages=[{'role':'system','content':INSTRUCTIONS},{'role':'user','content':state+"\n\nIs this contract vulnerable? (yes/no):"}]
  else:raise ValueError('Unknown diagnostic prompt layout')
  if not getattr(tokenizer,'chat_template',None):raise ValueError('Diagnostic comparison requires an explicit supported chat template')
- text=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=True)
+ try:
+  text=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=True)
+ except Exception:
+  if layout!='split_roles':raise
+  messages=[{'role':'user','content':INSTRUCTIONS+"\n\n"+state+"\n\nIs this contract vulnerable? (yes/no):"}]
+  text=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=True)
  # Legacy exactly matches historical tokenization; split format follows HF guidance.
  add_special_tokens=layout=='legacy_user'
  encoded=tokenizer(text,return_tensors='pt',truncation=False,add_special_tokens=add_special_tokens)

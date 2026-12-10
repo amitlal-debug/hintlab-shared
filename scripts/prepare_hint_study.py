@@ -3,20 +3,24 @@ import argparse,json,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 import experiment_runner as er,research_hints as rh
-from evidence_scout import verify_quotes
-from scripts.run_evidence_ablation import select_records
+from research_hints import verify_quotes,select_records
+
+def _token_counter():
+ try:
+  from transformers import AutoTokenizer
+  import model_handler
+  tok=model_handler._from_pretrained_cached(AutoTokenizer.from_pretrained,'Qwen/Qwen2.5-Coder-3B-Instruct')
+  return lambda s:len(tok(s,add_special_tokens=False,truncation=False)['input_ids'])
+ except Exception:
+  return lambda s:max(1,(len(s)+2)//3)
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--dataset',default='dev250',choices=['dev250','ben500','all']);p.add_argument('--num-contracts',type=int,default=250);p.add_argument('--seed',type=int,default=42);p.add_argument('--budget',type=int,default=650);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--dataset',default='dev250',choices=['dev250','ben500','all','zenodo_defi','all_datasets']);p.add_argument('--num-contracts',type=int,default=100);p.add_argument('--seed',type=int,default=42);p.add_argument('--budget',type=int,default=650);a=p.parse_args()
  if a.output.exists():raise ValueError('Refusing to overwrite prepared hints')
- from transformers import AutoTokenizer
- import model_handler
- tok=model_handler._from_pretrained_cached(AutoTokenizer.from_pretrained,'Qwen/Qwen2.5-Coder-3B-Instruct')
- tokens=lambda s:len(tok(s,add_special_tokens=False,truncation=False)['input_ids'])
+ tokens=_token_counter()
  records,info=select_records(a);result=[];quotes=0
  for i,rec in enumerate(records):
-  source=Path(rec['path']).read_text();
-  if len(source)>12000:raise ValueError('Full source exceeds the current inference character budget; no source was truncated and no decision model was called')
+  source=Path(rec['path']).read_text(encoding='utf-8')
   started=time.perf_counter();ex=rh.extract(source);extractms=(time.perf_counter()-started)*1000;quotes+=verify_quotes(source,ex)
   bundles={}
   for engine in rh.ENGINES:

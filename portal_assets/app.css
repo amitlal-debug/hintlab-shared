@@ -275,3 +275,13 @@
 @media(max-width:1100px){.research-portal .hl-impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.research-portal .hl-export-grid{grid-template-columns:1fr}.research-portal .hl-export-grid p{min-height:0}.research-portal .hl-help-steps{grid-template-columns:1fr}}
 @media(max-width:640px){.research-portal .hl-catalog-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.research-portal .hl-help-grid{grid-template-columns:1fr}.research-portal .hl-impact-card h3{font-size:16px}.research-portal .hl-name-form{padding:12px}.research-portal .hl-export-grid article{padding:14px}}
 .research-portal #catalog-rows table{min-width:940px;white-space:normal;table-layout:auto}.research-portal #catalog-rows td:first-child{min-width:190px;max-width:260px}.research-portal #catalog-rows .hl-outcome{min-width:110px}.research-portal #catalog-rows th,.research-portal #catalog-rows td{padding:12px 8px}.research-portal #catalog-rows small bdi{white-space:nowrap}
+.research-portal .hl-pie-panel{margin-top:20px;padding:18px;border:1px solid var(--rp-rule,#d8e3f0);border-radius:14px;background:#fff}
+.research-portal .hl-pie-body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center;margin:14px 0}
+.research-portal .hl-pie-svg{width:220px;height:220px;max-width:100%;display:block;margin:auto}
+.research-portal .hl-pie-legend{display:grid;gap:10px}
+.research-portal .hl-pie-row{display:grid;grid-template-columns:14px minmax(110px,1fr) auto 58px;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:#f5f8fd;font-size:14px}
+.research-portal .hl-pie-swatch{width:14px;height:14px;border-radius:4px;display:inline-block}
+.research-portal .hl-pie-label{font-weight:600;color:#132c4b}
+.research-portal .hl-pie-val{color:#132c4b;white-space:nowrap}
+.research-portal .hl-pie-pct{color:#526781;text-align:left;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.research-portal .hl-pie-body{grid-template-columns:1fr}.research-portal .hl-pie-row{grid-template-columns:14px 1fr auto}}

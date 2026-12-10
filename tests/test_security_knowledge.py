@@ -45,10 +45,11 @@ class SecurityKnowledgeTests(unittest.TestCase):
         subprocess.run([sys.executable, '-I', '-S', '-c', script, root], check=True, capture_output=True)
 
     def test_selection_and_legacy_dispatch_are_preserved(self):
-        self.assertEqual(hinter.normalize_metadata_selection('all'), [1, 2, 3, 4])
+        self.assertEqual(hinter.normalize_metadata_selection('all'), [1, 2, 3, 4, 5, 6, 7, 8, 9])
+        self.assertEqual(hinter.normalize_metadata_selection('2,4,6,7,8'), [2, 4, 6, 7, 8])
         self.assertEqual(hinter.normalize_metadata_selection('4,4'), [4])
         self.assertEqual(hinter.generate_hints('anything', 'none'), {})
-        for selection in ('0,4', '5'):
+        for selection in ('0,4', '10'):
             with self.assertRaises(ValueError):
                 hinter.normalize_metadata_selection(selection)
         with patch.object(hinter, 'hint_smartbert_functions', return_value={'f': 'clean'}), \

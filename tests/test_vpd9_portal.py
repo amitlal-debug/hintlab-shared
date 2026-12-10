@@ -27,7 +27,7 @@ class VpdPortalTests(unittest.TestCase):
                     self.assertEqual(status, 200)
                     if path.endswith('.json'):
                         data = json.loads(body)
-                        self.assertEqual(data['portal_id'], 10)
+                        self.assertEqual(data['portal_id'], 9)
                         self.assertEqual(data['scientific_status'], 'blocked_scientific_gates')
                         self.assertEqual(data['actual_model_calls'], 0)
                     else:

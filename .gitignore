@@ -8,7 +8,10 @@ api_key.txt
 __pycache__/
 
 .venv/
+.venv-rocm/
 node_modules/
+datasets/zenodo_defi/contracts/
+datasets/zenodo_defi/source_metadata/
 
 .idea/
 .DS_Store

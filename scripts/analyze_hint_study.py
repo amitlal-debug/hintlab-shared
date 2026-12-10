@@ -1,10 +1,33 @@
 """Analyze frozen compact-hint runs without calling models or changing data."""
-import argparse,collections,html,json,statistics,sys
+import argparse,collections,html,json,math,random,statistics,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 import experiment_runner as er
 from portal_reports import enrich_metrics
-from scripts.analyze_evidence_ablation import paired_bootstrap
+
+
+def quick_metrics(rows):
+ tp=fp=fn=tn=0
+ for truth,prediction in rows:
+  if truth:tp+=prediction;fn+=1-prediction
+  else:fp+=prediction;tn+=1-prediction
+ fpos=2*tp/(2*tp+fp+fn) if 2*tp+fp+fn else 0
+ fneg=2*tn/(2*tn+fp+fn) if 2*tn+fp+fn else 0
+ den=math.sqrt((tp+fp)*(tp+fn)*(tn+fp)*(tn+fn))
+ return {'macro_f1':(fpos+fneg)/2,'mcc':(tp*tn-fp*fn)/den if den else None}
+
+
+def paired_bootstrap(a,b,groups,repeats=2000):
+ by_a={r['contract_id']:r for r in a if r['status']=='ok'};by_b={r['contract_id']:r for r in b if r['status']=='ok'}
+ cluster=collections.defaultdict(list)
+ for key in sorted(by_a.keys()&by_b.keys()):cluster[groups.get(key,key)].append(key)
+ blocks=list(cluster.values());rng=random.Random(42);deltas={'macro_f1':[],'mcc':[]}
+ for _ in range(repeats):
+  ids=[key for block in rng.choices(blocks,k=len(blocks)) for key in block]
+  ma=quick_metrics([(by_a[k]['truth'],by_a[k]['prediction'])for k in ids]);mb=quick_metrics([(by_b[k]['truth'],by_b[k]['prediction'])for k in ids])
+  for metric in deltas:
+   if ma[metric]is not None and mb[metric]is not None:deltas[metric].append(mb[metric]-ma[metric])
+ return {'replicates':repeats,'valid_replicates':{m:len(v)for m,v in deltas.items()},'undefined_replicates':{m:repeats-len(v)for m,v in deltas.items()},'candidate_family_clusters':len(blocks),'intervals':{m:[er.quantile(v,.025),er.quantile(v,.975)]if v else None for m,v in deltas.items()},'caveat':'Exploratory candidate-family block bootstrap on exposed development data; undefined statistic replicates excluded and counted. Not a blind confirmation or proof of family independence.'}
 
 def analyze(run,families):
  workflow=json.loads((run/'workflow.json').read_text());rows=[json.loads(x)for x in(run/'inferences.jsonl').read_text().splitlines()]

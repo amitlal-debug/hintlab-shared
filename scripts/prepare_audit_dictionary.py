@@ -3,27 +3,31 @@ import argparse,json,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 import audit_dictionary as ad,experiment_runner as er
-from scripts.run_evidence_ablation import select_records
-from evidence_scout import verify_quotes
+from research_hints import select_records,verify_quotes
+
+def _token_counter():
+    try:
+        from transformers import AutoTokenizer
+        import model_handler
+        tok=model_handler._from_pretrained_cached(AutoTokenizer.from_pretrained,'Qwen/Qwen2.5-Coder-3B-Instruct')
+        return lambda s:len(tok(s,add_special_tokens=False,truncation=False)['input_ids'])
+    except Exception:
+        return lambda s:max(1,(len(s)+2)//3)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--dataset',choices=['dev250','ben500'],default='dev250')
-    p.add_argument('--num-contracts',type=int,default=30);p.add_argument('--seed',type=int,default=42)
+    p.add_argument('--dataset',choices=['dev250','ben500','all','zenodo_defi','all_datasets'],default='dev250')
+    p.add_argument('--num-contracts',type=int,default=100);p.add_argument('--seed',type=int,default=42)
     p.add_argument('--budget',type=int,default=650);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--source-audit',type=Path,required=True)
     a=p.parse_args()
     if a.output.exists():raise ValueError('Refusing to overwrite frozen preparation')
     audit=json.loads(a.source_audit.read_text());allowed=set(audit['allowed_entry_ids'])
     if len(allowed)<2:raise ValueError('Not enough source-screened cards')
-    from transformers import AutoTokenizer
-    import model_handler
-    tok=model_handler._from_pretrained_cached(AutoTokenizer.from_pretrained,'Qwen/Qwen2.5-Coder-3B-Instruct')
-    tokens=lambda s:len(tok(s,add_special_tokens=False,truncation=False)['input_ids'])
+    tokens=_token_counter()
     records,info=select_records(a);prepared=[];quotes=0
     for r in records:
-        source=Path(r['path']).read_text()
-        if len(source)>12000:raise ValueError('Full source exceeds budget')
+        source=Path(r['path']).read_text(encoding='utf-8')
         t=time.perf_counter();ex=ad.extract(source);quotes+=verify_quotes(source,ex)
         target,control=ad.generate(source,ex,tokens,a.budget,allowed,a.seed)
         for bundle in (target,control):

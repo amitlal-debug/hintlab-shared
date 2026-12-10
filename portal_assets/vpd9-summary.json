@@ -1,6 +1,6 @@
 {
   "name": "VPD9",
-  "portal_id": 10,
+  "portal_id": 9,
   "version": "0.4.0",
   "scientific_status": "blocked_scientific_gates",
   "aggregate_pilot_status": "pilot_only_overlap_unverified",

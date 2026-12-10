@@ -158,6 +158,7 @@ def summarize(rows, planned=None, include_curves=True):
     p, n = tp + fn, tn + fp
     recall, specificity = divide(tp, p), divide(tn, n)
     latency = [r["pipeline_ms"] for r in valid if r.get("pipeline_ms") is not None]
+    inference = [r["inference_ms"] for r in valid if r.get("inference_ms") is not None]
     wall = [r["wall_ms"] for r in rows if r.get("wall_ms") is not None]
     seconds = sum(latency) / 1000
     loc = sum(r.get("nonblank_lines", 0) for r in valid if r.get("pipeline_ms") is not None)
@@ -171,6 +172,8 @@ def summarize(rows, planned=None, include_curves=True):
             "f1": divide(2*tp,2*tp+fp+fn), "f2": divide(5*tp,5*tp+4*fn+fp),
             "balanced_accuracy": (recall+specificity)/2 if recall is not None and specificity is not None else None,
             "mcc": divide(tp*tn-fp*fn, math.sqrt((tp+fp)*(tp+fn)*(tn+fp)*(tn+fn))),
+            "detection_time_ms": statistics.mean(inference) if inference else None,
+            "detection_time_p50_ms": quantile(inference,.5), "detection_time_p95_ms": quantile(inference,.95),
             "latency_p50_ms": quantile(latency,.5), "latency_p95_ms": quantile(latency,.95),
             "latency_mean_ms": statistics.mean(latency) if latency else None,
             "wall_total_ms": sum(wall), "seconds_per_kloc": divide(seconds,loc/1000),
@@ -193,7 +196,8 @@ def paired_comparison(before, after):
         repairs += not good_a and good_b
         harms += good_a and not good_b
         kind = "repair" if not good_a and good_b else "harm" if good_a and not good_b else "same_correct" if good_b else "same_wrong"
-        examples.append({"contract_id": key,"truth":x["truth"],"before":x["prediction"],"after":y["prediction"],"kind":kind})
+        examples.append({"contract_id": key,"truth":x["truth"],"before":x["prediction"],"after":y["prediction"],"kind":kind,
+                         "before_inference_ms":x.get("inference_ms"),"after_inference_ms":y.get("inference_ms")})
     ma = summarize([a[k] for k in common],include_curves=False)
     mb = summarize([b[k] for k in common],include_curves=False)
     return {"paired":len(common), "excluded":len({r["contract_id"] for r in before+after})-len(common),
@@ -226,6 +230,140 @@ def load_dataset(csv_path, contracts_dir):
                         "solidity_version":r.get("solidity_version", "")})
     return records, {"csv_rows":len(rows),"matched":len(records),"skipped":skipped,
                      "csv_sha256":digest(csv_path.read_bytes())}
+
+
+NAMED_DATASETS = {
+    "all": (DEFAULT_CSV, BASE / "only contracts"),
+    "ben500": (BASE / "datasets/ben500/dataset.csv", BASE / "datasets/ben500/contracts"),
+    "dev250": (BASE / "datasets/dev250/dataset.csv", BASE / "datasets/ben500/contracts"),
+    "zenodo_defi": (BASE / "datasets/zenodo_defi/dataset.csv", BASE / "datasets/zenodo_defi/contracts"),
+}
+# Disjoint source corpora combined when --dataset all_datasets is selected
+# (dev250 is a strict subset of ben500, so ben500 covers both without duplication).
+ALL_DATASETS_SOURCES = ("all", "ben500", "zenodo_defi")
+
+
+def sample_balanced(records, count, seed):
+    """Deterministically sample `count` records with equal vulnerable/safe counts when possible."""
+    target = min(count, len(records))
+    if target <= 0:
+        return []
+    rng = random.Random(seed)
+    vuln = sorted((r for r in records if r["truth"] == 1), key=lambda r: r["contract_id"])
+    safe = sorted((r for r in records if r["truth"] == 0), key=lambda r: r["contract_id"])
+    half_v = target // 2
+    half_s = target - half_v
+    if len(vuln) >= half_v and len(safe) >= half_s:
+        take_v, take_s = half_v, half_s
+    elif len(vuln) < half_v:
+        take_v = len(vuln)
+        take_s = min(len(safe), target - take_v)
+    else:
+        take_s = len(safe)
+        take_v = min(len(vuln), target - take_s)
+    chosen = rng.sample(vuln, take_v) + rng.sample(safe, take_s)
+    rng.shuffle(chosen)
+    return chosen
+
+
+def sample_even_balanced_multi(named_records, count, seed):
+    """Sample `count` records evenly across datasets while equalizing vulnerable/safe when possible."""
+    seen = set()
+    pools = []
+    for ds_name, recs in named_records:
+        dedup = []
+        for r in sorted(recs, key=lambda x: x["contract_id"]):
+            if r["contract_id"] in seen:
+                continue
+            seen.add(r["contract_id"])
+            dedup.append({**r, "source_dataset": ds_name})
+        if dedup:
+            vuln = [r for r in dedup if r["truth"] == 1]
+            safe = [r for r in dedup if r["truth"] == 0]
+            pools.append({"name": ds_name, "vuln": vuln, "safe": safe, "total": len(dedup)})
+    if not pools:
+        return [], {}
+    total_avail = sum(p["total"] for p in pools)
+    target = min(count, total_avail)
+    if target <= 0:
+        return [], {}
+
+    # 1. Allocate per-dataset quotas as evenly as possible within each dataset's capacity.
+    quotas = [0] * len(pools)
+    remaining = target
+    while remaining > 0:
+        eligible = [i for i, p in enumerate(pools) if quotas[i] < p["total"]]
+        if not eligible:
+            break
+        share = max(1, remaining // len(eligible))
+        for i in eligible:
+            if remaining <= 0:
+                break
+            add = min(share, pools[i]["total"] - quotas[i], remaining)
+            quotas[i] += add
+            remaining -= add
+
+    # 2. Allocate vulnerable vs safe counts within those exact per-dataset quotas so the
+    #    combined sample is 50/50 whenever mathematically achievable.
+    min_v = [max(0, quotas[i] - len(pools[i]["safe"])) for i in range(len(pools))]
+    max_v = [min(quotas[i], len(pools[i]["vuln"])) for i in range(len(pools))]
+    target_v = max(sum(min_v), min(sum(max_v), target // 2))
+    take_v = list(min_v)
+    extra_v = target_v - sum(take_v)
+    while extra_v > 0:
+        progressed = False
+        for i in range(len(pools)):
+            if extra_v <= 0:
+                break
+            if take_v[i] < max_v[i]:
+                take_v[i] += 1
+                extra_v -= 1
+                progressed = True
+        if not progressed:
+            break
+
+    rng = random.Random(seed)
+    chosen = []
+    breakdown = {}
+    for i, p in enumerate(pools):
+        tv = take_v[i]
+        ts = quotas[i] - tv
+        chosen.extend(rng.sample(p["vuln"], tv))
+        chosen.extend(rng.sample(p["safe"], ts))
+        breakdown[p["name"]] = {"total": quotas[i], "vulnerable": tv, "not_vulnerable": ts}
+    rng.shuffle(chosen)
+    return chosen, breakdown
+
+
+def load_all_datasets():
+    """Load all distinct configured datasets that exist on disk."""
+    named_records = []
+    csv_paths = []
+    csv_hashes = []
+    total_rows = 0
+    skipped = []
+    for ds_name in ALL_DATASETS_SOURCES:
+        csv_path, contracts_dir = NAMED_DATASETS[ds_name]
+        if not csv_path.is_file() or not contracts_dir.is_dir():
+            continue
+        recs, aud = load_dataset(csv_path, contracts_dir)
+        named_records.append((ds_name, recs))
+        csv_paths.append(str(csv_path.resolve()))
+        csv_hashes.append(aud["csv_sha256"])
+        total_rows += aud["csv_rows"]
+        skipped.extend(f"{ds_name}:{s}" for s in aud["skipped"])
+    if not named_records:
+        raise ValueError("No datasets available on disk for all_datasets")
+    composite_sha = digest(json_text(csv_hashes).encode())
+    audit = {
+        "csv_rows": total_rows,
+        "matched": sum(len(recs) for _, recs in named_records),
+        "skipped": skipped,
+        "csv_sha256": composite_sha,
+        "datasets": [name for name, _ in named_records],
+        "csv_paths": csv_paths,
+    }
+    return named_records, audit
 
 
 def code_fingerprints():
@@ -294,47 +432,70 @@ def run_demo(path):
 
 
 def create_experiment(args, path):
-    records, audit = load_dataset(args.csv, args.contracts_dir)
-    if args.manifest:
-        manifest=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-        if manifest.get("csv_sha256") != audit["csv_sha256"]:
-            raise ValueError("Split manifest CSV checksum does not match this dataset")
-        names=manifest.get("splits",{}).get(args.split)
-        if names is None or len(names)!=len(set(names)):
-            raise ValueError("Missing split or duplicate names in manifest")
-        by_name={r["contract_id"]:r for r in records}
-        if not set(names).issubset(by_name):
-            raise ValueError("Split references missing or invalid examples")
-        # A project must not appear in two splits; exact duplicate code is audited separately.
-        project_splits={}
-        for split, members in manifest["splits"].items():
-            for name in members:
-                if name not in by_name:
-                    raise ValueError(f"Unknown manifest file: {name}")
-                project=by_name[name]["project"]
-                if project in project_splits and project_splits[project]!=split:
-                    raise ValueError(f"Project leaks across splits: {project}")
-                project_splits[project]=split
-        records=[by_name[name] for name in names]
-    elif args.split != "pilot":
-        raise ValueError("Validation/test/train require --manifest with fixed project-grouped splits; use --split pilot for exploration")
-    if not records or args.num_contracts<1:
-        raise ValueError("No eligible examples or invalid sample size")
-    records=sorted(records,key=lambda r:r["contract_id"])
-    records=random.Random(args.seed).sample(records,min(args.num_contracts,len(records)))
+    dataset_arg = getattr(args, "dataset", None)
+    dataset_breakdown = None
+    csv_paths = None
+    if dataset_arg == "all_datasets":
+        if args.manifest:
+            raise ValueError("--manifest cannot be combined with --dataset all_datasets")
+        if args.split != "pilot":
+            raise ValueError("Validation/test/train require --manifest with fixed project-grouped splits; use --split pilot for exploration")
+        named_records, audit = load_all_datasets()
+        if args.num_contracts < 1 or audit["matched"] < 1:
+            raise ValueError("No eligible examples or invalid sample size")
+        records, dataset_breakdown = sample_even_balanced_multi(named_records, args.num_contracts, args.seed)
+        csv_paths = audit["csv_paths"]
+        csv_path_str = "all_datasets"
+    else:
+        if dataset_arg in NAMED_DATASETS:
+            csv_path, contracts_dir = NAMED_DATASETS[dataset_arg]
+        else:
+            csv_path, contracts_dir = args.csv, args.contracts_dir
+        records, audit = load_dataset(csv_path, contracts_dir)
+        csv_path_str = str(Path(csv_path).resolve())
+        if args.manifest:
+            manifest=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+            if manifest.get("csv_sha256") != audit["csv_sha256"]:
+                raise ValueError("Split manifest CSV checksum does not match this dataset")
+            names=manifest.get("splits",{}).get(args.split)
+            if names is None or len(names)!=len(set(names)):
+                raise ValueError("Missing split or duplicate names in manifest")
+            by_name={r["contract_id"]:r for r in records}
+            if not set(names).issubset(by_name):
+                raise ValueError("Split references missing or invalid examples")
+            # A project must not appear in two splits; exact duplicate code is audited separately.
+            project_splits={}
+            for split, members in manifest["splits"].items():
+                for name in members:
+                    if name not in by_name:
+                        raise ValueError(f"Unknown manifest file: {name}")
+                    project=by_name[name]["project"]
+                    if project in project_splits and project_splits[project]!=split:
+                        raise ValueError(f"Project leaks across splits: {project}")
+                    project_splits[project]=split
+            records=[by_name[name] for name in names]
+        elif args.split != "pilot":
+            raise ValueError("Validation/test/train require --manifest with fixed project-grouped splits; use --split pilot for exploration")
+        if not records or args.num_contracts<1:
+            raise ValueError("No eligible examples or invalid sample size")
+        records=sample_balanced(records,args.num_contracts,args.seed)
     for r in records:
         r["source_sha256"]=digest(Path(r["path"]).read_bytes())
     model_ids=[int(x.strip()) for x in args.models.split(",")]
     if not model_ids or len(set(model_ids))!=len(model_ids) or any(i not in range(1,11) for i in model_ids):
         raise ValueError("--models must contain unique IDs from 1 to 10")
     metadata=[int(x.strip()) for x in args.metadata.split(",")]
-    if not metadata or len(set(metadata))!=len(metadata) or any(i not in (1,2,3,4) for i in metadata):
-        raise ValueError("--metadata must contain unique hint types from 1 to 4")
+    if not metadata or len(set(metadata))!=len(metadata) or any(i not in range(1,10) for i in metadata):
+        raise ValueError("--metadata must contain unique hint types from 1 to 9")
     experiment_id="exp-"+uuid.uuid4().hex[:12]
-    config={"demo":False,"records":records,"audit":audit,"csv_path":str(Path(args.csv).resolve()),
+    vuln_count=sum(r["truth"]==1 for r in records)
+    config={"demo":False,"records":records,"audit":audit,"csv_path":csv_path_str,
+            "dataset":dataset_arg,"csv_paths":csv_paths,"dataset_breakdown":dataset_breakdown,
+            "class_balance":{"vulnerable":vuln_count,"not_vulnerable":len(records)-vuln_count},
             "dataset_sha256":audit["csv_sha256"],"sample_sha256":digest(json_text(records).encode()),
             "split":args.split,"unit":"Solidity source file","seed":args.seed,"models":model_ids,
             "metadata_types":metadata,"num_contracts":len(records),"owner":args.owner,
+            "vpd_presentation":getattr(args,"vpd_presentation","priority-v2") if 9 in metadata else None,
             "conditions":["without_hint","with_hint"],"code_fingerprints":code_fingerprints(),
             "prompt_version":PROMPT_VERSION,"smartbert_path":str(Path(args.smartbert_path).resolve()) if args.smartbert_path else None,
             "hardware":platform.platform(),"python":platform.python_version(),
@@ -378,7 +539,11 @@ def run_experiment(args, path):
         experiment_id,config=args.resume,json.loads(row[0])
         if config.get("demo") or config["code_fingerprints"]!=code_fingerprints():
             raise ValueError("Resume requires a real experiment and unchanged pipeline code")
-        if digest(Path(config["csv_path"]).read_bytes())!=config["dataset_sha256"]:
+        if config.get("csv_paths"):
+            current_sha=digest(json_text([digest(Path(p).read_bytes()) for p in config["csv_paths"]]).encode())
+        else:
+            current_sha=digest(Path(config["csv_path"]).read_bytes())
+        if current_sha!=config["dataset_sha256"]:
             raise ValueError("Dataset changed since the experiment started")
         preparation=config.get("dataset_preparation")
         if preparation and digest(Path(preparation["path"]).read_bytes())!=preparation["sha256"]:
@@ -433,7 +598,7 @@ def run_experiment(args, path):
                             else:
                                 import hinter
                                 t=time.perf_counter()
-                                hints=hinter.generate_hints(source,metadata_types=config["metadata_types"],smartbert_model_path=config["smartbert_path"],security_card=config.get("security_card_payload"))
+                                hints=hinter.generate_hints(source,metadata_types=config["metadata_types"],smartbert_model_path=config["smartbert_path"],security_card=config.get("security_card_payload"),vpd_presentation=config.get("vpd_presentation") or "priority-v2",seed=config.get("seed",42))
                                 hint_record={"hints":hints,"hint_ms":(time.perf_counter()-t)*1000}
                                 if 1 in config["metadata_types"] and hints.get("smartbert_function_vulnerabilities"):
                                     classifier=hinter._get_smartbert_classifier(config["smartbert_path"])
@@ -488,9 +653,11 @@ def main():
     parser.add_argument("--demo",action="store_true",help="Create synthetic data in a separate demo database; no models/API")
     parser.add_argument("--db",type=Path,default=None)
     parser.add_argument("--models",default="1",help="Comma-separated model IDs, e.g. 1,2,5")
-    parser.add_argument("--metadata",default="1",help="Hint types: 1=SmartBERT, 2=tail, 3=structure, 4=fixed security knowledge; both conditions are always run")
-    parser.add_argument("--num-contracts",type=int,default=20)
+    parser.add_argument("--metadata",default="1",help="Hint types 1..9 (comma-separated, e.g. 2,4,6,7,8); both conditions are always run")
+    parser.add_argument("--vpd-presentation",choices=["v1","priority-v2"],default="priority-v2",help="VPD9 presentation profile when hint 9 is included")
+    parser.add_argument("--num-contracts",type=int,default=100)
     parser.add_argument("--seed",type=int,default=42)
+    parser.add_argument("--dataset",choices=["all","ben500","dev250","zenodo_defi","all_datasets"],default=None,help="Optional named dataset preset (all_datasets samples evenly across all datasets)")
     parser.add_argument("--csv",type=Path,default=DEFAULT_CSV)
     parser.add_argument("--security-card-file",type=Path,help="Explicit fixed-card JSON payload; content is validated and frozen in experiment config")
     parser.add_argument("--dataset-provenance",type=Path,help="Preparation manifest with frozen CSV and source checksums")

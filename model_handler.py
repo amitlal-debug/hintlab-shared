@@ -174,7 +174,13 @@ def _build_contract_state(
 ) -> str:
     """Format contract first, appending supplementary hints only when non-trivial."""
     code_part = f"Solidity Contract:\n```solidity\n{contract_code[:code_limit]}\n```"
-    meta_str = _format_metadata(metadata)
+    vpd_plain = (
+        isinstance(metadata, dict)
+        and set(metadata) == {"vpd9_reference"}
+        and isinstance(metadata["vpd9_reference"], str)
+        and bool(metadata["vpd9_reference"].strip())
+    )
+    meta_str = metadata["vpd9_reference"].strip() if vpd_plain else _format_metadata(metadata)
     fixed_card = isinstance(metadata, dict) and SECURITY_KNOWLEDGE_KEY in metadata
     if fixed_card and (len(contract_code) > code_limit or (meta_limit is not None and len(meta_str) > meta_limit)):
         raise ValueError("Hint 4 requires the full code and security card; this backend's character budget would truncate the input.")
@@ -191,11 +197,15 @@ def _build_contract_state(
         return code_part
     if meta_limit is not None and len(meta_str) > meta_limit:
         meta_str = meta_str[:meta_limit] + "..."
-    heading = (
-        "Supplementary Security Knowledge / Context (fixed general reference and any selected hints; verify independently):\n"
-        if fixed_card else
-        "Supplementary Static Context (automated hints — verify independently against the contract above):\n"
-    )
+    if vpd_plain:
+        from vpd9.presentation import HEADING as _VPD_HEADING
+        heading = _VPD_HEADING
+    else:
+        heading = (
+            "Supplementary Security Knowledge / Context (fixed general reference and any selected hints; verify independently):\n"
+            if fixed_card else
+            "Supplementary Static Context (automated hints — verify independently against the contract above):\n"
+        )
     return (
         f"{code_part}\n\n"
         f"{heading}"
@@ -308,7 +318,13 @@ def _init_gliner_decide(spec: Dict[str, str]) -> Dict[str, Any]:
     try:
         from gliner2 import AutoExtractor  # type: ignore
         extractor = _from_pretrained_cached(AutoExtractor.from_pretrained, spec["model_id"])
-        return {"backend": "gliner2_pkg", "spec": spec, "extractor": extractor}
+        device = _get_torch_device()
+        if device != "cpu":
+            try:
+                extractor = extractor.to(device)
+            except Exception as exc:
+                logger.warning("Could not move GLiNER2 extractor to %s (%s); staying on CPU.", device, exc)
+        return {"backend": "gliner2_pkg", "spec": spec, "extractor": extractor, "device": device}
     except ImportError:
         pass
 
@@ -316,9 +332,8 @@ def _init_gliner_decide(spec: Dict[str, str]) -> Dict[str, Any]:
     hf_token = _get_hf_token()
     device = 0 if _get_torch_device() == "cuda" else -1
     pipe = _from_pretrained_cached(
-        pipeline,
+        lambda m, **kw: pipeline("text-classification", model=m, **kw),
         spec["model_id"],
-        task="text-classification",
         token=hf_token,
         trust_remote_code=True,
         device=device,
@@ -670,7 +685,9 @@ def predict(
         return _normalize_yes_no(str(res["answers"]["is_vulnerable"]["choice"]))
 
     if backend == "gliner2_pkg":
-        text = _build_contract_state(contract_code, metadata, code_limit=12000)
+        text = _build_contract_state(contract_code, metadata, code_limit=12000, meta_limit=12000)
+        if trace is not None:
+            trace["actual_input"] = text
         res = handle["extractor"].classify_text(
             text,
             {"vulnerable": ["yes", "no"]},
@@ -678,7 +695,7 @@ def predict(
         return _normalize_yes_no(str(res.get("vulnerable", res)))
 
     if backend == "gliner_hf_pipe":
-        text = _build_contract_state(contract_code, metadata, code_limit=1400, meta_limit=600)
+        text = _build_contract_state(contract_code, metadata, code_limit=1400, meta_limit=12000)
         if trace is not None:
             trace["actual_input"] = text
         out = handle["pipe"](text)
@@ -696,7 +713,7 @@ def predict(
     if backend == "hf_zero_shot":
         vuln_label = "vulnerable smart contract with security flaw such as reentrancy, unchecked call, or missing access control"
         safe_label = "safe and secure smart contract without vulnerabilities"
-        sequence = _build_contract_state(contract_code, metadata, code_limit=1600, meta_limit=600)
+        sequence = _build_contract_state(contract_code, metadata, code_limit=1600, meta_limit=12000)
         if trace is not None:
             trace["actual_input"] = sequence
             trace["input_info"]["token_truncation_observed"] = False

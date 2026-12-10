@@ -20,7 +20,7 @@ if __name__ == '__main__':
     p.add_argument('--dictionary-sha256', required=True)
     p.add_argument('--source', required=True)
     p.add_argument('--model', type=int, choices=LOCAL_MODELS, default=2)
-    p.add_argument('--revision', required=True)
+    p.add_argument('--revision', default=None)
     p.add_argument('--num-contracts', type=int, default=20)
     p.add_argument('--seed', type=int, default=20261205)
     p.add_argument('--output', type=Path, required=True)

@@ -93,6 +93,36 @@ class OfflineExperimentTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'screened'):
                 prepare([rec], cfg, 2, QWEN_REVISION, tokenizer_factory=Mock())
 
+    def test_non_causal_model_prepares_and_executes_vpd9_without_revision(self):
+        import experiment_runner as er
+        with tempfile.TemporaryDirectory() as d:
+            r = Path(d)
+            source = r/'fixture.sol';source.write_text('contract Fixture {}')
+            rec = {'contract_id': 'c0', 'path': str(source), 'source_sha256': sha(source.read_bytes()),
+                   'truth': 0, 'project': 'p0'}
+            evidence = r/'rows.csv';evidence.write_text('synthetic fixture only\n')
+            dictionary = r/'dictionary.json'
+            payload = {'schema': 'vpd9-row-level-v1', 'status': 'verified_eth_corpus', 'aggregate_pilot': False,
+                'fixture_only': True, 'gates': {k: True for k in GATES},
+                'artifacts': {'rows.csv': sha(evidence.read_bytes())},
+                'evaluation_allowlist': {rec['contract_id']: rec['source_sha256']},
+                'metrics': {'fixture': {'a': {'count': 1, 'denominator': 10, 'rate': .1,
+                    'unit': 'successful_supported_tool_run', 'metric_kind': 'historical_tool_alert_rate'},
+                    'b': {'count': 3, 'denominator': 10, 'rate': .3,
+                    'unit': 'successful_supported_tool_run', 'metric_kind': 'historical_tool_alert_rate'}}}}
+            dictionary.write_text(json.dumps(payload))
+            cfg = FrozenConfig(str(dictionary), sha(dictionary.read_bytes()), 'fixture')
+            frozen = prepare([rec], cfg, 4)
+            self.assertEqual(frozen['model']['id'], 4)
+            self.assertEqual(frozen['model']['backend'], 'gliner_decide')
+            self.assertIsNone(frozen['verbalizer_token_ids'])
+            result = execute(frozen, r/'run-gliner', user_requested_execution=True,
+                             backend_factory=lambda _: (lambda code, hints: {'status': 'ok', 'prediction': 0, 'score': None, 'raw_output': 'no', 'input_truncated': False}))
+            self.assertEqual(result['mock_backend_calls'], 5)
+            with er.database(result['database']) as db:
+                configs = [json.loads(x[0]) for x in db.execute('SELECT config FROM experiments').fetchall()]
+                self.assertTrue(all(c['metadata_types'] == [9] and c['models'] == [4] for c in configs))
+
 
 if __name__ == '__main__':
     unittest.main()

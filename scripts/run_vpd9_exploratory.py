@@ -35,8 +35,9 @@ def main():
     p.add_argument('--dictionary-sha256',required=True)
     p.add_argument('--presentation', choices=('v1','priority-v2'), default='v1', help='Frozen presentation candidate; original v1 remains the default')
     p.add_argument('--model',type=int,choices=LOCAL_MODELS,default=2)
-    p.add_argument('--revision',required=True)
-    p.add_argument('--num-contracts',type=int,default=20)
+    p.add_argument('--dataset',choices=['dev250','ben500','all','zenodo_defi','all_datasets'],default='dev250')
+    p.add_argument('--revision',default=None)
+    p.add_argument('--num-contracts',type=int,default=100)
     p.add_argument('--seed',type=int,default=20261205)
     p.add_argument('--output',type=Path)
     p.add_argument('--execute',action='store_true',help='User explicitly starts local inference; default is preparation only')
@@ -46,7 +47,7 @@ def main():
         p.error('Portal port must be 0 (automatic) or in 1024..65535')
     cfg=FrozenConfig(str(a.dictionary.resolve()),a.dictionary_sha256,'mythril',seed=a.seed)
     load_exploratory(cfg)  # Before tokenizer/weights; strict verified loader remains independent.
-    prepared=prepare_exploratory(development_records(a.num_contracts,a.seed),cfg,a.model,a.revision,presentation=a.presentation)
+    prepared=prepare_exploratory(development_records(a.num_contracts,a.seed,dataset=a.dataset),cfg,a.model,a.revision,presentation=a.presentation)
     output=a.output or ROOT/'.hintlab'/('vpd9-exploratory-run-'+uuid.uuid4().hex[:12])
     if not a.execute:
         output.mkdir(parents=True,exist_ok=False)

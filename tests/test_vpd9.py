@@ -166,7 +166,7 @@ class ActualTokenizerTests(unittest.TestCase):
             db = out/'mock-results.sqlite3'
             experiments = experiment_list(db)
             self.assertEqual(len(experiments), 8)
-            self.assertTrue(all(e['config']['metadata_types'] == [10] and e['config']['demo'] for e in experiments))
+            self.assertTrue(all(e['config']['metadata_types'] == [9] and e['config']['demo'] for e in experiments))
             with er.database(db) as conn:
                 rows = conn.execute('SELECT status,prediction FROM predictions').fetchall()
             self.assertEqual(len(rows), 16)

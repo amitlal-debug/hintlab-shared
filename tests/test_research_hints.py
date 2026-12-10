@@ -1,6 +1,5 @@
 import json,unittest
-from research_hints import extract,generate,control,compiler_regime
-from evidence_scout import verify_quotes
+from research_hints import extract,generate,control,compiler_regime,verify_quotes
 class ResearchHintsTests(unittest.TestCase):
  def test_compiler_ranges_are_conservative(self):
   for pragma,expected in [([], 'unknown'),(['pragma solidity ^0.8.0;'],'checked_arithmetic_default'),(['pragma solidity ^0.4.24;'],'pre_0_8_no_automatic_overflow_checks'),(['pragma solidity >=0.7.0 <0.9.0;'],'unknown'),(['pragma solidity 0.7.6 || 0.8.20;'],'unknown'),(['pragma solidity <0.8.0;'],'pre_0_8_no_automatic_overflow_checks'),(['pragma solidity <=0.8.0;'],'unknown'),(['pragma solidity 0.8.*;'],'unknown'),(['pragma solidity >=0.8.0 <0.8.0;'],'unknown'),(['pragma solidity >0.7.6 <0.7.7;'],'unknown'),(['pragma solidity <0.8.0 =0.8.0;'],'unknown'),(['pragma abicoder v2;','pragma solidity ^0.8.0;'],'checked_arithmetic_default')]:

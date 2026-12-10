@@ -45,7 +45,11 @@ def portable_report(data):
     def pct(v):
         return '—' if v is None else f'{v*100:.1f}%'
     def value(key,v):
-        return ('—' if v is None else f'{v:.3f}') if key=='mcc' else pct(v)
+        if key=='mcc':
+            return '—' if v is None else f'{v:.3f}'
+        if key=='detection_time_ms':
+            return '—' if v is None else f'{v/1000:.2f}s'
+        return pct(v)
     title=escape(data['name'])
     now=datetime.now(timezone.utc).isoformat(timespec='seconds')
     css='''
@@ -69,7 +73,7 @@ def portable_report(data):
             f'<p>סוגי hint: {escape(str(config.get("metadata_types",[])))} · קבצים מתוכננים לתנאי: {config.get("num_contracts",0)} · seed {config.get("seed","—")}</p>',
             '<p class="print-help">זהו דשבורד נייד שניתן לפתוח גם ללא הפורטל. להדפסה או שמירה כ־PDF: ⌘P ב־Mac או Ctrl+P ב־Windows.</p>',
             f'<small>צילום מצב UTC: {escape(now)}. שינוי שם ותוצאות חדשות בפורטל אינם מעדכנים את הקובץ הזה.</small></header>']
-    metrics=[('f1','F1'),('recall','Recall'),('precision','Precision'),('fpr','FPR'),('macro_f1','Macro-F1'),('weighted_f1','Weighted-F1'),('balanced_accuracy','Balanced Accuracy'),('mcc','MCC'),('f2','F2'),('specificity','Specificity'),('fnr','FNR'),('accuracy','Accuracy')]
+    metrics=[('f1','F1'),('recall','Recall'),('precision','Precision'),('fpr','FPR'),('macro_f1','Macro-F1'),('weighted_f1','Weighted-F1'),('balanced_accuracy','Balanced Accuracy'),('mcc','MCC'),('detection_time_ms','Detection Time'),('f2','F2'),('specificity','Specificity'),('fnr','FNR'),('accuracy','Accuracy')]
     for pair in data['pairs']:
         a,b=pair['before'],pair['after']
         output.append(f'<section><h2>{escape(pair["model_name"])} · עם ובלי hint</h2><p>{pair["paired"]} זוגות תקפים · {pair["excluded"]} קבצים מהתוצאות הוצאו מהזיווג</p><div class="cards">')
@@ -89,10 +93,11 @@ def portable_report(data):
         output.append('<div class="table-wrap"><table><thead><tr><th>מדד</th><th>בלי hint</th><th>עם hint</th></tr></thead><tbody>')
         output.extend(f'<tr><td>{label}</td><td>{value(key,a.get(key))}</td><td>{value(key,b.get(key))}</td></tr>' for key,label in metrics)
         output.append('</tbody></table></div></section>')
-    output.append('<section><h2>כיסוי ושלמות הריצות</h2><div class="table-wrap"><table><thead><tr><th>מודל</th><th>תנאי</th><th>מצב</th><th>תקפים / מתוכנן</th><th>שגיאות</th><th>כיסוי פלט</th><th>P95 שנ׳</th></tr></thead><tbody>')
+    output.append('<section><h2>כיסוי ושלמות הריצות</h2><div class="table-wrap"><table><thead><tr><th>מודל</th><th>תנאי</th><th>מצב</th><th>תקפים / מתוכנן</th><th>שגיאות</th><th>כיסוי פלט</th><th>Detection Time</th><th>P95 שנ׳</th></tr></thead><tbody>')
     for run in data['runs']:
         m=run['metrics'];latency='—' if m['latency_p95_ms'] is None else f'{m["latency_p95_ms"]/1000:.3f}'
-        output.append(f'<tr><td>{escape(run["model_name"])}</td><td>{"עם hint" if run["condition"]=="with_hint" else "בלי hint"}</td><td>{escape(run["status"])}</td><td><bdi>{m["valid"]} / {m["planned"]}</bdi></td><td>{m["errors"]}</td><td>{pct(m["valid_verdict_rate"])}</td><td>{latency}</td></tr>')
+        det='—' if m.get('detection_time_ms') is None else f'{m["detection_time_ms"]/1000:.2f}s'
+        output.append(f'<tr><td>{escape(run["model_name"])}</td><td>{"עם hint" if run["condition"]=="with_hint" else "בלי hint"}</td><td>{escape(run["status"])}</td><td><bdi>{m["valid"]} / {m["planned"]}</bdi></td><td>{m["errors"]}</td><td>{pct(m["valid_verdict_rate"])}</td><td>{det}</td><td>{latency}</td></tr>')
     output.append('</tbody></table></div><p class="note">המדדים ההשוואתיים משתמשים רק בזוגות עם פלט תקף בשני התנאים. Macro-F1 ו־Weighted-F1 מתייחסים לשתי המחלקות פגיע/לא פגיע. Macro-F1 אינו מוצג כשחסרה מחלקת אמת. קוד המקור, ה־hints והפלט הגולמי אינם כלולים בדוח הנייד.</p></section>')
     output.append(f'<section><h2>מקור ותצורה</h2><p>יחידה: קובץ Solidity · בעלים: {escape(str(config.get("owner","")))}</p><p>CSV SHA256: <code>{escape(str(config.get("dataset_sha256","")))}</code></p><p>מדגם SHA256: <code>{escape(str(config.get("sample_sha256","")))}</code></p><p>גרסת פרומפט: {escape(str(config.get("prompt_version","")))}</p><p>הדוח מבוסס על תוויות האמת שנשמרו בניסוי. הוא אינו בדיקת אבטחה חדשה.</p></section></main></body></html>')
     return ''.join(output)

@@ -1,7 +1,6 @@
 import json,tempfile,unittest
 from pathlib import Path
-from scripts.analyze_hint_study import analyze
-from scripts.analyze_evidence_ablation import paired_bootstrap
+from scripts.analyze_hint_study import analyze, paired_bootstrap
 class StudyAnalysisTests(unittest.TestCase):
  def test_invalid_after_uses_paired_baseline_and_constant_is_not_success(self):
   with tempfile.TemporaryDirectory()as tmp:

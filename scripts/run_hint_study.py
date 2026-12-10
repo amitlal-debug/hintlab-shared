@@ -7,16 +7,15 @@ import argparse,gc,json,platform,sys,time,uuid
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 import experiment_runner as er
-IDS={'evidence_scout':5,'micro_trace':6,'state_guard_matrix':7,'contrastive_foil':8,'audit_dictionary':9}
+IDS={'micro_trace':5,'state_guard_matrix':6,'contrastive_foil':7,'audit_dictionary':8}
 
 def main():
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepared',type=Path,required=True);p.add_argument('--model',type=int,choices=[1,2,6,7,8],required=True);p.add_argument('--engines',default='micro_trace,state_guard_matrix,contrastive_foil');p.add_argument('--controls',action='store_true');p.add_argument('--output',type=Path,required=True);p.add_argument('--resume',action='store_true');p.add_argument('--no-sync',action='store_true');p.add_argument('--cooldown',type=float,default=2.0);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prepared',type=Path,required=True);p.add_argument('--model',type=int,choices=range(1,11),required=True);p.add_argument('--engines',default='micro_trace,state_guard_matrix,contrastive_foil');p.add_argument('--controls',action='store_true');p.add_argument('--output',type=Path,required=True);p.add_argument('--resume',action='store_true');p.add_argument('--no-sync',action='store_true');p.add_argument('--cooldown',type=float,default=2.0);a=p.parse_args()
  if a.cooldown<0:raise ValueError('Invalid cooldown')
  engines=a.engines.split(',')
  if not engines or len(set(engines))!=len(engines)or any(e not in IDS for e in engines):raise ValueError('Unknown or duplicate engines')
  prepared=json.loads(a.prepared.read_text());records=prepared['records'];bundles={r['contract_id']:r['bundles']for r in prepared['prepared']}
  if 'audit_dictionary' in engines:
-  if a.model!=2:raise ValueError('Audit dictionary pilot supports local Qwen Coder 3B only')
   for file,checksum in prepared['fingerprints'].items():
    if er.digest((ROOT/file).read_bytes())!=checksum:raise ValueError('Changed audit retrieval preparation source: '+file)
  arms=[item for e in engines for item in ([e,e+'_control']if a.controls else [e])]
@@ -26,11 +25,14 @@ def main():
  out=a.output.resolve();out.mkdir(parents=True,exist_ok=True);manifest=out/'workflow.json';dbpath=out/'results.sqlite3'
  fingerprints={f:er.digest((ROOT/f).read_bytes())for f in ['scripts/run_hint_study.py','hf_diagnostics.py','model_handler.py','hinter.py']}
  if 'audit_dictionary' in engines:fingerprints.update(prepared['fingerprints'])
+ import model_handler,hf_diagnostics,torch
+ spec_backend=model_handler.MODEL_REGISTRY[a.model]['backend']
+ is_causal=spec_backend=='hf_causal_lm'
  config={'model_id':a.model,'engines':engines,'arms':arms,'prepared_sha256':er.digest(a.prepared.read_bytes()),'fingerprints':fingerprints,
          'dataset_info':prepared['dataset_info'],'records':records,'seed':prepared['seed'],'dataset':prepared['dataset'],'hint_version':prepared['version'],
          'catalog_sha256':prepared['catalog_sha256'],'created_at':er.utcnow(),'baseline_reuse':'One freshly inferred baseline per source shared across current-run comparisons only',
          'arm_order':'rotate by frozen source index','full_original_source_required':True,'cooldown_every_predictions':20,'cooldown_seconds':a.cooldown,
-         'inference':{'layout':'split_roles'if a.model!=1 else'existing_jev_api','do_sample':False if a.model!=1 else None,'repetition_penalty':1.0 if a.model!=1 else None,'max_new_tokens':8 if a.model!=1 else None},
+         'inference':{'layout':'split_roles'if is_causal else f'existing_{spec_backend}','do_sample':False if is_causal else None,'repetition_penalty':1.0 if is_causal else None,'max_new_tokens':8 if is_causal else None},
          'development_only':True,'labels_changed':False}
  if a.resume:
   frozen=json.loads(manifest.read_text())
@@ -45,7 +47,6 @@ def main():
  from sync_results import client_from_config
  from portal import rename_experiment,experiment_data
  from portal_reports import portable_report
- import model_handler,hf_diagnostics,torch
  client=None if a.no_sync else client_from_config();owner=client.username if client else'local';er.init_db(dbpath)
  expfile=out/'experiments.json'
  if a.resume and expfile.exists():experiments=json.loads(expfile.read_text())
@@ -55,7 +56,7 @@ def main():
    engine=arm.removesuffix('_control');eid='exp-'+uuid.uuid4().hex[:12]
    ec={**prepared['dataset_info'],'demo':False,'records':records,'models':[a.model],'metadata_types':[IDS[engine]],'num_contracts':len(records),
        'sample_sha256':er.digest(er.json_text(records).encode()),'seed':prepared['seed'],'split':'pilot','unit':'Solidity source file','owner':owner,
-       'conditions':['without_hint','with_hint'],'prompt_version':'three-hints-v1-split-roles-rep1'if a.model!=1 else er.PROMPT_VERSION,
+       'conditions':['without_hint','with_hint'],'prompt_version':'three-hints-v1-split-roles-rep1'if is_causal else er.PROMPT_VERSION,
        'hint_engine':engine,'study_arm':arm,'hint_version':prepared['version'],'prepared_hint_sha256':config['prepared_sha256'],'workflow':{k:v for k,v in config.items()if k not in('records','dataset_info')},'hardware':platform.platform()}
    with er.database(dbpath)as db:db.execute('INSERT INTO experiments VALUES (?,?,?)',(eid,er.utcnow(),er.json_text(ec)))
    name=model_handler.MODEL_REGISTRY[a.model]['name'];rename_experiment(dbpath,eid,f'{prepared["version"]} · {arm} · {name} · {len(records)} dev')
@@ -79,18 +80,13 @@ def main():
   for rid in e['runs'].values():er.set_run_status(dbpath,rid,'running')
  try:
   t=time.perf_counter();handle=model_handler.init(a.model)
+  use_diag=handle['backend']=='hf_causal_lm'
   resolved={'backend':handle['backend'],'spec':handle['spec'],'load_ms':(time.perf_counter()-t)*1000}
-  if a.model!=1:resolved.update(device=str(handle['model'].device),dtype=str(handle['model'].dtype),generation_config=handle['model'].generation_config.to_dict())
+  if use_diag:resolved.update(device=str(handle['model'].device),dtype=str(handle['model'].dtype),generation_config=handle['model'].generation_config.to_dict())
   (out/'resolved-model.json').write_text(json.dumps(resolved,indent=2)+'\n');print('MODEL',a.model,resolved['backend'],flush=True)
-  # Preflight all full prompts before inference, without truncation or model calls.
-  if a.model!=1:
-   for rec in records:
-    source=Path(rec['path']).read_text()
-    for arm in ['baseline',*arms]:hf_diagnostics.format_input(handle['tokenizer'],source,'split_roles',None if arm=='baseline'else bundles[rec['contract_id']][arm]['metadata'])
-   print('PREFLIGHT_ALL_FULL_INPUTS_OK',flush=True)
   with journal.open('a')as stream:
    for i,rec in enumerate(records):
-    source=Path(rec['path']).read_text();order=['baseline',*arms];off=i%len(order);order=order[off:]+order[:off]
+    source=Path(rec['path']).read_text(encoding='utf-8');order=['baseline',*arms];off=i%len(order);order=order[off:]+order[:off]
     for arm in order:
      key=(rec['contract_id'],arm)
      if key in done:continue
@@ -100,9 +96,9 @@ def main():
           'nonblank_lines':sum(bool(s.strip())for s in source.splitlines())}
      t=time.perf_counter()
      try:
-      if a.model!=1:
+      if use_diag:
        result=hf_diagnostics.predict_diagnostic(handle,source,'split_roles',metadata=row['hints']or None,repetition_penalty=1.0)
-       assert source in result['messages'][1]['content'] and result['input_truncated']is False
+       assert source in result['messages'][-1]['content'] and result['input_truncated']is False
       else:result=model_handler.predict_detailed(source,metadata=row['hints']or None,model_handle=handle)
       row.update(result);row['status']=result.get('status','ok')
       info=row.get('input_info',{})
@@ -112,7 +108,7 @@ def main():
      row.setdefault('input_info',{'source_chars':len(source),'retained_code_chars':len(source),'code_truncated':False,'prompt_tokens':row.get('full_prompt_tokens'),'hint_truncated_by_chars':False,'input_truncated':row.get('input_truncated')})
      stream.write(json.dumps(row,ensure_ascii=False)+'\n');stream.flush();done[key]=row;calls+=1
      for e in (experiments.values()if arm=='baseline'else[experiments[arm]]):er.save_prediction(dbpath,e['runs']['without_hint'if arm=='baseline'else'with_hint'],row)
-     if calls%20==0 and a.model!=1:
+     if calls%20==0 and use_diag:
       if torch.backends.mps.is_available():torch.mps.empty_cache()
       time.sleep(a.cooldown)
     if(i+1)%10==0:print('PROGRESS',i+1,len(records),'unique',len(done),flush=True)

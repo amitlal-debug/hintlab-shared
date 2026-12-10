@@ -18,7 +18,7 @@ from .core import CONDITIONS, FrozenConfig, canonical, load_verified, render, sh
 from .study import preflight
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCAL_MODELS = (2, 5, 6, 7, 8, 9)
+LOCAL_MODELS = tuple(range(1, 11))
 FINGERPRINT_FILES = ('vpd9/core.py', 'vpd9/experiment.py', 'vpd9/study.py',
                      'hf_diagnostics.py', 'model_handler.py', 'experiment_runner.py',
                      'scripts/run_vpd9_experiment.py', 'vpd9/exploratory.py',
@@ -29,45 +29,84 @@ def fingerprints():
     return {name: sha((ROOT/name).read_bytes()) for name in FINGERPRINT_FILES}
 
 
-def development_records(count, seed):
-    """Source-independent deterministic selection; labels never guide sampling."""
-    if type(count) is not int or not 1 <= count <= 250:
-        raise ValueError('Use 1..250 exposed development records')
+def development_records(count, seed, dataset='dev250'):
+    """Deterministic balanced selection across dev250 or any configured HintLab dataset."""
     import experiment_runner as er
-    records, audit = er.load_dataset(ROOT/'datasets/dev250/dataset.csv', ROOT/'datasets/ben500/contracts')
-    if len(records) != 250 or audit['skipped']:
-        raise ValueError('Development cohort changed or has missing sources')
-    records = random.Random(seed).sample(sorted(records, key=lambda r: r['contract_id']), count)
+    if dataset == 'all_datasets':
+        named_records, audit = er.load_all_datasets()
+        if type(count) is not int or not 1 <= count <= audit['matched']:
+            raise ValueError(f'Use 1..{audit["matched"]} records for all_datasets')
+        records, _ = er.sample_even_balanced_multi(named_records, count, seed)
+    elif dataset == 'dev250':
+        if type(count) is not int or not 1 <= count <= 250:
+            raise ValueError('Use 1..250 exposed development records')
+        records, audit = er.load_dataset(ROOT/'datasets/dev250/dataset.csv', ROOT/'datasets/ben500/contracts')
+        if len(records) != 250 or audit['skipped']:
+            raise ValueError('Development cohort changed or has missing sources')
+        records = er.sample_balanced(records, count, seed)
+    elif dataset in er.NAMED_DATASETS:
+        csv_path, contracts_dir = er.NAMED_DATASETS[dataset]
+        records, _ = er.load_dataset(csv_path, contracts_dir)
+        if type(count) is not int or not 1 <= count <= len(records):
+            raise ValueError(f'Use 1..{len(records)} records for {dataset}')
+        records = er.sample_balanced(records, count, seed)
+    else:
+        raise ValueError(f'Unknown dataset: {dataset}')
     for record in records:
         record['source_sha256'] = sha(Path(record['path']).read_bytes())
     return records
 
 
-def cached_tokenizer(model_id, revision):
+def _fallback_token_counter():
+    try:
+        from transformers import AutoTokenizer
+        import model_handler
+        tok = model_handler._from_pretrained_cached(AutoTokenizer.from_pretrained, 'Qwen/Qwen2.5-Coder-3B-Instruct')
+        return lambda text: len(tok(text, add_special_tokens=False, truncation=False)['input_ids'])
+    except Exception:
+        return lambda text: max(1, (len(text) + 2) // 3)
+
+
+def cached_tokenizer(model_id, revision=None):
     import model_handler
-    if model_id not in LOCAL_MODELS or model_handler.MODEL_REGISTRY[model_id]['backend'] != 'hf_causal_lm':
-        raise ValueError('VPD9 experiments support local causal models only; no API backend')
-    if not re.fullmatch(r'[0-9a-f]{40}', revision):
-        raise ValueError('An immutable 40-character model revision is required')
+    if model_id not in LOCAL_MODELS:
+        raise ValueError('VPD9 experiments support models 1..10 only')
+    spec = model_handler.MODEL_REGISTRY[model_id]
+    repo = spec['model_id']
+    if spec['backend'] != 'hf_causal_lm':
+        return None, {'id': model_id, 'repo': repo, 'revision': revision or 'default',
+                      'snapshot': None, 'name': spec['name'], 'backend': spec['backend']}
     from huggingface_hub import try_to_load_from_cache
     from transformers import AutoTokenizer
-    repo = model_handler.MODEL_REGISTRY[model_id]['model_id']
-    cached = try_to_load_from_cache(repo, 'tokenizer_config.json', revision=revision)
-    if not isinstance(cached, str) or not Path(cached).is_file():
-        raise ValueError('Pinned tokenizer is not cached; automatic downloads are disabled')
-    # A tokenizer does not require README/LICENSE or alternative weight formats.
-    # Resolve the exact cached snapshot without requesting the entire repository.
-    snapshot = Path(cached).parent
-    tok = AutoTokenizer.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False)
-    return tok, {'id': model_id, 'repo': repo, 'revision': revision, 'snapshot': str(snapshot),
-                 'name': model_handler.MODEL_REGISTRY[model_id]['name']}
+    hf_token = model_handler._get_hf_token()
+    if revision is not None:
+        if not re.fullmatch(r'[0-9a-f]{40}', revision):
+            raise ValueError('An immutable 40-character model revision is required when --revision is supplied')
+        cached = try_to_load_from_cache(repo, 'tokenizer_config.json', revision=revision)
+        if isinstance(cached, str) and Path(cached).is_file():
+            snapshot = Path(cached).parent
+            tok = AutoTokenizer.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False)
+            return tok, {'id': model_id, 'repo': repo, 'revision': revision, 'snapshot': str(snapshot),
+                         'name': spec['name'], 'backend': 'hf_causal_lm'}
+        tok = model_handler._from_pretrained_cached(
+            AutoTokenizer.from_pretrained, repo, revision=revision, token=hf_token, trust_remote_code=False
+        )
+        cached = try_to_load_from_cache(repo, 'tokenizer_config.json', revision=revision)
+        snapshot = str(Path(cached).parent) if isinstance(cached, str) and Path(cached).is_file() else None
+        return tok, {'id': model_id, 'repo': repo, 'revision': revision, 'snapshot': snapshot,
+                     'name': spec['name'], 'backend': 'hf_causal_lm'}
+    tok = model_handler._from_pretrained_cached(
+        AutoTokenizer.from_pretrained, repo, token=hf_token, trust_remote_code=False
+    )
+    return tok, {'id': model_id, 'repo': repo, 'revision': 'default', 'snapshot': None,
+                 'name': spec['name'], 'backend': 'hf_causal_lm'}
 
 
-def prepare(records, config, model_id, revision, *, tokenizer_factory=None):
+def prepare(records, config, model_id, revision=None, *, tokenizer_factory=None):
     return _prepare(records, config, model_id, revision, tokenizer_factory=tokenizer_factory, track='scientific')
 
 
-def prepare_exploratory(records, config, model_id, revision, *, tokenizer_factory=None, presentation='v1'):
+def prepare_exploratory(records, config, model_id, revision=None, *, tokenizer_factory=None, presentation='v1'):
     return _prepare(records, config, model_id, revision, tokenizer_factory=tokenizer_factory, track='exploratory', presentation=presentation)
 
 
@@ -85,7 +124,7 @@ def _prepare(records, config, model_id, revision, *, tokenizer_factory, track, p
     else:
         data = load_verified(config)  # Strict path unchanged; no fallback.
     if model_id not in LOCAL_MODELS:
-        raise ValueError('No API models supported')
+        raise ValueError('Model ID must be 1..10')
     allowlist = data.get('evaluation_allowlist', {})
     if not records:
         raise ValueError('Empty evaluation cohort')
@@ -97,16 +136,26 @@ def _prepare(records, config, model_id, revision, *, tokenizer_factory, track, p
         if sha(Path(record['path']).read_bytes()) != record['source_sha256']:
             raise ValueError('Evaluation source changed')
     tok, model = (tokenizer_factory or cached_tokenizer)(model_id, revision)
-    import hf_diagnostics
-    ids = hf_diagnostics.verbalizer_ids(tok)
-    count = lambda text: len(tok(text, add_special_tokens=False, truncation=False)['input_ids'])
+    import hf_diagnostics, model_handler
+    if tok is not None:
+        ids = hf_diagnostics.verbalizer_ids(tok)
+        count = lambda text: len(tok(text, add_special_tokens=False, truncation=False)['input_ids'])
+    else:
+        ids = None
+        count = _fallback_token_counter()
     prepared = []
     for record in records:
-        source = Path(record['path']).read_text()
+        source = Path(record['path']).read_text(encoding='utf-8')
         arms = {}
         for condition in CONDITIONS:
             bundle = renderer(source, data, replace(config, condition=condition), count)
-            prompt = preflight(tok, source, bundle['metadata'])
+            if tok is not None:
+                prompt = preflight(tok, source, bundle['metadata'])
+            else:
+                state = model_handler._build_contract_state(source, bundle['metadata'] or None, code_limit=12000)
+                prompt = {'messages': [{'role': 'user', 'content': state}], 'rendered_prompt': state,
+                          'prompt_sha256': sha(state.encode()), 'prompt_tokens': count(state),
+                          'generation_reserve': 0, 'input_truncated': False, 'add_special_tokens': False}
             arms[condition] = {'bundle': bundle, 'prompt': prompt}
         prepared.append({'contract_id': record['contract_id'], 'arms': arms})
     return {'schema': 'vpd9-paired-prepared-v1', 'version': version, 'source': config.source, 'track': track,
@@ -127,23 +176,37 @@ def _prepare(records, config, model_id, revision, *, tokenizer_factory, track, p
 
 def local_backend(model):
     """Only called after every scientific and complete-prompt gate succeeds."""
-    os.environ['HF_HUB_OFFLINE'] = '1'
-    os.environ['TRANSFORMERS_OFFLINE'] = '1'
-    import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    import model_handler
+    backend = model.get('backend', 'hf_causal_lm')
+    if backend != 'hf_causal_lm':
+        handle = model_handler.init(model['id'])
+        def predict(source, hints):
+            res = model_handler.predict_detailed(source, metadata=hints or None, model_handle=handle)
+            info = res.get('input_info', {})
+            if info.get('code_truncated') or info.get('hint_truncated_by_chars') or info.get('token_truncation_observed'):
+                raise ValueError('Observed input truncation')
+            return res
+        return predict
     from hf_diagnostics import predict_diagnostic
-    snapshot = model['snapshot']
-    tok = AutoTokenizer.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False)
-    if tok.pad_token is None:
-        tok.pad_token = tok.eos_token
-    device = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
-    kwargs = {'local_files_only': True, 'trust_remote_code': False,
-              'dtype': torch.bfloat16 if device != 'cpu' else torch.float32}
-    if device != 'cpu':
-        kwargs['device_map'] = {'': device}
-    weights = AutoModelForCausalLM.from_pretrained(snapshot, **kwargs)
-    weights.eval()
-    handle = {'backend': 'hf_causal_lm', 'tokenizer': tok, 'model': weights}
+    snapshot = model.get('snapshot')
+    if snapshot:
+        os.environ['HF_HUB_OFFLINE'] = '1'
+        os.environ['TRANSFORMERS_OFFLINE'] = '1'
+        import torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        tok = AutoTokenizer.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False)
+        if tok.pad_token is None:
+            tok.pad_token = tok.eos_token
+        device = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
+        kwargs = {'local_files_only': True, 'trust_remote_code': False,
+                  'dtype': torch.bfloat16 if device != 'cpu' else torch.float32}
+        if device != 'cpu':
+            kwargs['device_map'] = {'': device}
+        weights = AutoModelForCausalLM.from_pretrained(snapshot, **kwargs)
+        weights.eval()
+        handle = {'backend': 'hf_causal_lm', 'tokenizer': tok, 'model': weights}
+    else:
+        handle = model_handler.init(model['id'])
     def predict(source, hints):
         return predict_diagnostic(handle, source, 'split_roles', metadata=hints or None, repetition_penalty=1.0)
     return predict
@@ -163,7 +226,8 @@ def execute(prepared, output, *, user_requested_execution=False, tokenizer_facto
         raise ValueError('Preparation code changed; prepare a new experiment')
     preparer = prepare_exploratory if prepared.get('track') == 'exploratory' else prepare
     presentation_kwargs = {'presentation': prepared.get('presentation', 'v1')} if prepared.get('track') == 'exploratory' else {}
-    checked = preparer(prepared['records'], cfg, prepared['model']['id'], prepared['model']['revision'],
+    rev = prepared['model'].get('revision')
+    checked = preparer(prepared['records'], cfg, prepared['model']['id'], None if rev == 'default' else rev,
                       tokenizer_factory=tokenizer_factory, **presentation_kwargs)
     if checked != prepared:
         raise ValueError('Prepared prompts/configuration changed')

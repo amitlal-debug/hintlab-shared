@@ -42,7 +42,7 @@ FOILS=[
 ]
 
 def extract(source):
-    p=subprocess.run(['node',str(ROOT/'scripts/research_hint_facts.cjs')],input=json.dumps([{'id':'source_only','source':source}]),capture_output=True,text=True,check=True,timeout=30)
+    p=subprocess.run(['node',str(ROOT/'scripts/research_hint_facts.cjs')],input=json.dumps([{'id':'source_only','source':source}]),capture_output=True,text=True,encoding='utf-8',check=True,timeout=30)
     result=json.loads(p.stdout)[0];result.pop('id',None);return result
 
 def compiler_regime(pragmas):
@@ -187,3 +187,54 @@ def control(bundle,engine,count_tokens):
     return {'metadata':{engine:text},'audit':{'engine':engine+'_control','version':VERSION,'labels_accessed':False,
              'target_tokens':target,'hint_tokens':count(text),'token_difference':count(text)-target,'navigation_repetitions':i,
              'control_caveat':'Active repeated-navigation length control, not a proved inert placebo.'}}
+
+
+def verify_quotes(source,value):
+    """Audit all recursively nested quote byte ranges against the exact source."""
+    total=0
+    if isinstance(value,dict):
+        if 'source_range_utf8' in value:
+            lo,hi=value['source_range_utf8']
+            if source.encode('utf-8')[lo:hi].decode('utf-8')!=value['source']:
+                raise ValueError('Source quotation does not match byte range')
+            if value.get('lines')!=[source.encode()[:lo].decode().count('\n')+1,source.encode()[:hi].decode().count('\n')+1]:
+                raise ValueError('Source quotation line range does not match')
+            total+=1
+        for child in value.values():
+            total+=verify_quotes(source,child)
+    elif isinstance(value,list):
+        total+=sum(verify_quotes(source,child)for child in value)
+    return total
+
+
+def select_records(a):
+    """Deterministically sample balanced records from all, ben500, dev250, zenodo_defi, or all_datasets."""
+    import experiment_runner as er
+    if a.dataset=='all_datasets':
+        named_records,audit=er.load_all_datasets()
+        if a.num_contracts<1 or a.num_contracts>audit['matched']:
+            raise ValueError(f'Sample size must be 1..{audit["matched"]} for all_datasets')
+        records,breakdown=er.sample_even_balanced_multi(named_records,a.num_contracts,a.seed)
+        for rec in records:
+            rec['source_sha256']=er.digest(Path(rec['path']).read_bytes())
+        vuln_count=sum(r['truth']==1 for r in records)
+        return records,{'csv_path':'all_datasets','csv_paths':audit['csv_paths'],'dataset_sha256':audit['csv_sha256'],
+                        'dataset_breakdown':breakdown,'class_balance':{'vulnerable':vuln_count,'not_vulnerable':len(records)-vuln_count},'audit':audit}
+    if a.dataset=='all':
+        csv,contracts=er.DEFAULT_CSV,ROOT/'only contracts'
+    elif a.dataset=='zenodo_defi':
+        csv=ROOT/'datasets/zenodo_defi/dataset.csv'
+        contracts=ROOT/'datasets/zenodo_defi/contracts'
+    else:
+        csv=ROOT/'datasets'/('dev250' if a.dataset=='dev250' else 'ben500')/'dataset.csv'
+        contracts=ROOT/'datasets/ben500/contracts'
+    records,audit=er.load_dataset(csv,contracts)
+    if a.num_contracts<1 or a.num_contracts>len(records):
+        raise ValueError(f'Sample size must be 1..{len(records)} for {a.dataset}')
+    records=er.sample_balanced(records,a.num_contracts,a.seed)
+    for rec in records:
+        rec['source_sha256']=er.digest(Path(rec['path']).read_bytes())
+    vuln_count=sum(r['truth']==1 for r in records)
+    return records,{'csv_path':str(csv),'dataset_sha256':audit['csv_sha256'],
+                    'class_balance':{'vulnerable':vuln_count,'not_vulnerable':len(records)-vuln_count},'audit':audit}
+
