@@ -237,6 +237,41 @@ def _load_hf_with_offline_fallback(loader_fn: Any, source: str, **kwargs: Any) -
         return loader_fn(source, **kwargs)
 
 
+def _decode_multilabel_probs(
+    probs: Sequence[float],
+    id2label: Dict[int, str],
+    default_threshold: float = 0.5,
+    label_thresholds: Optional[Dict[str, float]] = None,
+) -> str:
+    """Decode sigmoid probabilities into 'clean' or sorted comma-separated labels."""
+    thresholds = label_thresholds or {}
+    active: List[str] = []
+    for idx, prob in enumerate(probs):
+        label = id2label.get(idx, "")
+        if not label or label.lower() == "clean":
+            continue
+        thr = float(thresholds.get(label, default_threshold))
+        if float(prob) >= thr:
+            active.append(label)
+    if not active:
+        return "clean"
+    return ",".join(sorted(set(active)))
+
+
+def _assert_not_git_lfs_pointer(model_dir: str) -> None:
+    """Raise a clear error when local weights are an unfetched Git LFS pointer."""
+    for fname in ("model.safetensors", "pytorch_model.bin"):
+        fpath = os.path.join(model_dir, fname)
+        if os.path.isfile(fpath) and os.path.getsize(fpath) < 1024:
+            with open(fpath, "rb") as f:
+                head = f.read(64)
+            if head.startswith(b"version https://git-lfs.github.com/spec/v1"):
+                raise RuntimeError(
+                    f"{fpath} is a Git LFS pointer file. "
+                    "Run 'git lfs pull' inside the repository to download the trained SmartBERT weights."
+                )
+
+
 class _SmartBERTFunctionClassifier:
     """Classifies individual Solidity functions using SmartBERT-v3."""
 
@@ -246,12 +281,19 @@ class _SmartBERTFunctionClassifier:
         device: Optional[str] = None,
         temperature: float = 0.05,
     ) -> None:
+        import torch
         from transformers import AutoModel, AutoModelForSequenceClassification, AutoTokenizer
 
         self.model_name_or_path = model_name_or_path or _default_smartbert_source()
         self.device = _resolve_device(device)
         self.temperature = temperature
         self.is_fine_tuned = False
+        self.problem_type = "single_label_classification"
+        self.threshold = 0.5
+        self.label_thresholds: Dict[str, float] = {}
+
+        if os.path.isdir(self.model_name_or_path):
+            _assert_not_git_lfs_pointer(self.model_name_or_path)
 
         self.tokenizer: PreTrainedTokenizerBase = _load_hf_with_offline_fallback(
             AutoTokenizer.from_pretrained, self.model_name_or_path
@@ -263,12 +305,27 @@ class _SmartBERTFunctionClassifier:
                 with open(cfg_path, "r", encoding="utf-8") as f:
                     cfg = json.load(f)
                 if "id2label" in cfg:
+                    load_kwargs: Dict[str, Any] = {}
+                    cfg_dtype = str(cfg.get("dtype") or cfg.get("torch_dtype") or "").lower()
+                    if self.device.type == "cpu" and cfg_dtype in ("bfloat16", "float16"):
+                        load_kwargs["dtype"] = torch.float32
+                    elif self.device.type == "cuda" and cfg_dtype == "bfloat16":
+                        load_kwargs["dtype"] = torch.bfloat16
                     self.model = AutoModelForSequenceClassification.from_pretrained(
-                        self.model_name_or_path
+                        self.model_name_or_path,
+                        **load_kwargs,
                     )
                     self.model.to(self.device)
                     self.model.eval()
-                    self.id2label = {int(k): v for k, v in self.model.config.id2label.items()}
+                    self.id2label = {int(k): str(v) for k, v in self.model.config.id2label.items()}
+                    self.problem_type = str(
+                        cfg.get("problem_type")
+                        or getattr(self.model.config, "problem_type", None)
+                        or "single_label_classification"
+                    )
+                    self.threshold = float(cfg.get("smartbert_threshold", 0.5))
+                    raw_thresholds = cfg.get("smartbert_label_thresholds") or {}
+                    self.label_thresholds = {str(k): float(v) for k, v in raw_thresholds.items()}
                     self.is_fine_tuned = True
                     return
 
@@ -315,7 +372,10 @@ class _SmartBERTFunctionClassifier:
         if self.is_fine_tuned:
             labels: List[str] = []
             for i in range(0, len(functions), batch_size):
-                chunk = list(functions[i : i + batch_size])
+                chunk = [
+                    t.replace("\x00", "").replace("\r\n", "\n").replace("\r", "\n").strip()
+                    for t in functions[i : i + batch_size]
+                ]
                 enc = self.tokenizer(
                     chunk,
                     padding=True,
@@ -325,8 +385,17 @@ class _SmartBERTFunctionClassifier:
                 ).to(self.device)
                 with torch.no_grad():
                     logits = self.model(**enc).logits
-                    best_ids = torch.argmax(logits, dim=-1).cpu().tolist()
-                    labels.extend(self.id2label.get(bid, "clean") for bid in best_ids)
+                    if self.problem_type == "multi_label_classification":
+                        probs_batch = torch.sigmoid(logits.float()).cpu().tolist()
+                        labels.extend(
+                            _decode_multilabel_probs(
+                                row_probs, self.id2label, self.threshold, self.label_thresholds
+                            )
+                            for row_probs in probs_batch
+                        )
+                    else:
+                        best_ids = torch.argmax(logits, dim=-1).cpu().tolist()
+                        labels.extend(self.id2label.get(bid, "clean") for bid in best_ids)
             return labels
 
         fn_embs = self._embed(functions, batch_size=batch_size)

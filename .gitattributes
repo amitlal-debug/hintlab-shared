@@ -2,3 +2,6 @@
 datasets/** -text whitespace=cr-at-eol
 knowledge/vpd9/** -text
 research_artifacts/vpd9-round2-20261205/** -text
+
+# Store fine-tuned SmartBERT weights via Git LFS (exceeds GitHub's 100 MB regular file limit).
+trained_smartbert/*.safetensors filter=lfs diff=lfs merge=lfs -text
