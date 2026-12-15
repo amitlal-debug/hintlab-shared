@@ -37,9 +37,13 @@ python experiment_runner.py --models 1,2,5 --metadata 1 --num-contracts 50 --see
 
 Start with type **1 alone** to isolate the classifier's contribution. Combining
 types 1,2,3 also changes context, which is a different experimental condition.
-Use `--smartbert-path /absolute/path/to/checkpoint` for your trained classifier.
-Without a suitable local classifier, the existing hinter uses embedding similarity,
-which is recorded explicitly. There is no training implementation in these files.
+A fine-tuned multi-label SmartBERT-v3 checkpoint (`clean` + 11 vulnerability types;
+`TIMESTAMP_DEPENDENCE` and `UNBOUNDED_LOOP_DOS` are not included) is stored in
+`trained_smartbert/` via Git LFS (~249 MB, `bfloat16`). Run `git lfs pull` after
+cloning; `hinter.py` detects `trained_smartbert/` automatically with no extra flag.
+Use `--smartbert-path /absolute/path/to/checkpoint` to override it with a different
+checkpoint. Without a local classifier, `hinter.py` falls back to embedding similarity
+and records that mode explicitly. See `scripts/train_smartbert.py` for the training script.
 
 ## Try the portal without loading any models
 

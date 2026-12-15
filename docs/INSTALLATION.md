@@ -26,8 +26,10 @@ numpy, huggingface_hub, tokenizers, safetensors, pydantic ו־httpx2 נוספו 
   PostgreSQL, React או שרת ענן עבור הפורטל.
 - הגדרות SVG של Lucide ‏0.468.0 מצורפות בקוד. אין התקנת npm עבור האייקונים אצלכם.
   הרישיון מופיע ב־`THIRD_PARTY_NOTICES.md`.
-- SmartBERT ומשקולות של מודלים אחרים יורדים מ־Hugging Face בעת טעינה. משקולות
-  הן קובצי מודל ומטמון; הן אינן חבילות pip שמופיעות ב־requirements.
+- משקולות **SmartBERT-v3 המאומן** (`trained_smartbert/model.safetensors`, כ־249 MB, ‏`bfloat16`)
+  מאוחסנות ב־Git LFS ויורדות באמצעות `git lfs pull` (על CPU הן מומרות אוטומטית ל־`float32`).
+  משקולות של שאר המודלים יורדות מ־Hugging Face בעת טעינה; הן קובצי מודל ומטמון ואינן
+  חבילות pip שמופיעות ב־requirements.
 - Playwright שימש לבדיקות ממשק בסביבת בדיקה נפרדת. הוא **אינו דרישה** להפעלת
   הפורטל או ניסויי המודלים. Chrome אינו מותקן על ידי קוד הפרויקט.
 

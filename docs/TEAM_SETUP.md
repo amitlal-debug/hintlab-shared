@@ -9,9 +9,21 @@
 פתחו טרמינל בתיקייה שבה רוצים לשמור **עותק חדש**, והריצו:
 
 ```sh
+git lfs install
 git clone https://github.com/amitlal-debug/hintlab-shared.git
 cd hintlab-shared
 ```
+
+משקולות המודל המאומן `trained_smartbert/model.safetensors` (כ־249 MB, ‏`bfloat16`)
+מאוחסנות ב־**Git LFS**. אם `git clone` בוצע בלי Git LFS מותקן, התקינו את `git-lfs`
+והריצו מתוך `hintlab-shared`:
+
+```sh
+git lfs pull
+```
+
+אם קובץ המשקולות נשאר מצביע LFS (כ־130 בתים), `hinter.py` יעצור עם הודעת שגיאה
+ברורה המבקשת להריץ `git lfs pull`.
 
 אם `git` מבקש הזדהות, השתמשו ב־GitHub CLI / GitHub Desktop או באסימון GitHub
 בהתאם לשיטת ההתחברות שלכם. סיסמת האתר הרגילה אינה סיסמה ל־Git ב־HTTPS.
@@ -93,6 +105,12 @@ python -m pip install -r requirements-hintlab.txt
 ```sh
 python shared_runner.py --models 1 --metadata 1 --num-contracts 20 --seed 42
 ```
+
+רמז 1 (`--metadata 1`) טוען **אוטומטית** את `trained_smartbert/` (SmartBERT-v3 מאומן
+רב־תווית: `clean` + 11 סוגי חולשות; `TIMESTAMP_DEPENDENCE` ו־`UNBOUNDED_LOOP_DOS`
+אינם כלולים בו) — ללא צורך בדגל `--smartbert-path`. על CPU המשקולות מומרות אוטומטית
+מ־`bfloat16` ל־`float32`. קובץ האימון `codebert_unix_master_v9_final.csv` אינו שמור
+ב־Git ונדרש רק אם רוצים לאמן מחדש באמצעות `scripts/train_smartbert.py`.
 
 אין צורך להפעיל `portal.py` מקומי בזמן עבודה מול הפורטל בענן. בזמן ההרצה
 הסנכרון נבדק כל 15 שניות ובסיום. תצוגת התוצאות מתרעננת כל חמש שניות.
@@ -177,6 +195,7 @@ git push -u origin ben/my-change
 
 ```sh
 git pull --ff-only
+git lfs pull
 ```
 
 אם יש שינויים מקומיים המונעים עדכון, שמרו אותם ופתרו את ההתנגשות;
