@@ -1,5 +1,7 @@
 """Unit tests for Detection Time, All Datasets even sampling, 100-500 dropdown, and 50/50 balance."""
 import argparse
+import csv
+from unittest.mock import patch
 from pathlib import Path
 import tempfile
 import types
@@ -49,6 +51,28 @@ class DetectionTimeTests(unittest.TestCase):
 
 
 class BalancedAndAllDatasetsTests(unittest.TestCase):
+    def setUp(self):
+        # Sampling checks must not depend on optional, untracked benchmark files.
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        fixtures = {}
+        for name, count in (("all", 500), ("ben500", 500), ("zenodo_defi", 145)):
+            directory = Path(self.temp.name) / name
+            directory.mkdir()
+            csv_path = directory / "dataset.csv"
+            with csv_path.open("w", newline="", encoding="utf-8") as file:
+                writer = csv.DictWriter(file, fieldnames=["contract_file", "is_vulnerable", "project", "dataset"])
+                writer.writeheader()
+                for i in range(count):
+                    filename = f"{name}_{i}.sol"
+                    (directory / filename).write_text(f"contract C_{name}_{i} {{}}", encoding="utf-8")
+                    writer.writerow({"contract_file": filename, "is_vulnerable": str(name == "zenodo_defi" or i % 2 == 1),
+                                     "project": f"synthetic-{name}-{i}", "dataset": name})
+            fixtures[name] = (csv_path, directory)
+        patched = patch.dict(runner.NAMED_DATASETS, fixtures)
+        patched.start()
+        self.addCleanup(patched.stop)
+
     def test_sample_balanced_equal_when_possible_and_graceful_when_skewed(self):
         # 40 vuln + 60 safe -> asking for 40 gives exact 20/20
         recs = [{"contract_id": f"v{i}.sol", "truth": 1} for i in range(40)] + [
