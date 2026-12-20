@@ -285,3 +285,5 @@
 .research-portal .hl-pie-val{color:#132c4b;white-space:nowrap}
 .research-portal .hl-pie-pct{color:#526781;text-align:left;font-variant-numeric:tabular-nums}
 @media(max-width:720px){.research-portal .hl-pie-body{grid-template-columns:1fr}.research-portal .hl-pie-row{grid-template-columns:14px 1fr auto}}
+
+.hl-training-shortcut{font:14px Arial,sans-serif;text-align:right;padding:12px 20px;background:light-dark(#e9efff,#283759);border-radius:10px;margin-bottom:12px}.hl-training-shortcut a{color:light-dark(#29489e,#b9caff);text-decoration:none}

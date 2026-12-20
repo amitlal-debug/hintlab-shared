@@ -35,7 +35,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
-import pandas as pd
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 # ---------------------------------------------------------------------------
 # Feature Extraction Engine
@@ -213,6 +216,7 @@ def extract_functions_from_file(
         source_code = f.read()
 
     records = extract_function_records(source_code)
+    import pandas as pd
     df = pd.DataFrame(records)
 
     if output_csv is not None:
@@ -298,6 +302,7 @@ def run_test(output_csv: Path | None = None) -> pd.DataFrame:
     print("=" * 70)
 
     records = extract_function_records(SAMPLE_TEST_CONTRACT)
+    import pandas as pd
     df = pd.DataFrame(records)
 
     print(f"\nExtracted {len(df)} functions:")

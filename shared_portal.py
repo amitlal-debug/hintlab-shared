@@ -151,6 +151,7 @@ class Application:
         assets.update({'/three-hints-summary.json':'three-hints-summary.json','/micro-trace.svg':'micro-trace.svg','/state-guard-matrix.svg':'state-guard-matrix.svg','/contrastive-foil.svg':'contrastive-foil.svg'})
         assets.update({'/audit-dictionary.html':'audit-dictionary.html','/audit-dictionary-summary.json':'audit-dictionary-summary.json'})
         assets.update({'/vpd9.html':'vpd9.html','/vpd9-summary.json':'vpd9-summary.json'})
+        assets.update({'/pilot500.html':'pilot500.html','/pilot500.css':'pilot500.css','/pilot500.js':'pilot500.js','/api/pilot500':'pilot500-results.json'})
         if path in assets:
             file = BASE/'portal_assets'/assets[path]
             body = file.read_bytes()
